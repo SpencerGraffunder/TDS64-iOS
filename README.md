@@ -24,9 +24,8 @@ art/audio are © ammoled; this repo exists to build and ship the iOS port.
   iOS Xcode project export → `xcodebuild` Release for device (unsigned, per the
   hub-repo convention — installs via LiveContainer), zips `Payload/TDS64.app` into
   `TDS64-<gameversion>-<run>.ipa`, republishes the rolling `ios-latest` GitHub
-  Release, and mirrors the ipa into the shared iCloud `IPAs/` folder on the Mac
-  runner (skippable — that job is advisory).
-- IPA only. No desktop/web/Android targets.
+  Release — LiveContainer pulls the build straight from GitHub; no iCloud mirror.
+- IPA only, hosted `macos-26`. No desktop/web/Android targets.
 
 ## Files
 
