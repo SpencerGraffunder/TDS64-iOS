@@ -50,6 +50,9 @@ static func offer_bytes(host: Node, filename: String, bytes: PackedByteArray,
 	dlg.add_filter(filter, filter_label)
 	dlg.current_file = filename
 	dlg.use_native_dialog = true
+	dlg.title = "Save to the TDS64 folder (Files app)"
+	if OS.get_name() == "iOS":
+		dlg.current_dir = ProjectSettings.globalize_path("user://")
 	host.get_tree().root.add_child(dlg)
 	dlg.file_selected.connect( func(p: String) -> void :
 		var f: = FileAccess.open(p, FileAccess.WRITE)
@@ -167,6 +170,9 @@ static func _desktop_pick(host: Node, then: Callable) -> void :
 	dlg.access = FileDialog.ACCESS_FILESYSTEM
 	dlg.add_filter("*.%s" % SaveGame.FILE_EXT, "Tiny Death Star save")
 	dlg.use_native_dialog = true
+	dlg.title = "Pick a save — tap Browse for the Files app"
+	if OS.get_name() == "iOS":
+		dlg.current_dir = ProjectSettings.globalize_path("user://")
 	host.get_tree().root.add_child(dlg)
 	dlg.file_selected.connect( func(p: String) -> void :
 		var txt: = FileAccess.get_file_as_string(p)
