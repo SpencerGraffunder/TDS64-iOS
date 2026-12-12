@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bit227a528300"]
+
+[ext_resource type="Script" uid="uid://pex41gpnjh7t" path="res://bitizen.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c34by4kyhrqva" path="res://assets/bitizens/leiaEndor2.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="atlas_feet0"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="atlas_feet1"]
+atlas = ExtResource("2")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="atlas_body"]
+atlas = ExtResource("2")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="atlas_head"]
+atlas = ExtResource("2")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="atlas_eyes"]
+atlas = ExtResource("2")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="atlas_mouth"]
+atlas = ExtResource("2")
+region = Rect2(120, 0, 24, 24)
+
+[node name="leiaEndor2" type="Node2D" unique_id=2079182157]
+script = ExtResource("1")
+
+[node name="feet0" type="Sprite2D" parent="." unique_id=196142717]
+texture = SubResource("atlas_feet0")
+centered = false
+
+[node name="feet1" type="Sprite2D" parent="." unique_id=865875061]
+texture = SubResource("atlas_feet1")
+centered = false
+
+[node name="body" type="Sprite2D" parent="." unique_id=1535438459]
+texture = SubResource("atlas_body")
+centered = false
+
+[node name="head" type="Sprite2D" parent="." unique_id=823631474]
+texture = SubResource("atlas_head")
+centered = false
+
+[node name="eyes" type="Sprite2D" parent="." unique_id=446122076]
+texture = SubResource("atlas_eyes")
+centered = false
+
+[node name="mouth" type="Sprite2D" parent="." unique_id=2020278126]
+texture = SubResource("atlas_mouth")
+centered = false

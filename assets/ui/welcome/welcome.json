@@ -1,0 +1,20 @@
+{
+ "sizes": {
+  "wbd_coins": [
+   52,
+   32
+  ],
+  "wbd_popup_box": [
+   544,
+   422
+  ],
+  "welcome_troopers": [
+   867,
+   960
+  ],
+  "welcome_window": [
+   867,
+   960
+  ]
+ }
+}

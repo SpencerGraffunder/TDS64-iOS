@@ -1,0 +1,36 @@
+{
+ "sizes": {
+  "decoration_event_bg": [
+   628,
+   764
+  ],
+  "info_bttn": [
+   76,
+   76
+  ],
+  "next_prize_box": [
+   106,
+   84
+  ],
+  "prize_bar_empty": [
+   402,
+   103
+  ],
+  "prize_bar_fill": [
+   383,
+   103
+  ],
+  "prize_bttn_off": [
+   170,
+   136
+  ],
+  "prize_bttn_on": [
+   170,
+   136
+  ],
+  "window_divider": [
+   560,
+   4
+  ]
+ }
+}

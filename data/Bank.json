@@ -1,0 +1,37 @@
+[
+  {
+    "buxCost": 1,
+    "coinsValue": 250,
+    "uid": "bank0001"
+  },
+  {
+    "buxCost": 5,
+    "coinsValue": 1500,
+    "uid": "bank0002"
+  },
+  {
+    "buxCost": 10,
+    "coinsValue": 3500,
+    "uid": "bank0003"
+  },
+  {
+    "buxCost": 15,
+    "coinsValue": 6000,
+    "uid": "bank0004"
+  },
+  {
+    "buxCost": 20,
+    "coinsValue": 10000,
+    "uid": "bank0005"
+  },
+  {
+    "buxCost": 25,
+    "coinsValue": 15000,
+    "uid": "bank0006"
+  },
+  {
+    "buxCost": 50,
+    "coinsValue": 50000,
+    "uid": "bank0007"
+  }
+]

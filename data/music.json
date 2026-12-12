@@ -1,0 +1,219 @@
+{
+ "cues": [
+  {
+   "id": 10,
+   "name": "Bitizen Move-In",
+   "theme": 17
+  },
+  {
+   "id": 2,
+   "name": "Cantina",
+   "theme": 10
+  },
+  {
+   "id": 12,
+   "name": "Cantina Special",
+   "theme": 20
+  },
+  {
+   "id": 3,
+   "name": "Force",
+   "theme": 14
+  },
+  {
+   "id": 6,
+   "name": "Imperial",
+   "theme": 13
+  },
+  {
+   "id": 13,
+   "name": "Imperial Special",
+   "theme": 22
+  },
+  {
+   "id": 7,
+   "name": "Imperial Sting",
+   "theme": 15
+  },
+  {
+   "id": 5,
+   "name": "Star Wars",
+   "theme": 12
+  },
+  {
+   "id": 8,
+   "name": "Tutorial",
+   "theme": 16
+  },
+  {
+   "id": 11,
+   "name": "VIP Move-In",
+   "theme": 19
+  }
+ ],
+ "themes": {
+  "12": {
+   "segments": 20,
+   "tracks": [
+    "TDS_MUS_MainStarWarsTheme_1d",
+    "TDS_MUS_ForceTheme_1b"
+   ],
+   "silence_segments": 18,
+   "gap_seconds": 90.0,
+   "loops": true,
+   "alternates": [
+    "TDS_MUS_ForceTheme_1b",
+    "TDS_MUS_MainStarWarsTheme_1d"
+   ],
+   "branch": {
+    "18": [
+     12,
+     57
+    ]
+   }
+  },
+  "10": {
+   "segments": 13,
+   "tracks": [
+    "TDS_MUS_CantinaTheme_1b"
+   ],
+   "silence_segments": 12,
+   "gap_seconds": 60.0,
+   "loops": false,
+   "alternates": null,
+   "branch": {}
+  },
+  "13": {
+   "segments": 13,
+   "tracks": [
+    "TDS_MUS_Imperial_1c"
+   ],
+   "silence_segments": 12,
+   "gap_seconds": 60.0,
+   "loops": false,
+   "alternates": null,
+   "branch": {}
+  },
+  "14": {
+   "segments": 4,
+   "tracks": [],
+   "silence_segments": 3,
+   "gap_seconds": 15.0,
+   "loops": false,
+   "alternates": null,
+   "branch": {}
+  },
+  "15": {
+   "segments": 13,
+   "tracks": [
+    "TDS_MUS_ImperialStinger_1c"
+   ],
+   "silence_segments": 12,
+   "gap_seconds": 60.0,
+   "loops": false,
+   "alternates": null,
+   "branch": {}
+  },
+  "16": {
+   "segments": 13,
+   "tracks": [
+    "TDS_MUS_Imperial_1c"
+   ],
+   "silence_segments": 12,
+   "gap_seconds": 60.0,
+   "loops": true,
+   "alternates": null,
+   "branch": {}
+  },
+  "17": {
+   "segments": 13,
+   "tracks": [
+    "TDS_MUS_CantinaStingerShort_1a"
+   ],
+   "silence_segments": 12,
+   "gap_seconds": 60.0,
+   "loops": false,
+   "alternates": null,
+   "branch": {}
+  },
+  "19": {
+   "segments": 13,
+   "tracks": [
+    "TDS_MUS_CantinaStingerLong_1a"
+   ],
+   "silence_segments": 12,
+   "gap_seconds": 60.0,
+   "loops": false,
+   "alternates": null,
+   "branch": {}
+  },
+  "20": {
+   "segments": 13,
+   "tracks": [
+    "TDS_CantinaStinger_Short_8bit_1b"
+   ],
+   "silence_segments": 12,
+   "gap_seconds": 60.0,
+   "loops": false,
+   "alternates": null,
+   "branch": {}
+  },
+  "22": {
+   "segments": 13,
+   "tracks": [
+    "TDS_ImeperialStinger_8bit_2b"
+   ],
+   "silence_segments": 12,
+   "gap_seconds": 60.0,
+   "loops": false,
+   "alternates": null,
+   "branch": {}
+  }
+ },
+ "background_cue": 5,
+ "tutorial_cue": 8,
+ "special_music": [
+  {
+   "type": 0,
+   "cue": 10,
+   "name": "Bitizen Move-In"
+  },
+  {
+   "type": 1,
+   "cue": 11,
+   "name": "VIP Move-In"
+  },
+  {
+   "type": 2,
+   "cue": 2,
+   "name": "Cantina"
+  },
+  {
+   "type": 3,
+   "cue": 3,
+   "name": "Force"
+  },
+  {
+   "type": 4,
+   "cue": 6,
+   "name": "Imperial"
+  },
+  {
+   "type": 5,
+   "cue": 7,
+   "name": "Imperial Sting"
+  },
+  {
+   "type": 6,
+   "cue": 12,
+   "name": "Cantina Special"
+  },
+  {
+   "type": 7,
+   "cue": 13,
+   "name": "Imperial Special"
+  }
+ ],
+ "silence_seconds": 5.0,
+ "silence_sample_seconds": 5.02
+}

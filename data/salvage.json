@@ -1,0 +1,3348 @@
+{
+ "droids": [
+  {
+   "uid": "slvdrd001",
+   "type": 0,
+   "cost": 4,
+   "minutes": 1,
+   "invites": [
+    {
+     "numInvites": 0,
+     "numRewards": 1
+    },
+    {
+     "numInvites": 1,
+     "numRewards": 2
+    },
+    {
+     "numInvites": 4,
+     "numRewards": 3
+    },
+    {
+     "numInvites": 8,
+     "numRewards": 4
+    }
+   ]
+  },
+  {
+   "uid": "slvdrd002",
+   "type": 1,
+   "cost": 10,
+   "minutes": 1,
+   "invites": []
+  },
+  {
+   "uid": "slvdrd003",
+   "type": 2,
+   "cost": 20,
+   "minutes": 2,
+   "invites": []
+  }
+ ],
+ "locations": [
+  {
+   "uid": "sdloc001",
+   "name": "k_debrisfield1",
+   "desc": "k_debrisfield1Desc",
+   "chance": 70.0,
+   "groups": [
+    "debrisfield1table0",
+    "debrisfield1table1",
+    "debrisfield1table2"
+   ]
+  },
+  {
+   "uid": "sdloc002",
+   "name": "k_asteroidfield1",
+   "desc": "k_asteroidfield1Desc",
+   "chance": 70.0,
+   "groups": [
+    "asteroidfield1table0",
+    "asteroidfield1table1",
+    "asteroidfield1table2"
+   ]
+  },
+  {
+   "uid": "sdloc003",
+   "name": "k_shipwreck1",
+   "desc": "k_shipwreck1Desc",
+   "chance": 30.0,
+   "groups": [
+    "shipwreck1table0",
+    "shipwreck1table1",
+    "shipwreck1table2"
+   ]
+  },
+  {
+   "uid": "sdloc004",
+   "name": "k_endor",
+   "desc": "k_endorDesc",
+   "chance": 12.0,
+   "groups": [
+    "endortable0",
+    "endortable1",
+    "endortable2"
+   ]
+  },
+  {
+   "uid": "sdloc005",
+   "name": "k_kashyyyk",
+   "desc": "k_kashyyykDesc",
+   "chance": 12.0,
+   "groups": [
+    "kashyyyktable0",
+    "kashyyyktable1",
+    "kashyyyktable2"
+   ]
+  },
+  {
+   "uid": "sdloc006",
+   "name": "k_csilla",
+   "desc": "k_csillaDesc",
+   "chance": 6.0,
+   "groups": [
+    "csillaktable0",
+    "csillaktable1",
+    "csillaktable2"
+   ]
+  }
+ ],
+ "loot": {
+  "debrisfield1table0": [
+   {
+    "uid": "lts001",
+    "chance": 75.0,
+    "type": 1,
+    "data": {
+     "qty": 1000
+    }
+   },
+   {
+    "uid": "lts002",
+    "chance": 45.0,
+    "type": 1,
+    "data": {
+     "qty": 2400
+    }
+   },
+   {
+    "uid": "lts003",
+    "chance": 25.0,
+    "type": 2,
+    "data": {
+     "qty": 2
+    }
+   },
+   {
+    "uid": "lts004",
+    "chance": 3.0,
+    "type": 3,
+    "data": {
+     "id": 56
+    }
+   },
+   {
+    "uid": "lts005",
+    "chance": 10.0,
+    "type": 2,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts006",
+    "chance": 80.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 3
+    }
+   },
+   {
+    "uid": "lts007",
+    "chance": 50.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 7
+    }
+   },
+   {
+    "uid": "lts008",
+    "chance": 70.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 3
+    }
+   },
+   {
+    "uid": "lts009",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 7
+    }
+   }
+  ],
+  "debrisfield1table1": [
+   {
+    "uid": "lts010",
+    "chance": 50.0,
+    "type": 1,
+    "data": {
+     "qty": 10000
+    }
+   },
+   {
+    "uid": "lts011",
+    "chance": 20.0,
+    "type": 1,
+    "data": {
+     "qty": 17000
+    }
+   },
+   {
+    "uid": "lts012",
+    "chance": 25.0,
+    "type": 2,
+    "data": {
+     "qty": 4
+    }
+   },
+   {
+    "uid": "lts013",
+    "chance": 6.0,
+    "type": 3,
+    "data": {
+     "id": 56
+    }
+   },
+   {
+    "uid": "lts014",
+    "chance": 35.0,
+    "type": 10,
+    "data": {
+     "qty": 2
+    }
+   },
+   {
+    "uid": "lts015",
+    "chance": 15.0,
+    "type": 10,
+    "data": {
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts016",
+    "chance": 80.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts017",
+    "chance": 60.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts018",
+    "chance": 70.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts019",
+    "chance": 50.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   }
+  ],
+  "debrisfield1table2": [
+   {
+    "uid": "lts020",
+    "chance": 45.0,
+    "type": 1,
+    "data": {
+     "qty": 15000
+    }
+   },
+   {
+    "uid": "lts021",
+    "chance": 15.0,
+    "type": 1,
+    "data": {
+     "qty": 22500
+    }
+   },
+   {
+    "uid": "lts022",
+    "chance": 40.0,
+    "type": 10,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts023",
+    "chance": 13.0,
+    "type": 2,
+    "data": {
+     "qty": 50
+    }
+   },
+   {
+    "uid": "lts024",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 56
+    }
+   },
+   {
+    "uid": "lts025",
+    "chance": 80.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts026",
+    "chance": 65.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts027",
+    "chance": 70.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts028",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   }
+  ],
+  "asteroidfield1table0": [
+   {
+    "uid": "lts029",
+    "chance": 75.0,
+    "type": 1,
+    "data": {
+     "qty": 1000
+    }
+   },
+   {
+    "uid": "lts030",
+    "chance": 45.0,
+    "type": 1,
+    "data": {
+     "qty": 2400
+    }
+   },
+   {
+    "uid": "lts031",
+    "chance": 30.0,
+    "type": 2,
+    "data": {
+     "qty": 2
+    }
+   },
+   {
+    "uid": "lts032",
+    "chance": 10.0,
+    "type": 2,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts033",
+    "chance": 3.0,
+    "type": 3,
+    "data": {
+     "id": 95
+    }
+   },
+   {
+    "uid": "lts034",
+    "chance": 70.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 3
+    }
+   },
+   {
+    "uid": "lts035",
+    "chance": 50.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 7
+    }
+   },
+   {
+    "uid": "lts036",
+    "chance": 60.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 3
+    }
+   },
+   {
+    "uid": "lts037",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 7
+    }
+   },
+   {
+    "uid": "lts038",
+    "chance": 6.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts039",
+    "chance": 4.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts040",
+    "chance": 4.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   }
+  ],
+  "asteroidfield1table1": [
+   {
+    "uid": "lts041",
+    "chance": 50.0,
+    "type": 1,
+    "data": {
+     "qty": 10000
+    }
+   },
+   {
+    "uid": "lts042",
+    "chance": 30.0,
+    "type": 1,
+    "data": {
+     "qty": 17000
+    }
+   },
+   {
+    "uid": "lts043",
+    "chance": 20.0,
+    "type": 2,
+    "data": {
+     "qty": 4
+    }
+   },
+   {
+    "uid": "lts044",
+    "chance": 10.0,
+    "type": 2,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts045",
+    "chance": 6.0,
+    "type": 3,
+    "data": {
+     "id": 95
+    }
+   },
+   {
+    "uid": "lts046",
+    "chance": 35.0,
+    "type": 10,
+    "data": {
+     "qty": 2
+    }
+   },
+   {
+    "uid": "lts047",
+    "chance": 15.0,
+    "type": 10,
+    "data": {
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts048",
+    "chance": 75.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts049",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts050",
+    "chance": 65.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts051",
+    "chance": 45.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts052",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts053",
+    "chance": 5.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts054",
+    "chance": 5.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts055",
+    "chance": 3.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   }
+  ],
+  "asteroidfield1table2": [
+   {
+    "uid": "lts056",
+    "chance": 45.0,
+    "type": 1,
+    "data": {
+     "qty": 15000
+    }
+   },
+   {
+    "uid": "lts057",
+    "chance": 15.0,
+    "type": 1,
+    "data": {
+     "qty": 22500
+    }
+   },
+   {
+    "uid": "lts058",
+    "chance": 35.0,
+    "type": 10,
+    "data": {
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts059",
+    "chance": 15.0,
+    "type": 10,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts060",
+    "chance": 20.0,
+    "type": 2,
+    "data": {
+     "qty": 6
+    }
+   },
+   {
+    "uid": "lts061",
+    "chance": 10.0,
+    "type": 2,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts062",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 95
+    }
+   },
+   {
+    "uid": "lts063",
+    "chance": 75.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts064",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts065",
+    "chance": 75.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts066",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts067",
+    "chance": 9.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts068",
+    "chance": 7.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts069",
+    "chance": 7.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts070",
+    "chance": 5.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   },
+   {
+    "uid": "lts071",
+    "chance": 2.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   }
+  ],
+  "shipwreck1table0": [
+   {
+    "uid": "lts072",
+    "chance": 75.0,
+    "type": 1,
+    "data": {
+     "qty": 1000
+    }
+   },
+   {
+    "uid": "lts073",
+    "chance": 45.0,
+    "type": 1,
+    "data": {
+     "qty": 2400
+    }
+   },
+   {
+    "uid": "lts074",
+    "chance": 15.0,
+    "type": 2,
+    "data": {
+     "qty": 2
+    }
+   },
+   {
+    "uid": "lts075",
+    "chance": 8.0,
+    "type": 2,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts076",
+    "chance": 3.0,
+    "type": 3,
+    "data": {
+     "id": 71
+    }
+   },
+   {
+    "uid": "lts077",
+    "chance": 75.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts078",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 8
+    }
+   },
+   {
+    "uid": "lts079",
+    "chance": 65.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts080",
+    "chance": 45.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 8
+    }
+   },
+   {
+    "uid": "lts081",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts082",
+    "chance": 6.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts083",
+    "chance": 6.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts084",
+    "chance": 4.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts085",
+    "chance": 2.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts086",
+    "chance": 0.5,
+    "type": 3,
+    "data": {
+     "id": 117
+    }
+   },
+   {
+    "uid": "lts087",
+    "chance": 0.5,
+    "type": 3,
+    "data": {
+     "id": 118
+    }
+   },
+   {
+    "uid": "lts088",
+    "chance": 0.5,
+    "type": 3,
+    "data": {
+     "id": 119
+    }
+   },
+   {
+    "uid": "lts089",
+    "chance": 0.5,
+    "type": 3,
+    "data": {
+     "id": 120
+    }
+   },
+   {
+    "uid": "lts090",
+    "chance": 0.5,
+    "type": 3,
+    "data": {
+     "id": 121
+    }
+   }
+  ],
+  "shipwreck1table1": [
+   {
+    "uid": "lts091",
+    "chance": 50.0,
+    "type": 1,
+    "data": {
+     "qty": 10000
+    }
+   },
+   {
+    "uid": "lts092",
+    "chance": 30.0,
+    "type": 1,
+    "data": {
+     "qty": 17000
+    }
+   },
+   {
+    "uid": "lts093",
+    "chance": 15.0,
+    "type": 2,
+    "data": {
+     "qty": 4
+    }
+   },
+   {
+    "uid": "lts094",
+    "chance": 8.0,
+    "type": 2,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts095",
+    "chance": 6.0,
+    "type": 3,
+    "data": {
+     "id": 71
+    }
+   },
+   {
+    "uid": "lts096",
+    "chance": 35.0,
+    "type": 10,
+    "data": {
+     "qty": 2
+    }
+   },
+   {
+    "uid": "lts097",
+    "chance": 15.0,
+    "type": 10,
+    "data": {
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts098",
+    "chance": 75.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts099",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts100",
+    "chance": 65.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts101",
+    "chance": 45.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts102",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts103",
+    "chance": 6.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts104",
+    "chance": 6.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts105",
+    "chance": 4.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts106",
+    "chance": 5.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts107",
+    "chance": 5.0,
+    "type": 3,
+    "data": {
+     "id": 117
+    }
+   },
+   {
+    "uid": "lts108",
+    "chance": 5.0,
+    "type": 3,
+    "data": {
+     "id": 118
+    }
+   },
+   {
+    "uid": "lts109",
+    "chance": 5.0,
+    "type": 3,
+    "data": {
+     "id": 119
+    }
+   },
+   {
+    "uid": "lts110",
+    "chance": 5.0,
+    "type": 3,
+    "data": {
+     "id": 120
+    }
+   },
+   {
+    "uid": "lts111",
+    "chance": 5.0,
+    "type": 3,
+    "data": {
+     "id": 121
+    }
+   }
+  ],
+  "shipwreck1table2": [
+   {
+    "uid": "lts112",
+    "chance": 45.0,
+    "type": 1,
+    "data": {
+     "qty": 15000
+    }
+   },
+   {
+    "uid": "lts113",
+    "chance": 15.0,
+    "type": 1,
+    "data": {
+     "qty": 22500
+    }
+   },
+   {
+    "uid": "lts114",
+    "chance": 35.0,
+    "type": 10,
+    "data": {
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts115",
+    "chance": 15.0,
+    "type": 2,
+    "data": {
+     "qty": 6
+    }
+   },
+   {
+    "uid": "lts116",
+    "chance": 8.0,
+    "type": 2,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts117",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 71
+    }
+   },
+   {
+    "uid": "lts118",
+    "chance": 15.0,
+    "type": 10,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts119",
+    "chance": 75.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts120",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts121",
+    "chance": 65.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts122",
+    "chance": 45.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts123",
+    "chance": 20.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts124",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts125",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts126",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts127",
+    "chance": 6.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts128",
+    "chance": 9.0,
+    "type": 3,
+    "data": {
+     "id": 117
+    }
+   },
+   {
+    "uid": "lts129",
+    "chance": 9.0,
+    "type": 3,
+    "data": {
+     "id": 118
+    }
+   },
+   {
+    "uid": "lts130",
+    "chance": 9.0,
+    "type": 3,
+    "data": {
+     "id": 119
+    }
+   },
+   {
+    "uid": "lts131",
+    "chance": 9.0,
+    "type": 3,
+    "data": {
+     "id": 120
+    }
+   },
+   {
+    "uid": "lts132",
+    "chance": 9.0,
+    "type": 3,
+    "data": {
+     "id": 121
+    }
+   }
+  ],
+  "endortable0": [
+   {
+    "uid": "lts133",
+    "chance": 75.0,
+    "type": 1,
+    "data": {
+     "qty": 1000
+    }
+   },
+   {
+    "uid": "lts134",
+    "chance": 40.0,
+    "type": 1,
+    "data": {
+     "qty": 1200
+    }
+   },
+   {
+    "uid": "lts135",
+    "chance": 30.0,
+    "type": 1,
+    "data": {
+     "qty": 2000
+    }
+   },
+   {
+    "uid": "lts136",
+    "chance": 20.0,
+    "type": 1,
+    "data": {
+     "qty": 2500
+    }
+   },
+   {
+    "uid": "lts137",
+    "chance": 8.0,
+    "type": 2,
+    "data": {
+     "qty": 2
+    }
+   },
+   {
+    "uid": "lts138",
+    "chance": 5.0,
+    "type": 2,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts139",
+    "chance": 2.0,
+    "type": 2,
+    "data": {
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts140",
+    "chance": 3.0,
+    "type": 3,
+    "data": {
+     "id": 87
+    }
+   },
+   {
+    "uid": "lts141",
+    "chance": 50.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts142",
+    "chance": 35.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts143",
+    "chance": 20.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts144",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts145",
+    "chance": 25.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts146",
+    "chance": 10.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts147",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   },
+   {
+    "uid": "lts148",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts149",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts150",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts151",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts152",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts153",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 7
+    }
+   },
+   {
+    "uid": "lts154",
+    "chance": 0.5,
+    "type": 3,
+    "data": {
+     "id": 138
+    }
+   },
+   {
+    "uid": "lts155",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 122
+    }
+   },
+   {
+    "uid": "lts156",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 123
+    }
+   },
+   {
+    "uid": "lts157",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 124
+    }
+   },
+   {
+    "uid": "lts158",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 125
+    }
+   },
+   {
+    "uid": "lts159",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 126
+    }
+   },
+   {
+    "uid": "lts160",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 127
+    }
+   },
+   {
+    "uid": "lts161",
+    "chance": 0.5,
+    "type": 4,
+    "data": {
+     "id": 700
+    }
+   },
+   {
+    "uid": "lts162",
+    "chance": 0.5,
+    "type": 4,
+    "data": {
+     "id": 701
+    }
+   }
+  ],
+  "endortable1": [
+   {
+    "uid": "lts163",
+    "chance": 50.0,
+    "type": 1,
+    "data": {
+     "qty": 10000
+    }
+   },
+   {
+    "uid": "lts164",
+    "chance": 17.0,
+    "type": 1,
+    "data": {
+     "qty": 17000
+    }
+   },
+   {
+    "uid": "lts165",
+    "chance": 8.0,
+    "type": 10,
+    "data": {
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts166",
+    "chance": 5.0,
+    "type": 10,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts167",
+    "chance": 3.0,
+    "type": 11,
+    "data": {
+     "name": "Scout-trooper",
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts168",
+    "chance": 1.0,
+    "type": 2,
+    "data": {
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts169",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts170",
+    "chance": 6.0,
+    "type": 3,
+    "data": {
+     "id": 87
+    }
+   },
+   {
+    "uid": "lts171",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts172",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts173",
+    "chance": 45.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts174",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts175",
+    "chance": 20.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts176",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   },
+   {
+    "uid": "lts177",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts178",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts179",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts180",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts181",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts182",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 7
+    }
+   },
+   {
+    "uid": "lts183",
+    "chance": 4.0,
+    "type": 3,
+    "data": {
+     "id": 138
+    }
+   },
+   {
+    "uid": "lts184",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 122
+    }
+   },
+   {
+    "uid": "lts185",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 123
+    }
+   },
+   {
+    "uid": "lts186",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 124
+    }
+   },
+   {
+    "uid": "lts187",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 125
+    }
+   },
+   {
+    "uid": "lts188",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 126
+    }
+   },
+   {
+    "uid": "lts189",
+    "chance": 5.0,
+    "type": 3,
+    "data": {
+     "id": 127
+    }
+   },
+   {
+    "uid": "lts190",
+    "chance": 2.0,
+    "type": 4,
+    "data": {
+     "id": 700
+    }
+   },
+   {
+    "uid": "lts191",
+    "chance": 2.0,
+    "type": 4,
+    "data": {
+     "id": 701
+    }
+   }
+  ],
+  "endortable2": [
+   {
+    "uid": "lts192",
+    "chance": 45.0,
+    "type": 1,
+    "data": {
+     "qty": 15000
+    }
+   },
+   {
+    "uid": "lts193",
+    "chance": 15.0,
+    "type": 1,
+    "data": {
+     "qty": 22500
+    }
+   },
+   {
+    "uid": "lts194",
+    "chance": 8.0,
+    "type": 10,
+    "data": {
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts195",
+    "chance": 5.0,
+    "type": 10,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts196",
+    "chance": 3.0,
+    "type": 11,
+    "data": {
+     "name": "Scout-trooper",
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts197",
+    "chance": 2.0,
+    "type": 2,
+    "data": {
+     "qty": 50
+    }
+   },
+   {
+    "uid": "lts198",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 87
+    }
+   },
+   {
+    "uid": "lts199",
+    "chance": 50.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts200",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts201",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 25
+    }
+   },
+   {
+    "uid": "lts202",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts203",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts204",
+    "chance": 20.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 25
+    }
+   },
+   {
+    "uid": "lts205",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   },
+   {
+    "uid": "lts206",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts207",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts208",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts209",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts210",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts211",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 7
+    }
+   },
+   {
+    "uid": "lts212",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 138
+    }
+   },
+   {
+    "uid": "lts213",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 122
+    }
+   },
+   {
+    "uid": "lts214",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 123
+    }
+   },
+   {
+    "uid": "lts215",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 124
+    }
+   },
+   {
+    "uid": "lts216",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 125
+    }
+   },
+   {
+    "uid": "lts217",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 126
+    }
+   },
+   {
+    "uid": "lts218",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 127
+    }
+   },
+   {
+    "uid": "lts219",
+    "chance": 5.0,
+    "type": 4,
+    "data": {
+     "id": 700
+    }
+   },
+   {
+    "uid": "lts220",
+    "chance": 5.0,
+    "type": 4,
+    "data": {
+     "id": 701
+    }
+   }
+  ],
+  "kashyyyktable0": [
+   {
+    "uid": "lts221",
+    "chance": 75.0,
+    "type": 1,
+    "data": {
+     "qty": 1000
+    }
+   },
+   {
+    "uid": "lts222",
+    "chance": 45.0,
+    "type": 1,
+    "data": {
+     "qty": 1200
+    }
+   },
+   {
+    "uid": "lts223",
+    "chance": 30.0,
+    "type": 1,
+    "data": {
+     "qty": 2000
+    }
+   },
+   {
+    "uid": "lts224",
+    "chance": 20.0,
+    "type": 1,
+    "data": {
+     "qty": 2500
+    }
+   },
+   {
+    "uid": "lts225",
+    "chance": 8.0,
+    "type": 2,
+    "data": {
+     "qty": 2
+    }
+   },
+   {
+    "uid": "lts226",
+    "chance": 5.0,
+    "type": 2,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts227",
+    "chance": 2.0,
+    "type": 2,
+    "data": {
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts228",
+    "chance": 3.0,
+    "type": 3,
+    "data": {
+     "id": 58
+    }
+   },
+   {
+    "uid": "lts229",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts230",
+    "chance": 35.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts231",
+    "chance": 20.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts232",
+    "chance": 45.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts233",
+    "chance": 25.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts234",
+    "chance": 10.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts235",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   },
+   {
+    "uid": "lts236",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts237",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts238",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts239",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts240",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts241",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 7
+    }
+   },
+   {
+    "uid": "lts242",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 128
+    }
+   },
+   {
+    "uid": "lts243",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 129
+    }
+   },
+   {
+    "uid": "lts244",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 130
+    }
+   },
+   {
+    "uid": "lts245",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 131
+    }
+   },
+   {
+    "uid": "lts246",
+    "chance": 0.5,
+    "type": 3,
+    "data": {
+     "id": 132
+    }
+   },
+   {
+    "uid": "lts247",
+    "chance": 0.5,
+    "type": 4,
+    "data": {
+     "id": 704
+    }
+   },
+   {
+    "uid": "lts248",
+    "chance": 0.5,
+    "type": 4,
+    "data": {
+     "id": 705
+    }
+   }
+  ],
+  "kashyyyktable1": [
+   {
+    "uid": "lts249",
+    "chance": 50.0,
+    "type": 1,
+    "data": {
+     "qty": 10000
+    }
+   },
+   {
+    "uid": "lts250",
+    "chance": 17.0,
+    "type": 1,
+    "data": {
+     "qty": 17000
+    }
+   },
+   {
+    "uid": "lts251",
+    "chance": 8.0,
+    "type": 10,
+    "data": {
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts252",
+    "chance": 5.0,
+    "type": 10,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts253",
+    "chance": 3.0,
+    "type": 11,
+    "data": {
+     "name": "Swamp-trooper",
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts254",
+    "chance": 8.0,
+    "type": 2,
+    "data": {
+     "qty": 8
+    }
+   },
+   {
+    "uid": "lts255",
+    "chance": 5.0,
+    "type": 2,
+    "data": {
+     "qty": 12
+    }
+   },
+   {
+    "uid": "lts256",
+    "chance": 1.0,
+    "type": 2,
+    "data": {
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts257",
+    "chance": 6.0,
+    "type": 3,
+    "data": {
+     "id": 58
+    }
+   },
+   {
+    "uid": "lts258",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts259",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts260",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts261",
+    "chance": 45.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts262",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts263",
+    "chance": 20.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts264",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   },
+   {
+    "uid": "lts265",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts266",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts267",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts268",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts269",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts270",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 7
+    }
+   },
+   {
+    "uid": "lts271",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 128
+    }
+   },
+   {
+    "uid": "lts272",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 129
+    }
+   },
+   {
+    "uid": "lts273",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 130
+    }
+   },
+   {
+    "uid": "lts274",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 131
+    }
+   },
+   {
+    "uid": "lts275",
+    "chance": 4.0,
+    "type": 3,
+    "data": {
+     "id": 132
+    }
+   },
+   {
+    "uid": "lts276",
+    "chance": 2.0,
+    "type": 4,
+    "data": {
+     "id": 704
+    }
+   },
+   {
+    "uid": "lts277",
+    "chance": 2.0,
+    "type": 4,
+    "data": {
+     "id": 705
+    }
+   }
+  ],
+  "kashyyyktable2": [
+   {
+    "uid": "lts278",
+    "chance": 45.0,
+    "type": 1,
+    "data": {
+     "qty": 15000
+    }
+   },
+   {
+    "uid": "lts279",
+    "chance": 15.0,
+    "type": 1,
+    "data": {
+     "qty": 22500
+    }
+   },
+   {
+    "uid": "lts280",
+    "chance": 8.0,
+    "type": 10,
+    "data": {
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts281",
+    "chance": 5.0,
+    "type": 10,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts282",
+    "chance": 3.0,
+    "type": 11,
+    "data": {
+     "name": "Swamp-trooper",
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts283",
+    "chance": 2.0,
+    "type": 2,
+    "data": {
+     "qty": 50
+    }
+   },
+   {
+    "uid": "lts284",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 58
+    }
+   },
+   {
+    "uid": "lts285",
+    "chance": 50.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts286",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts287",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 25
+    }
+   },
+   {
+    "uid": "lts288",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts289",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts290",
+    "chance": 20.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 25
+    }
+   },
+   {
+    "uid": "lts291",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   },
+   {
+    "uid": "lts292",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts293",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts294",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts295",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts296",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts297",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 7
+    }
+   },
+   {
+    "uid": "lts298",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 128
+    }
+   },
+   {
+    "uid": "lts299",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 129
+    }
+   },
+   {
+    "uid": "lts300",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 130
+    }
+   },
+   {
+    "uid": "lts301",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 131
+    }
+   },
+   {
+    "uid": "lts302",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 132
+    }
+   },
+   {
+    "uid": "lts303",
+    "chance": 5.0,
+    "type": 4,
+    "data": {
+     "id": 704
+    }
+   },
+   {
+    "uid": "lts304",
+    "chance": 5.0,
+    "type": 4,
+    "data": {
+     "id": 705
+    }
+   }
+  ],
+  "csillaktable0": [
+   {
+    "uid": "lts305",
+    "chance": 75.0,
+    "type": 1,
+    "data": {
+     "qty": 1000
+    }
+   },
+   {
+    "uid": "lts306",
+    "chance": 40.0,
+    "type": 1,
+    "data": {
+     "qty": 1200
+    }
+   },
+   {
+    "uid": "lts307",
+    "chance": 30.0,
+    "type": 1,
+    "data": {
+     "qty": 2000
+    }
+   },
+   {
+    "uid": "lts308",
+    "chance": 20.0,
+    "type": 1,
+    "data": {
+     "qty": 2500
+    }
+   },
+   {
+    "uid": "lts309",
+    "chance": 8.0,
+    "type": 2,
+    "data": {
+     "qty": 2
+    }
+   },
+   {
+    "uid": "lts310",
+    "chance": 5.0,
+    "type": 2,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts311",
+    "chance": 2.0,
+    "type": 2,
+    "data": {
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts312",
+    "chance": 3.0,
+    "type": 3,
+    "data": {
+     "id": 112
+    }
+   },
+   {
+    "uid": "lts313",
+    "chance": 50.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts314",
+    "chance": 35.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts315",
+    "chance": 20.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts316",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts317",
+    "chance": 25.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts318",
+    "chance": 10.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts319",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   },
+   {
+    "uid": "lts320",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts321",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts322",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts323",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts324",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts325",
+    "chance": 8.0,
+    "type": 5,
+    "data": {
+     "id": 7
+    }
+   },
+   {
+    "uid": "lts326",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 133
+    }
+   },
+   {
+    "uid": "lts327",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 134
+    }
+   },
+   {
+    "uid": "lts328",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 135
+    }
+   },
+   {
+    "uid": "lts329",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 136
+    }
+   },
+   {
+    "uid": "lts330",
+    "chance": 1.0,
+    "type": 3,
+    "data": {
+     "id": 137
+    }
+   },
+   {
+    "uid": "lts331",
+    "chance": 0.5,
+    "type": 4,
+    "data": {
+     "id": 702
+    }
+   },
+   {
+    "uid": "lts332",
+    "chance": 0.5,
+    "type": 4,
+    "data": {
+     "id": 703
+    }
+   }
+  ],
+  "csillaktable1": [
+   {
+    "uid": "lts333",
+    "chance": 50.0,
+    "type": 1,
+    "data": {
+     "qty": 10000
+    }
+   },
+   {
+    "uid": "lts334",
+    "chance": 17.0,
+    "type": 1,
+    "data": {
+     "qty": 17000
+    }
+   },
+   {
+    "uid": "lts335",
+    "chance": 8.0,
+    "type": 2,
+    "data": {
+     "qty": 8
+    }
+   },
+   {
+    "uid": "lts336",
+    "chance": 8.0,
+    "type": 10,
+    "data": {
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts337",
+    "chance": 5.0,
+    "type": 10,
+    "data": {
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts338",
+    "chance": 3.0,
+    "type": 11,
+    "data": {
+     "name": "Snow-trooper",
+     "qty": 5
+    }
+   },
+   {
+    "uid": "lts339",
+    "chance": 5.0,
+    "type": 2,
+    "data": {
+     "qty": 12
+    }
+   },
+   {
+    "uid": "lts340",
+    "chance": 1.0,
+    "type": 2,
+    "data": {
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts341",
+    "chance": 6.0,
+    "type": 3,
+    "data": {
+     "id": 112
+    }
+   },
+   {
+    "uid": "lts342",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts343",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts344",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts345",
+    "chance": 45.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts346",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts347",
+    "chance": 20.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts348",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   },
+   {
+    "uid": "lts349",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts350",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts351",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts352",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts353",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts354",
+    "chance": 10.0,
+    "type": 5,
+    "data": {
+     "id": 7
+    }
+   },
+   {
+    "uid": "lts355",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 133
+    }
+   },
+   {
+    "uid": "lts356",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 134
+    }
+   },
+   {
+    "uid": "lts357",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 135
+    }
+   },
+   {
+    "uid": "lts358",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 136
+    }
+   },
+   {
+    "uid": "lts359",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 137
+    }
+   },
+   {
+    "uid": "lts360",
+    "chance": 2.0,
+    "type": 4,
+    "data": {
+     "id": 702
+    }
+   },
+   {
+    "uid": "lts361",
+    "chance": 2.0,
+    "type": 4,
+    "data": {
+     "id": 703
+    }
+   }
+  ],
+  "csillaktable2": [
+   {
+    "uid": "lts362",
+    "chance": 45.0,
+    "type": 1,
+    "data": {
+     "qty": 15000
+    }
+   },
+   {
+    "uid": "lts363",
+    "chance": 15.0,
+    "type": 1,
+    "data": {
+     "qty": 22500
+    }
+   },
+   {
+    "uid": "lts364",
+    "chance": 8.0,
+    "type": 10,
+    "data": {
+     "qty": 4
+    }
+   },
+   {
+    "uid": "lts365",
+    "chance": 5.0,
+    "type": 10,
+    "data": {
+     "qty": 8
+    }
+   },
+   {
+    "uid": "lts366",
+    "chance": 3.0,
+    "type": 11,
+    "data": {
+     "name": "Snow-trooper",
+     "qty": 10
+    }
+   },
+   {
+    "uid": "lts367",
+    "chance": 2.0,
+    "type": 2,
+    "data": {
+     "qty": 50
+    }
+   },
+   {
+    "uid": "lts368",
+    "chance": 8.0,
+    "type": 3,
+    "data": {
+     "id": 112
+    }
+   },
+   {
+    "uid": "lts369",
+    "chance": 55.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts370",
+    "chance": 40.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts371",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 0,
+     "qty": 25
+    }
+   },
+   {
+    "uid": "lts372",
+    "chance": 45.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 15
+    }
+   },
+   {
+    "uid": "lts373",
+    "chance": 30.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 20
+    }
+   },
+   {
+    "uid": "lts374",
+    "chance": 20.0,
+    "type": 6,
+    "data": {
+     "prod": 1,
+     "qty": 25
+    }
+   },
+   {
+    "uid": "lts375",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 1
+    }
+   },
+   {
+    "uid": "lts376",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 2
+    }
+   },
+   {
+    "uid": "lts377",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 3
+    }
+   },
+   {
+    "uid": "lts378",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 4
+    }
+   },
+   {
+    "uid": "lts379",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 5
+    }
+   },
+   {
+    "uid": "lts380",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 6
+    }
+   },
+   {
+    "uid": "lts381",
+    "chance": 15.0,
+    "type": 5,
+    "data": {
+     "id": 7
+    }
+   },
+   {
+    "uid": "lts382",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 133
+    }
+   },
+   {
+    "uid": "lts383",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 134
+    }
+   },
+   {
+    "uid": "lts384",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 135
+    }
+   },
+   {
+    "uid": "lts385",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 136
+    }
+   },
+   {
+    "uid": "lts386",
+    "chance": 12.0,
+    "type": 3,
+    "data": {
+     "id": 137
+    }
+   },
+   {
+    "uid": "lts387",
+    "chance": 5.0,
+    "type": 4,
+    "data": {
+     "id": 702
+    }
+   },
+   {
+    "uid": "lts388",
+    "chance": 5.0,
+    "type": 4,
+    "data": {
+     "id": 703
+    }
+   }
+  ]
+ }
+}

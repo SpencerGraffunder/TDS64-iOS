@@ -1,0 +1,32 @@
+{
+ "sizes": {
+  "fb_logo": [
+   60,
+   63
+  ],
+  "gp_logo": [
+   96,
+   96
+  ],
+  "settings_bg": [
+   640,
+   960
+  ],
+  "settings_box_chec": [
+   100,
+   100
+  ],
+  "settings_box_empty": [
+   100,
+   100
+  ],
+  "settings_bttn": [
+   246,
+   86
+  ],
+  "settings_divider": [
+   446,
+   10
+  ]
+ }
+}

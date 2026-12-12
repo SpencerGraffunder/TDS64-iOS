@@ -1,0 +1,146 @@
+name: iOS Build
+run-name: "iOS Build (${{ github.event.inputs.note || format('{0}', github.ref_name) }})"
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'watch/**'
+      - '.github/**'
+      - 'scripts/**'
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "optional label for the run name"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read versions
+        id: ver
+        run: |
+          gv=$(grep -m1 'config/version' project.godot | sed -E 's/.*"([^"]+)".*/\1/')
+          if [ -z "$gv" ]; then echo "::error::no config/version in project.godot"; exit 1; fi
+          gd=$(cat watch/GODOT_VERSION)
+          {
+            echo "game=$gv"
+            echo "godot=$gd"
+          } >> "$GITHUB_OUTPUT"
+          echo "game version $gv, engine $gd"
+
+      - name: Restore Godot cache
+        uses: actions/cache@v4
+        with:
+          path: gdcache
+          key: godot-${{ steps.ver.outputs.godot }}
+
+      - name: Install Godot + iOS export template
+        run: |
+          set -e
+          gd="${{ steps.ver.outputs.godot }}"          # 4.7.1-stable
+          ev="${gd/-stable/.stable}"                   # 4.7.1.stable (template dir name)
+          mkdir -p gdcache
+          if [ ! -f gdcache/godot_mac.zip ]; then
+            curl -sL -o gdcache/godot_mac.zip "https://github.com/godotengine/godot/releases/download/${gd}/Godot_v${gd}_macos.universal.zip"
+          fi
+          if [ ! -f gdcache/export_templates.tpz ]; then
+            curl -sL -o gdcache/export_templates.tpz "https://github.com/godotengine/godot/releases/download/${gd}/Godot_v${gd}_export_templates.tpz"
+          fi
+          test -d gdcache/Godot.app || unzip -q gdcache/godot_mac.zip -d gdcache
+          tpl="$HOME/Library/Application Support/Godot/export_templates/$ev"
+          mkdir -p "$tpl"
+          # the tpz is 1.3 GB: unpack only what an iOS export needs
+          unzip -oq gdcache/export_templates.tpz 'templates/ios.zip' 'templates/version.txt' -d gdcache/tt
+          mv -f gdcache/tt/templates/* "$tpl/"
+          "gdcache/Godot.app/Contents/MacOS/Godot" --version
+
+      - name: Import project
+        run: |
+          set -e
+          gdcache/Godot.app/Contents/MacOS/Godot --headless --path . --import > import.log 2>&1
+          grep -viE '^\s*$' import.log | grep -iE 'error' | grep -v 'USER ERROR: Method arguments' || true
+
+      - name: Export iOS Xcode project
+        run: |
+          set -e
+          mkdir -p ios_xcode
+          # Godot 4.4+ CLI always tries its own signed archive last; that fails
+          # without an Apple identity — acceptable if the project was generated.
+          gdcache/Godot.app/Contents/MacOS/Godot --headless --path . \
+            --export-release "iOS" ios_xcode/TDS64.xcodeproj > export.log 2>&1 \
+            || test -d ios_xcode/TDS64.xcodeproj
+          test -f ios_xcode/TDS64.pck
+
+      - name: Build device .app (unsigned, LiveContainer convention)
+        run: |
+          set -e
+          xcodebuild -project ios_xcode/TDS64.xcodeproj -scheme TDS64 \
+            -configuration Release -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY='-' \
+            -derivedDataPath build_dev build > build.log 2>&1
+          grep -E 'BUILD (SUCCEEDED|FAILED)' build.log | tail -1
+          grep -q 'BUILD SUCCEEDED' build.log
+
+      - name: Stamp versions and zip the ipa
+        id: pack
+        run: |
+          set -e
+          app=$(find build_dev/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app')
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${{ steps.ver.outputs.game }}" \
+            -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" "$app/Info.plist"
+          asset="TDS64-${{ steps.ver.outputs.game }}-${GITHUB_RUN_NUMBER}.ipa"
+          rm -rf Payload; mkdir Payload; cp -R "$app" Payload/
+          zip -qry "$asset" Payload
+          echo "asset=$asset" >> "$GITHUB_OUTPUT"
+          ls -lh "$asset"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: ${{ steps.pack.outputs.asset }}
+
+      - name: Publish rolling ios-latest release
+        env:
+          GH_TOKEN: github.token
+        run: |
+          set -e
+          asset="${{ steps.pack.outputs.asset }}"
+          gh release delete ios-latest --yes --cleanup-tag || true
+          gh release create ios-latest "$asset" \
+            --title "TDS64 ${{ steps.ver.outputs.game }} ($GITHUB_RUN_NUMBER)" \
+            --target "$GITHUB_SHA" --latest \
+            --notes "iOS (iPhone) build of TDS64 – A Tiny Death Star x64 Remake by ammoled, recovered from the itch.io Android APK v${{ steps.ver.outputs.game }} and compiled with Godot ${{ steps.ver.outputs.godot }}. Unsigned — install via LiveContainer."
+
+  mirror:
+    needs: build
+    runs-on: [self-hosted, tds64-mac]
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ipa
+      - name: Copy into the shared iCloud IPAs/ folder
+        run: |
+          set -e
+          DEST="$HOME/Library/Mobile Documents/com~apple~CloudDocs/IPAs"
+          mkdir -p "$DEST"
+          ipa=$(find . -maxdepth 1 -name '*.ipa' | head -1)
+          ipa=$(basename "$ipa")
+          cp -f "$ipa" "$DEST/"
+          find "$DEST" -maxdepth 1 -type f -name 'TDS64-*.ipa' ! -name "$ipa" -delete || true
+          ls -lh "$DEST/$ipa"

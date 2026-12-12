@@ -1,0 +1,27 @@
+[
+ {
+  "buxCost": 0,
+  "elevSpeed": 4.0,
+  "uid": "elev000"
+ },
+ {
+  "buxCost": 25,
+  "elevSpeed": 6.4,
+  "uid": "elev001"
+ },
+ {
+  "buxCost": 75,
+  "elevSpeed": 10.0,
+  "uid": "elev002"
+ },
+ {
+  "buxCost": 125,
+  "elevSpeed": 14.4,
+  "uid": "elev003"
+ },
+ {
+  "buxCost": 499,
+  "elevSpeed": 20.0,
+  "uid": "elev004"
+ }
+]

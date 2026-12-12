@@ -1,0 +1,1096 @@
+[
+ {
+  "step": 1,
+  "addr": 2610674,
+  "speaker": "kEmperorTitle",
+  "text": "kTutLowFunds",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "shouldAnimateDialog": 1,
+   "canSave": 1,
+   "speakerSlot2": 1,
+   "onDialogNextPressed": null,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 2,
+  "addr": 2610854,
+  "speaker": "kVaderTitle",
+  "text": "kTutSeekRes",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "shouldAnimateDialog": 0,
+   "canSave": 1,
+   "speakerSlot2": 1,
+   "rightSpeakerTalks": 1,
+   "onDialogNextPressed": null,
+   "showWithoutDelay": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 3,
+  "addr": 2611022,
+  "speaker": "kEmperorTitle",
+  "text": "kTutAmassCredits",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "shouldAnimateDialog": 0,
+   "canSave": 1,
+   "speakerSlot2": 1,
+   "onDialogNextPressed": null,
+   "showWithoutDelay": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 4,
+  "addr": 2611186,
+  "speaker": "kVaderTitle",
+  "text": "kTutJoinOrDie",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "shouldAnimateDialog": 0,
+   "canSave": 1,
+   "speakerSlot2": 1,
+   "rightSpeakerTalks": 1,
+   "onDialogNextPressed": null,
+   "showWithoutDelay": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 5,
+  "addr": 2611354,
+  "speaker": "kVaderTitle",
+  "text": "kTutWorkWork",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "shouldAnimateDialog": 0,
+   "canSave": 1,
+   "speakerSlot1": 1,
+   "speakerSlot2": 1,
+   "onDialogNextPressed": null,
+   "showWithoutDelay": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 6,
+  "addr": 2611522,
+  "speaker": "kEmperorTitle",
+  "text": "kTutSinGoal",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 2,
+   "shouldShowContinueButton": 1,
+   "shouldAnimateDialog": 1,
+   "canSave": 1,
+   "onDialogNextPressed": null,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 7,
+  "addr": 2611688,
+  "speaker": "kImpOffTitle",
+  "text": "kTutAddLevel",
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step1Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 2,
+   "shouldShowContinueButton": 0,
+   "shouldAnimateDialog": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onTowerTapped": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 8,
+  "addr": 2611870,
+  "speaker": "kEmperorTitle",
+  "text": "kTutResLevel",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "getFloorBuildTypeFilter": 5,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 1,
+   "shouldAnimateDialog": 1,
+   "canSave": 0,
+   "onDialogNextPressed": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 9,
+  "addr": 2612036,
+  "speaker": "kImpOffTitle",
+  "text": "kTutResButt",
+  "handlers": [
+   "ShowNextStepCallback",
+   "showFilterArrow"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "getFloorBuildTypeFilter": 5,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 0,
+   "shouldAnimateDialog": 1,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onLevelTypeChosen": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 10,
+  "addr": 2612220,
+  "speaker": "kVaderTitle",
+  "text": "kTutTimeAlly",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 1,
+   "canSave": 0,
+   "speakerSlot2": 1,
+   "onDialogNextPressed": null,
+   "shouldFloorsComplete": 0,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 11,
+  "addr": 2612396,
+  "speaker": "kImpOffTitle",
+  "text": "kTutHurryLevel",
+  "handlers": [
+   "ShowNextStepCallback",
+   "showArrowOnLevel3"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "allowFloorTaps1": 3,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onBuildHurried": null,
+   "shouldFloorsComplete": 0,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 12,
+  "addr": 2612594,
+  "speaker": "kImpOffTitle",
+  "text": "kTutBitArrived",
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step5Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "areEleControlsLocked": 1,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onLiftControls": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 13,
+  "addr": 2612784,
+  "speaker": "kVaderTitle",
+  "text": "kTutBitRes",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 1,
+   "canSave": 0,
+   "areEleControlsLocked": 1,
+   "speakerSlot2": 1,
+   "onDialogNextPressed": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 14,
+  "addr": 2612962,
+  "speaker": "kImpOffTitle",
+  "text": "kTutHoldUp",
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step6Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "shouldHighlightJobButton": 1,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onMovedIn": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 15,
+  "addr": 2613146,
+  "speaker": "kEmperorTitle",
+  "text": "kTutAllResWork",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 1,
+   "canSave": 0,
+   "shouldHighlightJobButton": 1,
+   "onDialogNextPressed": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 16,
+  "addr": 2613312,
+  "speaker": "kImpOffTitle",
+  "text": "kTutTapJob",
+  "handlers": [
+   "ShowJobArrow",
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "showMoveInPopUp": 1,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "shouldShowHiringArrow": 1,
+   "shouldHighlightJobButton": 1,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onBitPageUsed": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 17,
+  "addr": 2613500,
+  "speaker": "kImpOffTitle",
+  "text": "kTutTapEspa",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "canDisplayDreamJobDlg": 0,
+   "shouldShowHiringArrow": 1,
+   "speakerSlot1": 1,
+   "onJobChanged": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 18,
+  "addr": 2613674,
+  "speaker": "kVaderTitle",
+  "text": "kTutWorthlessBit",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 1,
+   "shouldStockingComplete": 0,
+   "canSave": 0,
+   "speakerSlot2": 1,
+   "onDialogNextPressed": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 19,
+  "addr": 2614022,
+  "speaker": "kImpOffTitle",
+  "text": "kTutOrderWorker",
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step9Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "showStockingArrow": 1,
+   "isStockingLocked": 1,
+   "allowFloorTaps0": 1,
+   "allowFloorTaps1": 2,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 0,
+   "shouldStockingComplete": 0,
+   "canSave": 0,
+   "onEventArg": 2,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onTaggedTap": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 20,
+  "addr": 2614226,
+  "speaker": "kImpOffTitle",
+  "text": "kTutRestock",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "showStockingArrow": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 2,
+   "shouldShowContinueButton": 0,
+   "shouldStockingComplete": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "onOrderPlaced": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 21,
+  "addr": 2614410,
+  "speaker": "kVaderTitle",
+  "text": "kTutTestieEmp",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "isStockingLocked": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 1,
+   "shouldStockingComplete": 0,
+   "canSave": 0,
+   "speakerSlot2": 1,
+   "onDialogNextPressed": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0,
+   "areMoveAndUpgradeButtonsDisabled": 1
+  }
+ },
+ {
+  "step": 22,
+  "addr": 2614594,
+  "speaker": "kImpOffTitle",
+  "text": "kTutFinishStock",
+  "handlers": [
+   "ShowNextStepCallback",
+   "showHurryStockArrow"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "showStockingArrow": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 2,
+   "shouldShowContinueButton": 0,
+   "shouldStockingComplete": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "onOrderHurried": null,
+   "startFn": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0,
+   "areMoveAndUpgradeButtonsDisabled": 1
+  }
+ },
+ {
+  "step": 23,
+  "addr": 2614794,
+  "speaker": "kImpOffTitle",
+  "text": "kTutTapRedX",
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step12Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "isStockingLocked": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onHudButton": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 24,
+  "addr": 2614980,
+  "speaker": "kEmperorTitle",
+  "text": "kTutFullPot",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "showStockingArrow": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldShowContinueButton": 1,
+   "canSave": 0,
+   "speakerSlot2": 1,
+   "onDialogNextPressed": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 25,
+  "addr": 2615148,
+  "speaker": "kVaderTitle",
+  "text": "kTutDestiny",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "showStockingArrow": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldShowContinueButton": 1,
+   "shouldAnimateDialog": 0,
+   "canSave": 0,
+   "speakerSlot2": 1,
+   "rightSpeakerTalks": 1,
+   "onDialogNextPressed": null,
+   "showWithoutDelay": 1,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 26,
+  "addr": 2615328,
+  "speaker": "kImpOffTitle",
+  "text": "kTutTapEleButt",
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step13Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 1,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onLiftControls": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 27,
+  "addr": 2615510,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "onRiderDelivered": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 28,
+  "addr": 2615602,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step14Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 1,
+   "startFn": null,
+   "onRiderDelivered": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 29,
+  "addr": 2615706,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step15Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 1,
+   "startFn": null,
+   "onRiderDelivered": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 30,
+  "addr": 2615810,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "checkTowerIsInView"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 1,
+   "isDoneFn": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 31,
+  "addr": 2615910,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "Step16Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 1,
+   "startFn": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 32,
+  "addr": 2616010,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step17Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 1,
+   "startFn": null,
+   "onRiderDelivered": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 33,
+  "addr": 2616114,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "checkTowerIsInView"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldShowContinueButton": 0,
+   "canSave": 1,
+   "isDoneFn": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 34,
+  "addr": 2616206,
+  "speaker": "kVaderTitle",
+  "text": "kTutIdleFool",
+  "handlers": [
+   "ShowNextStepCallback"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 2,
+   "shouldShowContinueButton": 1,
+   "canSave": 0,
+   "speakerSlot2": 1,
+   "onDialogNextPressed": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0
+  }
+ },
+ {
+  "step": 35,
+  "addr": 2616378,
+  "speaker": "kImpOffTitle",
+  "text": "kTutEmpIcon",
+  "handlers": [
+   "ShowNextStepCallback",
+   "showImpMissionArrow"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 2,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onMissionsOpened": null,
+   "areImperialFloorsLocked": 1
+  }
+ },
+ {
+  "step": 36,
+  "addr": 2616552,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step18Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 1,
+   "startFn": null,
+   "onRiderDelivered": null,
+   "areImperialFloorsLocked": 1
+  }
+ },
+ {
+  "step": 37,
+  "addr": 2616648,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "checkFourFloorsAreBuilt"
+  ],
+  "fields": {
+   "isElevatorEnabled": 1,
+   "canBuildFloor": 1,
+   "allowBuiltPopUp": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 1,
+   "isDoneFn": null,
+   "areImperialFloorsLocked": 1
+  }
+ },
+ {
+  "step": 38,
+  "addr": 2616738,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "checkElevatorIsEmpty"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 1,
+   "allowBuiltPopUp": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 1,
+   "isDoneFn": null,
+   "areImperialFloorsLocked": 1
+  }
+ },
+ {
+  "step": 39,
+  "addr": 2616828,
+  "speaker": "kImpOffTitle",
+  "text": "kTutBitArrived",
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step20Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 0,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onLiftControls": null,
+   "areImperialFloorsLocked": 1,
+   "allowEmpMissions": 0,
+   "shouldForceGunganToLevel2": 1
+  }
+ },
+ {
+  "step": 40,
+  "addr": 2617012,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "checkIfAlbumViewIsVisible"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "allowFloorTaps0": 1,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "isDoneFn": null,
+   "shouldForceAlbumView": 1,
+   "areImperialFloorsLocked": 1,
+   "shouldForceGunganToLevel2": 1,
+   "isFacebookButtonLocked": 1
+  }
+ },
+ {
+  "step": 41,
+  "addr": 2617118,
+  "speaker": "kVaderTitle",
+  "text": "kTutPokemon",
+  "handlers": [
+   "ShowNextStepCallback",
+   "disableCloseButton"
+  ],
+  "fields": {
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 1,
+   "shouldShowContinueButton": 1,
+   "canSave": 0,
+   "speakerSlot2": 1,
+   "onDialogNextPressed": null,
+   "startFn": null,
+   "areImperialFloorsLocked": 1
+  }
+ },
+ {
+  "step": 42,
+  "addr": 2617438,
+  "speaker": "kImpOffTitle",
+  "text": "kTutAlbScene",
+  "handlers": [
+   "ShowNextStepCallback",
+   "disableCloseButton"
+  ],
+  "fields": {
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 1,
+   "shouldShowContinueButton": 1,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "onDialogNextPressed": null,
+   "startFn": null,
+   "areImperialFloorsLocked": 1
+  }
+ },
+ {
+  "step": 43,
+  "addr": 2617596,
+  "speaker": "kImpOffTitle",
+  "text": "kTutAlbLevel",
+  "handlers": [
+   "checkAlbumLevelsTabOpen",
+   "showAlbumLevelsArrow"
+  ],
+  "fields": {
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "isDoneFn": null,
+   "startFn": null,
+   "areImperialFloorsLocked": 1
+  }
+ },
+ {
+  "step": 44,
+  "addr": 2617758,
+  "speaker": "kImpOffTitle",
+  "text": "kTutUnlockLvl",
+  "handlers": [
+   "ShowNextStepCallback",
+   "disableCloseButton"
+  ],
+  "fields": {
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 1,
+   "shouldShowContinueButton": 1,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "onDialogNextPressed": null,
+   "startFn": null,
+   "areImperialFloorsLocked": 1
+  }
+ },
+ {
+  "step": 45,
+  "addr": 2617904,
+  "speaker": "kImpOffTitle",
+  "text": "kTutAlbTapBit",
+  "handlers": [
+   "checkAlbumBitsTabOpen",
+   "showAlbumBitsArrow"
+  ],
+  "fields": {
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 1,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "isDoneFn": null,
+   "startFn": null,
+   "areImperialFloorsLocked": 1
+  }
+ },
+ {
+  "step": 46,
+  "addr": 2618060,
+  "speaker": "kImpOffTitle",
+  "text": "kTutAlbBitInfo",
+  "handlers": [
+   "disableCloseButton",
+   "unlockAlbum"
+  ],
+  "fields": {
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 1,
+   "shouldShowContinueButton": 1,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "onDialogNextPressed": null,
+   "startFn": null,
+   "areImperialFloorsLocked": 1
+  }
+ },
+ {
+  "step": 47,
+  "addr": 2618212,
+  "speaker": "kImpOffTitle",
+  "text": "kTutTapRedX",
+  "handlers": [
+   "ShowNextStepCallback",
+   "Step12Start"
+  ],
+  "fields": {
+   "isElevatorEnabled": 0,
+   "canBuildFloor": 0,
+   "allowBuiltPopUp": 0,
+   "shouldDialogBeSmall": 1,
+   "getDialogAlignment": 2,
+   "shouldShowContinueButton": 0,
+   "canSave": 0,
+   "speakerSlot1": 1,
+   "startFn": null,
+   "onHudButton": null
+  }
+ },
+ {
+  "step": 48,
+  "addr": 2618366,
+  "speaker": null,
+  "text": null,
+  "handlers": [
+   "imperialFloorsTutorialEnded"
+  ],
+  "fields": {
+   "areUniqueRidersEnabled": 1,
+   "isLobbyLocked": 1,
+   "isMenuLocked": 0,
+   "allowMissions": 1,
+   "allowTips": 1,
+   "canSave": 1,
+   "canDisplayDreamJobDlg": 1,
+   "shouldPlayTutorialMusic": 0,
+   "isDoneFn": null
+  }
+ },
+ {
+  "step": 49,
+  "addr": 2618452,
+  "speaker": null,
+  "text": null,
+  "handlers": [],
+  "fields": {
+   "areVipsEnabled": 1,
+   "areUniqueRidersEnabled": 1,
+   "isLobbyLocked": 0,
+   "isMenuLocked": 0,
+   "allowMissions": 1,
+   "allowTips": 1,
+   "canSave": 1,
+   "canDisplayDreamJobDlg": 1,
+   "shouldPlayTutorialMusic": 0,
+   "allowUnlockPopUp": 1,
+   "canSummonCrafter": 1
+  }
+ }
+]

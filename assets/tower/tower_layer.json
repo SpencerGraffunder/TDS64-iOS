@@ -1,0 +1,64 @@
+{
+ "sizes": {
+  "blast_door": [
+   64,
+   48
+  ],
+  "build_floor_bttn": [
+   251,
+   110
+  ],
+  "dirt_side": [
+   64,
+   64
+  ],
+  "elevator_controls": [
+   202,
+   112
+  ],
+  "finder": [
+   640,
+   260
+  ],
+  "floor_imp_divide": [
+   160,
+   56
+  ],
+  "hud_shadow_top": [
+   640,
+   52
+  ],
+  "imp_dirt_side": [
+   64,
+   64
+  ],
+  "imp_div_dirt_side": [
+   64,
+   64
+  ],
+  "misButExclaim": [
+   44,
+   40
+  ],
+  "mission_icon": [
+   128,
+   118
+  ],
+  "moving_border_small": [
+   128,
+   58
+  ],
+  "salroid_droid_0": [
+   21,
+   31
+  ],
+  "salroid_droid_1": [
+   21,
+   31
+  ],
+  "salroid_droid_2": [
+   21,
+   31
+  ]
+ }
+}

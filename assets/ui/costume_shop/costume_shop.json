@@ -1,0 +1,20 @@
+{
+ "sizes": {
+  "buy_bttn": [
+   160,
+   84
+  ],
+  "buy_bttn_down": [
+   160,
+   84
+  ],
+  "container_list": [
+   604,
+   150
+  ],
+  "remove_icon": [
+   59,
+   61
+  ]
+ }
+}

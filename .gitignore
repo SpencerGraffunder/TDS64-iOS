@@ -1,0 +1,15 @@
+# Build / recovery artifacts
+.godot/
+.autoconverted/
+ios_xcode/
+build_dev/
+build_sim/
+gdre/
+recovered/
+*.log
+*.ipa
+*.apk
+Payload/
+gdcache/
+.DS_Store
+*.tmp

@@ -1,0 +1,24 @@
+{
+ "sizes": {
+  "costumes_bttn": [
+   440,
+   94
+  ],
+  "costumes_down_bttn": [
+   440,
+   94
+  ],
+  "ff_dialog_costume": [
+   560,
+   780
+  ],
+  "selection_bttn": [
+   206,
+   152
+  ],
+  "selection_down_bttn": [
+   206,
+   152
+  ]
+ }
+}

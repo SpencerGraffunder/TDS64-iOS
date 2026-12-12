@@ -1,0 +1,20 @@
+[
+  {
+    "cost": 0,
+    "currency": "bux",
+    "requirements": {
+      "timeGT": "2013-08-27 10:23:00"
+    },
+    "type": 0,
+    "uid": "vps001"
+  },
+  {
+    "cost": 35,
+    "currency": "bux",
+    "requirements": {
+      "timeGT": "2013-08-27 10:23:00"
+    },
+    "type": 7,
+    "uid": "vps002"
+  }
+]

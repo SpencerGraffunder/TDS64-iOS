@@ -1,0 +1,24 @@
+{
+ "sizes": {
+  "bb_bit_box": [
+   142,
+   152
+  ],
+  "bb_container": [
+   640,
+   336
+  ],
+  "bb_share_bttn": [
+   162,
+   64
+  ],
+  "bb_textbubble": [
+   460,
+   222
+  ],
+  "bb_thumbsup": [
+   56,
+   48
+  ]
+ }
+}

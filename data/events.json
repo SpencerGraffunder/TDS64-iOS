@@ -1,0 +1,244 @@
+{
+ "events": {
+  "cevt002": {
+   "bonus": null,
+   "crafting": true,
+   "desc_key": "kCollectionEvent_001_desc",
+   "end": "2014-02-17 17:30:00",
+   "exp": 0.2,
+   "help_key": "kCollectionEvent_001_help",
+   "kind": "collection",
+   "mult": 0.1,
+   "name": "",
+   "popup_cur_msg_key": "kCollectionEvent_001_currRewPop_message",
+   "popup_msg_key": "kCollectionEvent_001_cargoRewPop_message",
+   "popup_title_key": "kCollectionEvent_001_rewardPop_title",
+   "salvage": false,
+   "start": "2014-02-17 06:00:00",
+   "static": 1.0,
+   "tiers": [
+    {
+     "requirement": 100,
+     "reward": [
+      {
+       "data": {
+        "qty": 10
+       },
+       "type": 10,
+       "value": "10"
+      }
+     ],
+     "tier": 0,
+     "uid": "rt005"
+    },
+    {
+     "requirement": 250,
+     "reward": [
+      {
+       "data": {
+        "id": 6
+       },
+       "type": 5,
+       "value": "5"
+      }
+     ],
+     "tier": 1,
+     "uid": "rt006"
+    },
+    {
+     "requirement": 500,
+     "reward": [
+      {
+       "data": {
+        "id": 5
+       },
+       "type": 5,
+       "value": "5"
+      }
+     ],
+     "tier": 2,
+     "uid": "rt007"
+    },
+    {
+     "requirement": 975,
+     "reward": [
+      {
+       "data": {
+        "qty": 10
+       },
+       "type": 2,
+       "value": "2"
+      }
+     ],
+     "tier": 3,
+     "uid": "rt008"
+    },
+    {
+     "requirement": 1200,
+     "reward": [
+      {
+       "data": {
+        "id": 114
+       },
+       "type": 3,
+       "value": "114"
+      },
+      {
+       "data": {
+        "id": 115
+       },
+       "type": 3,
+       "value": "115"
+      },
+      {
+       "data": {
+        "id": 116
+       },
+       "type": 3,
+       "value": "116"
+      }
+     ],
+     "tier": 4,
+     "uid": "rt009"
+    },
+    {
+     "requirement": 1725,
+     "reward": [
+      {
+       "data": {
+        "id": 71
+       },
+       "type": 4,
+       "value": "71"
+      }
+     ],
+     "tier": 5,
+     "uid": "rt010"
+    }
+   ],
+   "title_key": "kCollectionEvent_001_title",
+   "uid": "cevt002"
+  },
+  "de001": {
+   "annual": true,
+   "bonus": {
+    "reward": [
+     {
+      "data": {
+       "qty": 1
+      },
+      "type": 2,
+      "value": "1"
+     }
+    ],
+    "uid": "rt004"
+   },
+   "chance_pct": 10.0,
+   "end": "2013-12-31 23:59:59",
+   "kind": "decorator",
+   "name": "Christmas",
+   "start": "2013-12-01 00:00:00",
+   "summon_cost": 4,
+   "tiers": [
+    {
+     "requirement": 10,
+     "reward": [
+      {
+       "data": {
+        "qty": 5000
+       },
+       "type": 1,
+       "value": "5000"
+      }
+     ],
+     "tier": 0,
+     "uid": "rt001"
+    },
+    {
+     "requirement": 15,
+     "reward": [
+      {
+       "data": {
+        "id": 113
+       },
+       "type": 3,
+       "value": "113"
+      }
+     ],
+     "tier": 1,
+     "uid": "rt002"
+    },
+    {
+     "requirement": 20,
+     "reward": [
+      {
+       "data": {
+        "id": 216
+       },
+       "type": 4,
+       "value": "216"
+      }
+     ],
+     "tier": 2,
+     "uid": "rt003"
+    }
+   ],
+   "uid": "de001"
+  },
+  "de002": {
+   "annual": false,
+   "bonus": null,
+   "chance_pct": 10.0,
+   "end": "2014-03-30 23:59:59",
+   "kind": "decorator",
+   "name": "Propaganda",
+   "start": "2014-03-21 00:00:01",
+   "summon_cost": 5,
+   "tiers": [
+    {
+     "requirement": 10,
+     "reward": [
+      {
+       "data": {
+        "qty": 10
+       },
+       "type": 10,
+       "value": "10"
+      }
+     ],
+     "tier": 0,
+     "uid": "rt011"
+    },
+    {
+     "requirement": 30,
+     "reward": [
+      {
+       "data": {
+        "id": 139
+       },
+       "type": 3,
+       "value": "139"
+      }
+     ],
+     "tier": 1,
+     "uid": "rt012"
+    },
+    {
+     "requirement": 60,
+     "reward": [
+      {
+       "data": {
+        "id": 92
+       },
+       "type": 4,
+       "value": "92"
+      }
+     ],
+     "tier": 2,
+     "uid": "rt013"
+    }
+   ],
+   "uid": "de002"
+  }
+ }
+}

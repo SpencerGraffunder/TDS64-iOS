@@ -1,0 +1,40 @@
+{
+ "sizes": {
+  "dressup_button": [
+   163,
+   138
+  ],
+  "dressup_button_down": [
+   163,
+   138
+  ],
+  "evict_button": [
+   163,
+   138
+  ],
+  "evict_button_down": [
+   163,
+   138
+  ],
+  "ff_dialog_profile": [
+   560,
+   780
+  ],
+  "job_button": [
+   163,
+   138
+  ],
+  "job_button_down": [
+   163,
+   138
+  ],
+  "star_active": [
+   62,
+   62
+  ],
+  "star_inactive": [
+   62,
+   62
+  ]
+ }
+}

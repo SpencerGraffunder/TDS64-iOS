@@ -1,0 +1,107 @@
+name: Upstream Watch
+run-name: "Upstream Watch (${{ inputs.force && 'force' || 'nightly' }})"
+
+on:
+  schedule:
+    - cron: '0 13 * * *' # 09:00 EST / 08:00 EDT
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-download + re-recover even if the version is unchanged"
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [upstream_release]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    env:
+      ITCH_PAGE: https://ammoled.itch.io/tds64
+      GDRE_VERSION: v2.7.4
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Probe itch for the current Android build version
+        id: probe
+        run: |
+          page=$(curl -sL -A "Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox" "$ITCH_PAGE")
+          ver=$(printf '%s' "$page" | grep -oE 'TDS64 - Android \(Latest - [0-9.]+\)' | head -1 | grep -oE '[0-9]+(\.[0-9]+)+')
+          if [ -z "$ver" ]; then
+            echo "::error::itch probe failed — no version string on the game page (page layout changed?)"
+            exit 1
+          fi
+          cur=$(cat watch/UPSTREAM_VERSION)
+          changed=false
+          if [ "$ver" != "$cur" ] || [ "${{ inputs.force }}" = "true" ] || [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            changed=true
+          fi
+          {
+            echo "version=$ver"
+            echo "current=$cur"
+            echo "changed=$changed"
+          } >> "$GITHUB_OUTPUT"
+          echo "itch=$ver  repo=$cur  changed=$changed"
+
+      - name: Install Playwright + Chromium
+        if: steps.probe.outputs.changed == 'true'
+        working-directory: scripts
+        run: |
+          npm install --no-audit --no-fund playwright@1.49.1
+          npx playwright install chromium
+
+      - name: Download the APK from itch (guest checkout route)
+        if: steps.probe.outputs.changed == 'true'
+        run: |
+          node scripts/itch_download.mjs "https://ammoled.itch.io/tds64/purchase" tds64.apk
+          ls -l tds64.apk
+
+      - name: GDRE full recovery (APK -> Godot project)
+        if: steps.probe.outputs.changed == 'true'
+        run: |
+          curl -sL -o gdre.zip "https://github.com/GDRETools/gdsdecomp/releases/download/${GDRE_VERSION}/GDRE_tools-${GDRE_VERSION}-linux.zip"
+          unzip -q gdre.zip -d gdre
+          chmod +x gdre/gdre_tools.x86_64
+          ./gdre/gdre_tools.x86_64 --headless --recover=tds64.apk --output=recovered > gdre_run.log 2>&1
+          tail -25 gdre_run.log
+          # hard gates from the GDRE export report
+          grep -E "Scripts not decompiled:\s+0" gdre_run.log
+          grep -E "Failed conversions:\s+0" gdre_run.log
+          godot=$(grep -oE 'editor version [0-9]+\.[0-9]+\.[0-9]+' gdre_run.log | head -1 | awk '{print $3}')
+          if [ -z "$godot" ]; then echo "::error::could not read engine version from GDRE log"; exit 1; fi
+          echo "godot=$godot-stable" >> "$GITHUB_OUTPUT"
+        id: recover
+
+      - name: Swap recovered project into the repo and push
+        if: steps.probe.outputs.changed == 'true'
+        run: |
+          rsync -a --delete \
+            --exclude '.git/' --exclude '.github/' --exclude 'watch/' --exclude 'scripts/' \
+            --exclude 'README.md' --exclude '.gitignore' --exclude 'LICENSE*' \
+            --exclude 'export_presets.cfg' --exclude '.autoconverted/' \
+            --exclude 'gdre_run.log' --exclude 'tds64.apk' --exclude 'recovered/' \
+            --exclude 'gdre/' --exclude 'gdre.zip' --exclude '*.log' \
+            recovered/ .
+          printf '%s\n' "${{ steps.probe.outputs.version }}" > watch/UPSTREAM_VERSION
+          printf '%s\n' "${{ steps.recover.outputs.godot }}" > watch/GODOT_VERSION
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no file differences — no commit (force rebuild: dispatching iOS Build)"
+            gh workflow run "iOS Build" --ref "$GITHUB_REF_NAME"
+          else
+            git commit -m "upstream: TDS64 Android ${{ steps.probe.outputs.version }} (Godot ${{ steps.recover.outputs.godot }})"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: No change
+        if: steps.probe.outputs.changed != 'true'
+        run: echo "itch Android build ${{ steps.probe.outputs.version }} already recovered — nothing to do"

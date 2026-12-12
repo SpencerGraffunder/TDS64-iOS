@@ -1,0 +1,56 @@
+{
+ "sizes": {
+  "dialog_accept_button": [
+   230,
+   90
+  ],
+  "dialog_standard_button": [
+   230,
+   90
+  ],
+  "imp_scapegoat_star_active": [
+   62,
+   62
+  ],
+  "imp_scapegoat_star_inactive": [
+   62,
+   62
+  ],
+  "popup_box_glow": [
+   640,
+   580
+  ],
+  "ff_bit_lock": [
+   58,
+   72
+  ],
+  "ff_bottom_bttn": [
+   236,
+   72
+  ],
+  "ff_bottom_bttn_down": [
+   236,
+   72
+  ],
+  "ff_dialog": [
+   560,
+   780
+  ],
+  "move_arrows": [
+   37,
+   26
+  ],
+  "popup_box": [
+   528,
+   474
+  ],
+  "imp_dialog_box": [
+   528,
+   474
+  ],
+  "dialog_large_button": [
+   280,
+   90
+  ]
+ }
+}

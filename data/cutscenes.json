@@ -1,0 +1,412 @@
+{
+ "rows": [
+  {
+   "uid": "cs001",
+   "name": "cs_mosespa",
+   "floor": "floor001",
+   "sort": 0,
+   "chars": [
+    "PhantomGungan"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs002",
+   "name": "cs_ithoreseFood",
+   "floor": "floor003",
+   "sort": 1,
+   "chars": [
+    "PhantomIthorian"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs003",
+   "name": "cs_cantina",
+   "floor": "floor011",
+   "sort": 1,
+   "chars": [
+    "Han Solo",
+    "Greedo"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs004",
+   "name": "cs_scoopHoth",
+   "floor": "floor013",
+   "sort": 1,
+   "chars": [
+    "PhantomSnowtrooper"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs006",
+   "name": "cs_cloudCitySpa",
+   "floor": "floor017",
+   "sort": 1,
+   "chars": [
+    "Boba Fett",
+    "Han Solo"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs008",
+   "name": "cs_holochess",
+   "floor": "floor032",
+   "sort": 1,
+   "chars": [
+    "PhantomWookie",
+    "IG-88",
+    "Chewbacca"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs009",
+   "name": "cs_impMuseum",
+   "floor": "floor034",
+   "sort": 1,
+   "chars": [
+    "Wicket",
+    "PhantomSnowtrooper"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs010",
+   "name": "cs_aqua",
+   "floor": "floor035",
+   "sort": 1,
+   "chars": [
+    "PhantomMonCalimari",
+    "PhantomQuarren"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs011",
+   "name": "cs_holo",
+   "floor": "floor036",
+   "sort": 1,
+   "chars": [
+    "PhantomChadraFan"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs012",
+   "name": "cs_c3beat",
+   "floor": "floor039",
+   "sort": 1,
+   "chars": [
+    "C-3PO",
+    "PhantomTusken"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs013",
+   "name": "cs_dagobah",
+   "floor": "floor049",
+   "sort": 1,
+   "chars": [
+    "R2-D2",
+    "Yoda"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs014",
+   "name": "cs_lukeTraining",
+   "floor": "floor062",
+   "sort": 1,
+   "chars": [
+    "Luke Skywalker (Regular)",
+    "Obi-Wan Kenobi"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs015",
+   "name": "cs_wattos",
+   "floor": "floor080",
+   "sort": 1,
+   "chars": [
+    "PhantomToydarian",
+    "Pit Droid",
+    "PhantomGungan"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs016",
+   "name": "cs_det",
+   "floor": "floor082",
+   "sort": 1,
+   "chars": [
+    "Luke Skywalker (Regular)",
+    "Leia Organa (Rebel)",
+    "Han Solo",
+    "Chewbacca"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs017",
+   "name": "cs_superlaser",
+   "floor": "floor084",
+   "sort": 1,
+   "chars": [
+    "PhantomImpGunner"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs018",
+   "name": "cs_tractorBeam",
+   "floor": "floor085",
+   "sort": 1,
+   "chars": [
+    "PhantomSnowtrooper",
+    "Obi-Wan Kenobi"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs019",
+   "name": "cs_impmeet",
+   "floor": "floor086",
+   "sort": 1,
+   "chars": [
+    "Darth Vader",
+    "Imperial Officer (Black)"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs020",
+   "name": "cs_interro",
+   "floor": "floor087",
+   "sort": 1,
+   "chars": [
+    "Darth Vader",
+    "Leia Organa (Rebel)"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs021",
+   "name": "cs_exBridge",
+   "floor": "floor089",
+   "sort": 1,
+   "chars": [
+    "Luke Skywalker (Regular)",
+    "Leia Organa (Rebel)"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs022",
+   "name": "cs_coms",
+   "floor": "floor090",
+   "sort": 1,
+   "chars": [
+    "Chewbacca",
+    "Luke Skywalker (Regular)",
+    "Han Solo"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs023",
+   "name": "cs_darthMed",
+   "floor": "floor093",
+   "sort": 1,
+   "chars": [
+    "Darth Vader",
+    "PhantomImpGuard"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs024",
+   "name": "cs_trashcomp",
+   "floor": "floor134",
+   "sort": 1,
+   "chars": [
+    "Luke Skywalker (Regular)",
+    "Leia Organa (Rebel)",
+    "Han Solo",
+    "Chewbacca"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs025",
+   "name": "cs_droidinter",
+   "floor": "floor142",
+   "sort": 1,
+   "chars": [
+    "Darth Vader",
+    "Leia Organa (Rebel)"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs026",
+   "name": "cs_bounty",
+   "floor": "floor166",
+   "sort": 1,
+   "chars": [
+    "IG-88",
+    "Boba Fett",
+    "Dengar",
+    "4-LOM",
+    "PhantomGand"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs027",
+   "name": "cs_droidstore",
+   "floor": "floor181",
+   "sort": 1,
+   "chars": [
+    "PhantomJawa",
+    "R5-D4",
+    "Greedo"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs028",
+   "name": "cs_obidie",
+   "floor": "floor182",
+   "sort": 1,
+   "chars": [
+    "Darth Vader",
+    "Obi-Wan Kenobi"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs029",
+   "name": "cs_bobafett_le",
+   "floor": "floor216",
+   "sort": 1,
+   "chars": [
+    "Boba Fett (Holiday Special)"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs030",
+   "name": "cs_ipParty",
+   "floor": "floor071",
+   "sort": 1,
+   "chars": [
+    "R2-Q5",
+    "R5-J2",
+    "R4-I9"
+   ],
+   "has_art": true
+  },
+  {
+   "uid": "cs039",
+   "name": "cs_probe",
+   "floor": "",
+   "sort": 1,
+   "chars": [],
+   "has_art": true
+  }
+ ],
+ "by_floor": {
+  "floor001": [
+   "cs001"
+  ],
+  "floor003": [
+   "cs002"
+  ],
+  "floor011": [
+   "cs003"
+  ],
+  "floor013": [
+   "cs004"
+  ],
+  "floor017": [
+   "cs006"
+  ],
+  "floor032": [
+   "cs008"
+  ],
+  "floor034": [
+   "cs009"
+  ],
+  "floor035": [
+   "cs010"
+  ],
+  "floor036": [
+   "cs011"
+  ],
+  "floor039": [
+   "cs012"
+  ],
+  "floor049": [
+   "cs013"
+  ],
+  "floor062": [
+   "cs014"
+  ],
+  "floor080": [
+   "cs015"
+  ],
+  "floor082": [
+   "cs016"
+  ],
+  "floor084": [
+   "cs017"
+  ],
+  "floor085": [
+   "cs018"
+  ],
+  "floor086": [
+   "cs019"
+  ],
+  "floor087": [
+   "cs020"
+  ],
+  "floor089": [
+   "cs021"
+  ],
+  "floor090": [
+   "cs022"
+  ],
+  "floor093": [
+   "cs023"
+  ],
+  "floor134": [
+   "cs024"
+  ],
+  "floor142": [
+   "cs025"
+  ],
+  "floor166": [
+   "cs026"
+  ],
+  "floor181": [
+   "cs027"
+  ],
+  "floor182": [
+   "cs028"
+  ],
+  "floor216": [
+   "cs029"
+  ],
+  "floor071": [
+   "cs030"
+  ]
+ }
+}

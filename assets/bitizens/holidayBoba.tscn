@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bit2213815a71"]
+
+[ext_resource type="Script" uid="uid://pex41gpnjh7t" path="res://bitizen.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://e6umiabkabmk" path="res://assets/bitizens/holidayBoba.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="atlas_feet0"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="atlas_feet1"]
+atlas = ExtResource("2")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="atlas_body"]
+atlas = ExtResource("2")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="atlas_head"]
+atlas = ExtResource("2")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="atlas_eyes"]
+atlas = ExtResource("2")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="atlas_mouth"]
+atlas = ExtResource("2")
+region = Rect2(120, 0, 24, 24)
+
+[node name="holidayBoba" type="Node2D" unique_id=595352313]
+script = ExtResource("1")
+
+[node name="feet0" type="Sprite2D" parent="." unique_id=1185172791]
+texture = SubResource("atlas_feet0")
+centered = false
+
+[node name="feet1" type="Sprite2D" parent="." unique_id=1951982474]
+texture = SubResource("atlas_feet1")
+centered = false
+
+[node name="body" type="Sprite2D" parent="." unique_id=1718771605]
+texture = SubResource("atlas_body")
+centered = false
+
+[node name="head" type="Sprite2D" parent="." unique_id=3701381]
+texture = SubResource("atlas_head")
+centered = false
+
+[node name="eyes" type="Sprite2D" parent="." unique_id=13182293]
+texture = SubResource("atlas_eyes")
+centered = false
+
+[node name="mouth" type="Sprite2D" parent="." unique_id=1044188656]
+texture = SubResource("atlas_mouth")
+centered = false

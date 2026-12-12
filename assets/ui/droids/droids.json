@@ -1,0 +1,172 @@
+{
+ "sizes": {
+  "bg": [
+   160,
+   177
+  ],
+  "bottom": [
+   640,
+   102
+  ],
+  "droid_container": [
+   636,
+   221
+  ],
+  "droid_container_button": [
+   197,
+   52
+  ],
+  "droid_container_button_big": [
+   322,
+   53
+  ],
+  "droid_container_button_big_on": [
+   322,
+   53
+  ],
+  "droid_container_button_on": [
+   197,
+   52
+  ],
+  "droid_container_launched": [
+   636,
+   221
+  ],
+  "droid_quality_0": [
+   36,
+   126
+  ],
+  "droid_quality_1": [
+   36,
+   126
+  ],
+  "droid_quality_2": [
+   36,
+   126
+  ],
+  "extra_cargo_container": [
+   80,
+   56
+  ],
+  "invite_button": [
+   197,
+   52
+  ],
+  "invite_button_on": [
+   197,
+   52
+  ],
+  "planet": [
+   127,
+   127
+  ],
+  "planet_info_container": [
+   631,
+   670
+  ],
+  "planet_info_ok": [
+   203,
+   75
+  ],
+  "planet_info_ok_on": [
+   203,
+   75
+  ],
+  "planet_zoom": [
+   50,
+   50
+  ],
+  "planet_zoom_on": [
+   50,
+   50
+  ],
+  "rescan_circle": [
+   127,
+   127
+  ],
+  "salvage_meter_bg": [
+   344,
+   26
+  ],
+  "salvage_meter_fill": [
+   334,
+   16
+  ],
+  "salvage_rescan_active": [
+   377,
+   123
+  ],
+  "salvage_rescan_off": [
+   377,
+   123
+  ],
+  "salvage_rescan_on": [
+   377,
+   123
+  ],
+  "top": [
+   640,
+   85
+  ],
+  "tut_button": [
+   197,
+   95
+  ],
+  "tut_button_on": [
+   197,
+   95
+  ],
+  "planet_info_default": [
+   561,
+   259
+  ],
+  "sdloc001_planet_info": [
+   599,
+   299
+  ],
+  "sdloc002_planet_info": [
+   599,
+   299
+  ],
+  "sdloc003_planet_info": [
+   599,
+   299
+  ],
+  "sdloc004_planet_info": [
+   599,
+   299
+  ],
+  "sdloc005_planet_info": [
+   599,
+   299
+  ],
+  "sdloc006_planet_info": [
+   599,
+   299
+  ],
+  "sdloc001_planet": [
+   127,
+   127
+  ],
+  "sdloc002_planet": [
+   127,
+   127
+  ],
+  "sdloc003_planet": [
+   127,
+   127
+  ],
+  "sdloc004_planet": [
+   127,
+   127
+  ],
+  "sdloc005_planet": [
+   127,
+   127
+  ],
+  "sdloc006_planet": [
+   127,
+   127
+  ]
+ }
+}

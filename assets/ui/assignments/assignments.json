@@ -1,0 +1,116 @@
+{
+ "sizes": {
+  "assignment_cooldown": [
+   60,
+   60
+  ],
+  "assignment_lock": [
+   204,
+   159
+  ],
+  "assignment_text_bubble": [
+   606,
+   499
+  ],
+  "assignment_window_bg": [
+   632,
+   621
+  ],
+  "btn_finish": [
+   245,
+   85
+  ],
+  "btn_skip": [
+   245,
+   85
+  ],
+  "ia_reward_bg": [
+   297,
+   81
+  ],
+  "info_btn": [
+   76,
+   76
+  ],
+  "item_bg": [
+   580,
+   130
+  ],
+  "item_bg_finished": [
+   580,
+   130
+  ],
+  "item_bg_finished_pressed": [
+   580,
+   130
+  ],
+  "item_bg_pressed": [
+   580,
+   130
+  ],
+  "item_box_green": [
+   86,
+   86
+  ],
+  "item_box_red": [
+   86,
+   86
+  ],
+  "mission_tab_selected": [
+   204,
+   209
+  ],
+  "mission_tabs_bg": [
+   640,
+   177
+  ],
+  "story_btn": [
+   76,
+   76
+  ],
+  "ia_giver_0": [
+   204,
+   159
+  ],
+  "ia_giver_1": [
+   204,
+   159
+  ],
+  "ia_giver_2": [
+   204,
+   159
+  ],
+  "ia_giver_3": [
+   204,
+   159
+  ],
+  "ia_giver_4": [
+   204,
+   159
+  ],
+  "ia_giver_5": [
+   204,
+   159
+  ],
+  "ia_giver_6": [
+   204,
+   159
+  ],
+  "help_screen_CraftingQuest_0": [
+   570,
+   214
+  ],
+  "help_screen_CraftingQuest_1": [
+   629,
+   132
+  ],
+  "help_screen_CraftingQuest_2": [
+   440,
+   350
+  ],
+  "help_screen_CraftingQuest_3": [
+   356,
+   356
+  ]
+ }
+}

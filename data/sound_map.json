@@ -1,0 +1,1186 @@
+{
+ "events": {
+  "activateElevator": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "addLevel": [
+   "common/TDS_SFX_DialogChange_1c.wav"
+  ],
+  "anim_spyFound": [
+   "cutscenes_download/TDS_SFX_CS_Spy_1b.wav"
+  ],
+  "assignmentsContinue": [
+   "rare/TDS_SFX_EmpUI_1a.wav"
+  ],
+  "assignmentsDialogue": [
+   "rare/TDS_SFX_Vadar_1a.wav"
+  ],
+  "assignmentsInstructions": [
+   "rare/TDS_SFX_ReDress_3a.wav"
+  ],
+  "assignmentsInventory": [
+   "common/TDS_SFX_EmpLeft_1a.wav"
+  ],
+  "bitizensMovedIn": [
+   "common/TDS_SFX_BitizenMoveIn_1a.wav"
+  ],
+  "bottomButtons": [
+   "common/TDS_SFX_R2SubMenu_1a.wav"
+  ],
+  "bottomCurrency": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "cargoBayContinue": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "cargoBayInfo": [
+   "common/TDS_SFX_EmpLeft_1a.wav"
+  ],
+  "characterAlbum": [
+   "rare/TDS_SFX_ReDress_1a.wav",
+   "rare/TDS_SFX_ReDress_2a.wav",
+   "rare/TDS_SFX_ReDress_3a.wav"
+  ],
+  "characterOptions": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "collectCraftedItem": [
+   "rare/TDS_SFX_EmpUI_1a.wav"
+  ],
+  "collectItems": [
+   "rare/TDS_SFX_EmpUI_1a.wav"
+  ],
+  "craftingIcon": [
+   "common/TDS_SFX_EmpLeft_1a.wav"
+  ],
+  "cs_aqua": [
+   "cutscenes_download/TDS_SFX_CS_Aquarium_1c.wav"
+  ],
+  "cs_bobafett_le": [
+   "cutscenes_download/TDS_SFX_CS_HolidayDecorator_1a.wav"
+  ],
+  "cs_bounty": [
+   "cutscenes_download/TDS_SFX_CS_Bounty_1a.wav"
+  ],
+  "cs_c3beat": [
+   "cutscenes_download/TDS_SFX_CS_TatooineApartment_1a.wav"
+  ],
+  "cs_cantina": [
+   "cutscenes_download/TDS_SFX_CS_Cantina_1a.wav"
+  ],
+  "cs_cloudCitySpa": [
+   "cutscenes_download/TDS_SFX_CS_CloudCitySpa_1a.wav"
+  ],
+  "cs_colEvtEnd_cevt001": [
+   "cutscenes_download/TDS_SFX_CS_ImperialEnd_1a.wav"
+  ],
+  "cs_coms": [
+   "cutscenes_download/TDS_SFX_CS_Communication_1a.wav"
+  ],
+  "cs_dagobah": [
+   "cutscenes_download/TDS_SFX_CS_DagobahApartment_1b.wav"
+  ],
+  "cs_darthMed": [
+   "cutscenes_download/TDS_SFX_CS_SithMeditation_1d.wav"
+  ],
+  "cs_decorEnd_de001": [
+   "cutscenes_download/TDS_SFX_CS_DecorEnd_1b.wav"
+  ],
+  "cs_decorateFloor_de001": [
+   "cutscenes_download/TDS_SFX_CS_ImperialDecorator_1a.wav"
+  ],
+  "cs_det": [
+   "cutscenes_download/TDS_SFX_CS_DetentEscape_1c.wav"
+  ],
+  "cs_droidinter": [
+   "cutscenes_download/TDS_SFX_CS_DroidInter_1c.wav"
+  ],
+  "cs_droidstore": [
+   "cutscenes_download/TDS_SFX_CS_DroidStore_1b.wav"
+  ],
+  "cs_dsfire": [
+   "cutscenes_download/TDS_SFX_CS_DeathStarKills_1c.wav"
+  ],
+  "cs_exBridge": [
+   "cutscenes_download/TDS_SFX_CS_ExtendingBridge_1e.wav"
+  ],
+  "cs_holo": [
+   "cutscenes_download/TDS_SFX_CS_HolonetCineplex_1b.wav"
+  ],
+  "cs_holochess": [
+   "cutscenes_download/TDS_SFX_CS_Holochess_1c.wav"
+  ],
+  "cs_hyperCuts": [
+   "cutscenes_download/TDS_SFX_CS_Hyper Cuts_1b.wav"
+  ],
+  "cs_impCargo": [
+   "cutscenes_download/TDS_SFX_CS_CargoImperial_1a.wav"
+  ],
+  "cs_impMuseum": [
+   "cutscenes_download/TDS_SFX_CS_ImperialMuseum_1d.wav"
+  ],
+  "cs_impmeet": [
+   "cutscenes_download/TDS_SFX_CS_ImpMeet_1a.wav"
+  ],
+  "cs_interro": [
+   "cutscenes_download/TDS_SFX_CS_InterroChamber_1d.wav"
+  ],
+  "cs_ipParty": [
+   "cutscenes_download/TDS_SFX_CS_ImperialMarches_1a.wav"
+  ],
+  "cs_ithoreseFood": [
+   "cutscenes_download/TDS_SFX_CS_IthoreseFood_1b.wav"
+  ],
+  "cs_lukeTraining": [
+   "cutscenes_download/TDS_SFX_CS_LukeTraining_1b.wav"
+  ],
+  "cs_mosespa": [
+   "cutscenes/TDS_SFX_CS_MosEspa_1c.wav"
+  ],
+  "cs_obidie": [
+   "cutscenes_download/TDS_SFX_CS_VadarvsObi_1d.wav"
+  ],
+  "cs_probe": [
+   "cutscenes_download/TDS_SFX_CS_ProbeLaunch_1a.wav"
+  ],
+  "cs_rebCargo": [
+   "cutscenes_download/TDS_SFX_CS_CargoRebel_1a.wav"
+  ],
+  "cs_scoopHoth": [
+   "cutscenes_download/TDS_SFX_CS_ScoopHoth_1d.wav"
+  ],
+  "cs_spyChewieLose": [
+   "cutscenes_download/TDS_SFX_CS_ChewieLose_1a.wav"
+  ],
+  "cs_spyChewieWin": [
+   "cutscenes_download/TDS_SFX_CS_ChewieWin_1a.wav"
+  ],
+  "cs_spyHanSoloLose": [
+   "cutscenes_download/TDS_SFX_CS_HanLose_1a.wav"
+  ],
+  "cs_spyHanSoloWin": [
+   "cutscenes_download/TDS_SFX_CS_HanWin_1a.wav"
+  ],
+  "cs_spyLandoLose": [
+   "cutscenes_download/TDS_SFX_CS_LandoLose_1a.wav"
+  ],
+  "cs_spyLandoWin": [
+   "cutscenes_download/TDS_SFX_CS_LandoWin_1a.wav"
+  ],
+  "cs_spyLeiaLose": [
+   "cutscenes_download/TDS_SFX_CS_LeiaLose_1a.wav"
+  ],
+  "cs_spyLeiaWin": [
+   "cutscenes_download/TDS_SFX_CS_LeiaWin_1a.wav"
+  ],
+  "cs_spyLukeLose": [
+   "cutscenes_download/TDS_SFX_CS_LukeLose_1a.wav"
+  ],
+  "cs_spyLukeWin": [
+   "cutscenes_download/TDS_SFX_CS_LukeWin_1a.wav"
+  ],
+  "cs_superlaser": [
+   "cutscenes_download/TDS_SFX_CS_SuperlaserTunnel_1e.wav"
+  ],
+  "cs_tractorBeam": [
+   "cutscenes_download/TDS_SFX_CS_TractorBeam_1b.wav"
+  ],
+  "cs_trashcomp": [
+   "cutscenes_download/TDS_SFX_CS_TrashComp_1a.wav"
+  ],
+  "cs_wattos": [
+   "cutscenes_download/TDS_SFX_CS_Wattos_1a.wav"
+  ],
+  "dialogChange": [
+   "common/TDS_SFX_DialogChange_1c.wav"
+  ],
+  "dialogLeftR2": [
+   "common/TDS_SFX_R2Left_1_1a.wav",
+   "common/TDS_SFX_R2Left_3_1a.wav",
+   "common/TDS_SFX_R2Left_7_1a.wav",
+   "common/TDS_SFX_R2Left_2_1a.wav",
+   "common/TDS_SFX_R2Left_4_1a.wav",
+   "common/TDS_SFX_R2Left_5_1a.wav",
+   "common/TDS_SFX_R2Left_6_1a.wav"
+  ],
+  "dialogRightR2": [
+   "common/TDS_SFX_R2Right_1_1a.wav",
+   "common/TDS_SFX_R2Right_2_1a.wav",
+   "common/TDS_SFX_R2Right_4_1a.wav"
+  ],
+  "droidReturn": [
+   "common/TDS_SFX_DroidReturn_1a.wav"
+  ],
+  "elevatorBell": [
+   "common/TDS_SFX_RedButtonAppear_1a.wav"
+  ],
+  "elevatorClose": [
+   "common/TDS_SFX_ElevatorClose_1a.wav"
+  ],
+  "elevatorLeftRight": [
+   "common/TDS_SFX_R2SubMenu_1a.wav"
+  ],
+  "elevatorOpen": [
+   "common/TDS_SFX_ElevatorOpen_1a.wav"
+  ],
+  "empContinue": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "endConstruction": [
+   "common/TDS_SFX_ProdEnd_1a.wav"
+  ],
+  "evictBitizen": [
+   "rare/TDS_SFX_Evict_1a.wav"
+  ],
+  "floorClosed": [
+   "rare/TDS_SFX_FloorClose_1a.wav"
+  ],
+  "floorStocked": [
+   "common/TDS_SFX_R2Left_5_1a.wav",
+   "common/TDS_SFX_R2Left_6_1a.wav",
+   "common/TDS_SFX_R2Menu_1_1a.wav",
+   "common/TDS_SFX_R2Menu_6_1a.wav",
+   "common/TDS_SFX_R2Menu_7_1a.wav",
+   "common/TDS_SFX_R2Right_1_1a.wav",
+   "common/TDS_SFX_R2Right_2_1a.wav",
+   "common/TDS_SFX_R2Right_4_1a.wav"
+  ],
+  "focusFoodFloor": [
+   "common/TDS_SFX_FoodFloor_1a.wav"
+  ],
+  "focusRecreationFloor": [
+   "common/TDS_SFX_RecFloor_1a.wav"
+  ],
+  "focusResidentialFloor": [
+   "common/TDS_SFX_ResFloor_1a.wav"
+  ],
+  "focusRetailFloor": [
+   "common/TDS_SFX_RetailFloor_1a.wav"
+  ],
+  "focusServiceFloor": [
+   "common/TDS_SFX_ServiceFloor_1a.wav"
+  ],
+  "generalClose": [
+   "common/TDS_SFX_GeneralClose_1a.wav"
+  ],
+  "getCoins": [
+   "common/TDS_SFX_GetCoins_1c.wav"
+  ],
+  "hireBitizen": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "imperialFinishButton": [
+   "rare/TDS_SFX_EmpUI_1a.wav"
+  ],
+  "imperialFloorReward": [
+   "rare/TDS_SFX_EmpUI_1a.wav"
+  ],
+  "imperialMissionReward": [
+   "rare/TDS_SFX_EmpUI_1a.wav"
+  ],
+  "imperialNotice": [
+   "common/TDS_SFX_EmpLeft_1a.wav"
+  ],
+  "menuButtons": [
+   "common/TDS_SFX_R2Menu_1_1a.wav",
+   "common/TDS_SFX_R2Menu_3_1a.wav",
+   "common/TDS_SFX_R2Menu_6_1a.wav",
+   "common/TDS_SFX_R2Menu_7_1a.wav",
+   "common/TDS_SFX_R2Menu_8_1a.wav"
+  ],
+  "moreCargo": [
+   "common/TDS_SFX_Stocked_1a.wav"
+  ],
+  "moveFloor": [
+   "rare/TDS_SFX_MoveFloorUp_1a.wav"
+  ],
+  "moveFloorDown": [
+   "rare/TDS_SFX_MoveFloorDown_1a.wav"
+  ],
+  "pickFloor": [
+   "common/TDS_SFX_ResFloor_1a.wav"
+  ],
+  "productionFinished": [
+   "common/TDS_SFX_ProdEnd_1b.wav"
+  ],
+  "productionStarted": [
+   "common/TDS_SFX_R2Left_5_1a.wav",
+   "common/TDS_SFX_R2Left_6_1a.wav",
+   "common/TDS_SFX_R2Menu_1_1a.wav",
+   "common/TDS_SFX_R2Menu_6_1a.wav",
+   "common/TDS_SFX_R2Menu_7_1a.wav",
+   "common/TDS_SFX_R2Right_1_1a.wav",
+   "common/TDS_SFX_R2Right_2_1a.wav",
+   "common/TDS_SFX_R2Right_4_1a.wav"
+  ],
+  "redressBitizen": [
+   "rare/TDS_SFX_ReDress_1a.wav",
+   "rare/TDS_SFX_ReDress_2a.wav",
+   "rare/TDS_SFX_ReDress_3a.wav"
+  ],
+  "salvageBays": [
+   "common/TDS_SFX_Restock_1a.wav"
+  ],
+  "salvageInfo": [
+   "common/TDS_SFX_EmpLeft_1a.wav"
+  ],
+  "salvageOK": [
+   "rare/TDS_SFX_EmpUI_1a.wav"
+  ],
+  "salvageScan": [
+   "common/TDS_SFX_SalvageScan_1a.wav"
+  ],
+  "sceneChange": [
+   "common/TDS_SFX_SceneChange_1c.wav"
+  ],
+  "seeAllBitizen": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "selectCharacter": [
+   "common/TDS_SFX_BitizenMoveIn_1a.wav"
+  ],
+  "selectionButtons": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "settingsButton": [
+   "common/TDS_SFX_R2Menu_1_1a.wav",
+   "common/TDS_SFX_R2Menu_3_1a.wav",
+   "common/TDS_SFX_R2Menu_6_1a.wav",
+   "common/TDS_SFX_R2Menu_7_1a.wav",
+   "common/TDS_SFX_R2Menu_8_1a.wav"
+  ],
+  "settingsCheckbox": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "specialCostume": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "startConstruction": [
+   "rare/TDS_SFX_ProdStart_1a.wav"
+  ],
+  "storeButtons": [
+   "common/TDS_SFX_RedButtonPress_1a.wav"
+  ],
+  "subMenus": [
+   "common/TDS_SFX_R2SubMenu_1a.wav"
+  ],
+  "swirlVIP": [
+   "rare/TDS_SFX_VIPSwirl_1a.wav"
+  ],
+  "tapLobby": [
+   "common/TDS_SFX_ResFloor_1a.wav"
+  ],
+  "touchCargo": [
+   "rare/TDS_SFX_TouchCargo_1a.wav"
+  ]
+ },
+ "recovered": [
+  "activateElevator",
+  "addLevel",
+  "anim_spyFound",
+  "assignmentsContinue",
+  "assignmentsDialogue",
+  "assignmentsInstructions",
+  "assignmentsInventory",
+  "bitizensMovedIn",
+  "bottomButtons",
+  "bottomCurrency",
+  "cargoBayContinue",
+  "cargoBayInfo",
+  "characterAlbum",
+  "characterOptions",
+  "collectCraftedItem",
+  "collectItems",
+  "craftingIcon",
+  "cs_aqua",
+  "cs_bobafett_le",
+  "cs_bounty",
+  "cs_c3beat",
+  "cs_cantina",
+  "cs_cloudCitySpa",
+  "cs_colEvtEnd_cevt001",
+  "cs_coms",
+  "cs_dagobah",
+  "cs_darthMed",
+  "cs_decorEnd_de001",
+  "cs_decorateFloor_de001",
+  "cs_det",
+  "cs_droidinter",
+  "cs_droidstore",
+  "cs_dsfire",
+  "cs_exBridge",
+  "cs_holo",
+  "cs_holochess",
+  "cs_hyperCuts",
+  "cs_impCargo",
+  "cs_impMuseum",
+  "cs_impmeet",
+  "cs_interro",
+  "cs_ipParty",
+  "cs_ithoreseFood",
+  "cs_lukeTraining",
+  "cs_mosespa",
+  "cs_obidie",
+  "cs_probe",
+  "cs_rebCargo",
+  "cs_scoopHoth",
+  "cs_spyChewieLose",
+  "cs_spyChewieWin",
+  "cs_spyHanSoloLose",
+  "cs_spyHanSoloWin",
+  "cs_spyLandoLose",
+  "cs_spyLandoWin",
+  "cs_spyLeiaLose",
+  "cs_spyLeiaWin",
+  "cs_spyLukeLose",
+  "cs_spyLukeWin",
+  "cs_superlaser",
+  "cs_tractorBeam",
+  "cs_trashcomp",
+  "cs_wattos",
+  "dialogChange",
+  "dialogLeftR2",
+  "dialogRightR2",
+  "droidReturn",
+  "elevatorBell",
+  "elevatorClose",
+  "elevatorLeftRight",
+  "elevatorOpen",
+  "empContinue",
+  "endConstruction",
+  "evictBitizen",
+  "floorClosed",
+  "floorStocked",
+  "focusFoodFloor",
+  "focusRecreationFloor",
+  "focusResidentialFloor",
+  "focusRetailFloor",
+  "focusServiceFloor",
+  "generalClose",
+  "getCoins",
+  "hireBitizen",
+  "imperialFinishButton",
+  "imperialFloorReward",
+  "imperialMissionReward",
+  "imperialNotice",
+  "menuButtons",
+  "moreCargo",
+  "moveFloor",
+  "moveFloorDown",
+  "pickFloor",
+  "productionFinished",
+  "productionStarted",
+  "redressBitizen",
+  "salvageBays",
+  "salvageInfo",
+  "salvageOK",
+  "salvageScan",
+  "sceneChange",
+  "seeAllBitizen",
+  "selectCharacter",
+  "selectionButtons",
+  "settingsButton",
+  "settingsCheckbox",
+  "specialCostume",
+  "startConstruction",
+  "storeButtons",
+  "subMenus",
+  "swirlVIP",
+  "tapLobby",
+  "touchCargo"
+ ],
+ "derived": [],
+ "no_sample_shipped": [],
+ "orphan_sounddefs": [],
+ "renamed_sounddefs": [
+  {
+   "event": "elevatorBell",
+   "sounddef": "elevatorDing_7"
+  },
+  {
+   "event": "elevatorDisembark",
+   "sounddef": "elevatorDoors_6"
+  },
+  {
+   "event": "floorStocked",
+   "sounddef": "stock_4"
+  },
+  {
+   "event": "getCoins",
+   "sounddef": "coin_1"
+  },
+  {
+   "event": "productionFinished",
+   "sounddef": "stockingReady_3"
+  },
+  {
+   "event": "dialogChange",
+   "sounddef": "v_10"
+  },
+  {
+   "event": "emperorButton",
+   "sounddef": "craftingQuests_86"
+  },
+  {
+   "event": "tapLobby",
+   "sounddef": "tapElevator_111"
+  },
+  {
+   "event": "salvageInfo",
+   "sounddef": "Salvage Info_139"
+  },
+  {
+   "event": "moreCargo",
+   "sounddef": "More Cargo_140"
+  },
+  {
+   "event": "salvageBays",
+   "sounddef": "Salvage Bays_141"
+  },
+  {
+   "event": "salvageOK",
+   "sounddef": "Salvage OK_142"
+  },
+  {
+   "event": "anim_spyFound",
+   "sounddef": "TDS_SFX_CS_Spy_1a_37"
+  },
+  {
+   "event": "anim_vaderEvict",
+   "sounddef": "TDS_SFX_CS_ScapeGoat_1a_35"
+  },
+  {
+   "event": "cs_darthMed",
+   "sounddef": "TDS_SFX_CS_SithMeditation_1a_36"
+  },
+  {
+   "event": "cs_dsfire",
+   "sounddef": "(cs_dsfire)_54"
+  },
+  {
+   "event": "cs_escort",
+   "sounddef": "TDS_SFX_CS_HostageEscort_1a_33"
+  },
+  {
+   "event": "cs_exBridge",
+   "sounddef": "TDS_SFX_CS_ExtendingBridge_1a_32"
+  },
+  {
+   "event": "cs_impMuseum",
+   "sounddef": "TDS_SFX_CS_ImperialMuseum_1a_34"
+  },
+  {
+   "event": "cs_obidie",
+   "sounddef": "cs_blastDoor_55"
+  },
+  {
+   "event": "cs_spyhunt",
+   "sounddef": "TDS_SFX_CS_SpyHunt1_1a_38"
+  },
+  {
+   "event": "cs_spyhunt2",
+   "sounddef": "TDS_SFX_CS_SpyHunt2_1a_39"
+  },
+  {
+   "event": "cs_superlaser",
+   "sounddef": "TDS_SFX_CS_SuperlaserTunnel_1a_40"
+  },
+  {
+   "event": "cs_decorEnd_de001",
+   "sounddef": "cs_decorEnd_122"
+  },
+  {
+   "event": "cs_bobafett_le",
+   "sounddef": "cs_holidayDecorator_123"
+  },
+  {
+   "event": "cs_decorateFloor_de001",
+   "sounddef": "cs_decorateFloor_124"
+  }
+ ],
+ "ducking": {
+  "music": {
+   "duck_volume": 0.0,
+   "fade_seconds": 0.2
+  },
+  "sfx": {
+   "duck_volume": 0.0,
+   "fade_seconds": 0.2
+  },
+  "cutscenes": {
+   "duck_volume": 0.0,
+   "fade_seconds": 0.2
+  },
+  "ambience": {
+   "duck_volume": 0.0,
+   "fade_seconds": 5.0
+  }
+ },
+ "category_volumes": {
+  "master": 0,
+  "music": 0,
+  "sfx": 0,
+  "cutscenes": -3,
+  "ambience": 0
+ },
+ "layered": {
+  "deathstarAmbience2": [
+   {
+    "definition": "/Ambience/Drone1",
+    "takes": [
+     "common/TDS_AMB_DeathStar1_1c.wav"
+    ]
+   },
+   {
+    "definition": "/Ambience/Drone2",
+    "takes": [
+     "common/TDS_AMB_DeathStar2_1b.wav"
+    ]
+   },
+   {
+    "definition": "/Ambience/Drone3",
+    "takes": [
+     "common/TDS_AMB_DeathStarCombo.wav"
+    ]
+   },
+   {
+    "definition": "/Ambience/Drone4",
+    "takes": []
+   },
+   {
+    "definition": "/Ambience/Fly Bys",
+    "takes": [
+     "common/TDS_AMB_MillFlyBy_1a.wav",
+     "common/TDS_AMB_TIEFlyBy_1a.wav",
+     "common/TDS_AMB_XWingFlyBy_1a.wav"
+    ]
+   },
+   {
+    "definition": "/Ambience/Mechanical",
+    "takes": [
+     "common/TDS_AMB_Misc1_1b.wav",
+     "common/TDS_AMB_Misc2_1b.wav",
+     "common/TDS_AMB_Misc3_1b.wav",
+     "common/TDS_AMB_Misc4_1b.wav",
+     "common/TDS_AMB_Misc5_1b.wav",
+     "common/TDS_AMB_Misc6_1b.wav",
+     "common/TDS_AMB_Misc7_1b.wav",
+     "common/TDS_AMB_Misc8_1b.wav",
+     "common/TDS_AMB_Misc9_1b.wav"
+    ]
+   },
+   {
+    "definition": "/Ambience/Drone5",
+    "takes": []
+   }
+  ],
+  "elevatorSequence": [
+   {
+    "definition": "/elevator/start",
+    "takes": [
+     "common/TDS_SFX_ElevatorStart_1b.wav"
+    ]
+   },
+   {
+    "definition": "/elevator/middle",
+    "takes": [
+     "common/TDS_SFX_ElevatorMiddle_1b.wav"
+    ]
+   },
+   {
+    "definition": "/elevator/end",
+    "takes": [
+     "common/TDS_SFX_ElevatorEnd_1b.wav"
+    ]
+   }
+  ]
+ },
+ "muted": [
+  "craftingQuests",
+  "dialogClose",
+  "elevatorDisembark",
+  "emperorLightning"
+ ],
+ "volumes": {
+  "activateElevator": -2.0,
+  "addLevel": -3.0,
+  "anim_spyFound": -3.5,
+  "assignmentsContinue": -1.0,
+  "assignmentsDialogue": -3.0,
+  "assignmentsInstructions": 0.0,
+  "assignmentsInventory": -2.0,
+  "bitizensMovedIn": -3.0,
+  "bottomButtons": -2.0,
+  "bottomCurrency": 0.0,
+  "cargoBayContinue": -2.0,
+  "cargoBayInfo": -2.0,
+  "characterAlbum": 0.0,
+  "characterOptions": 0.0,
+  "collectCraftedItem": -1.0,
+  "collectItems": -1.0,
+  "craftingIcon": -2.0,
+  "cs_aqua": 0.0,
+  "cs_bobafett_le": 0.0,
+  "cs_bounty": 0.0,
+  "cs_c3beat": 0.0,
+  "cs_cantina": 0.0,
+  "cs_cloudCitySpa": 0.0,
+  "cs_colEvtEnd_cevt001": 0.0,
+  "cs_coms": 0.0,
+  "cs_dagobah": 0.0,
+  "cs_darthMed": 0.0,
+  "cs_decorEnd_de001": 0.0,
+  "cs_decorateFloor_de001": 0.0,
+  "cs_det": 0.0,
+  "cs_droidinter": 0.0,
+  "cs_droidstore": 0.0,
+  "cs_dsfire": 0.0,
+  "cs_exBridge": 0.0,
+  "cs_holo": 0.0,
+  "cs_holochess": 0.0,
+  "cs_hyperCuts": 0.0,
+  "cs_impCargo": 0.0,
+  "cs_impMuseum": 0.0,
+  "cs_impmeet": 0.0,
+  "cs_interro": 0.0,
+  "cs_ipParty": -1.0,
+  "cs_ithoreseFood": 0.0,
+  "cs_lukeTraining": 0.0,
+  "cs_mosespa": 0.0,
+  "cs_obidie": 0.0,
+  "cs_probe": 0.0,
+  "cs_rebCargo": 0.0,
+  "cs_scoopHoth": 0.0,
+  "cs_spyChewieLose": 0.0,
+  "cs_spyChewieWin": 0.0,
+  "cs_spyHanSoloLose": 0.0,
+  "cs_spyHanSoloWin": 0.0,
+  "cs_spyLandoLose": 0.0,
+  "cs_spyLandoWin": 0.0,
+  "cs_spyLeiaLose": 0.0,
+  "cs_spyLeiaWin": 0.0,
+  "cs_spyLukeLose": 0.0,
+  "cs_spyLukeWin": 0.0,
+  "cs_superlaser": 0.0,
+  "cs_tractorBeam": 0.0,
+  "cs_trashcomp": 0.0,
+  "cs_wattos": 0.0,
+  "dialogChange": -3.0,
+  "dialogLeftR2": -1.0,
+  "dialogRightR2": -1.0,
+  "droidReturn": -1.0,
+  "elevatorBell": -1.0,
+  "elevatorClose": -10.0,
+  "elevatorLeftRight": 0.0,
+  "elevatorOpen": -10.0,
+  "empContinue": 0.0,
+  "endConstruction": -3.0,
+  "evictBitizen": 0.0,
+  "floorClosed": 0.0,
+  "floorStocked": -1.0,
+  "focusFoodFloor": 0.0,
+  "focusRecreationFloor": 0.0,
+  "focusResidentialFloor": 0.0,
+  "focusRetailFloor": 0.0,
+  "focusServiceFloor": 0.0,
+  "generalClose": -3.0,
+  "getCoins": -7.0,
+  "hireBitizen": 0.0,
+  "imperialFinishButton": -1.0,
+  "imperialFloorReward": -1.0,
+  "imperialMissionReward": -1.0,
+  "imperialNotice": -2.0,
+  "menuButtons": -1.0,
+  "moreCargo": -4.0,
+  "moveFloor": 0.0,
+  "moveFloorDown": 0.0,
+  "pickFloor": -3.0,
+  "productionFinished": -3.0,
+  "productionStarted": -1.0,
+  "redressBitizen": 0.0,
+  "salvageBays": -3.0,
+  "salvageInfo": -2.0,
+  "salvageOK": -1.0,
+  "salvageScan": -1.0,
+  "sceneChange": 0.0,
+  "seeAllBitizen": 0.0,
+  "selectCharacter": -3.0,
+  "selectionButtons": 0.0,
+  "settingsButton": -1.0,
+  "settingsCheckbox": 0.0,
+  "specialCostume": 0.0,
+  "startConstruction": -3.0,
+  "storeButtons": 0.0,
+  "subMenus": -2.0,
+  "swirlVIP": -3.0,
+  "tapLobby": -3.0,
+  "touchCargo": -2.0
+ },
+ "volumes_unused": {
+  "anim_vaderEvict": 0.0,
+  "background": 0.0,
+  "charUnlock": 0.0,
+  "chewieAppear": 0.0,
+  "cs_compactor": 0.0,
+  "cs_escort": 0.0,
+  "cs_soundTEST": 0.0,
+  "cs_spyhunt": 0.0,
+  "cs_spyhunt2": 0.0,
+  "deathstarAmbience": 0.0,
+  "deathstarAmbience2": 0.0,
+  "dialogLeftTutorial": 0.0,
+  "dialogRightTutorial": 0.0,
+  "elevatorSequence": -2.0,
+  "elevatorStartMoving": -5.0,
+  "emperorButton": 0.0,
+  "focusCreativeFloor": -9.0,
+  "imperialIntro": 0.0,
+  "vaderAppear": 0.0
+ },
+ "definitions": {
+  "/Ambience/Drone1": [
+   "common/TDS_AMB_DeathStar1_1c.wav"
+  ],
+  "/Ambience/Drone2": [
+   "common/TDS_AMB_DeathStar2_1b.wav"
+  ],
+  "/Ambience/Drone3": [
+   "common/TDS_AMB_DeathStarCombo.wav"
+  ],
+  "/Ambience/Drone4": [],
+  "/Ambience/Drone5": [],
+  "/Ambience/Fly Bys": [
+   "common/TDS_AMB_MillFlyBy_1a.wav",
+   "common/TDS_AMB_TIEFlyBy_1a.wav",
+   "common/TDS_AMB_XWingFlyBy_1a.wav"
+  ],
+  "/Ambience/Mechanical": [
+   "common/TDS_AMB_Misc1_1b.wav",
+   "common/TDS_AMB_Misc2_1b.wav",
+   "common/TDS_AMB_Misc3_1b.wav",
+   "common/TDS_AMB_Misc4_1b.wav",
+   "common/TDS_AMB_Misc5_1b.wav",
+   "common/TDS_AMB_Misc6_1b.wav",
+   "common/TDS_AMB_Misc7_1b.wav",
+   "common/TDS_AMB_Misc8_1b.wav",
+   "common/TDS_AMB_Misc9_1b.wav"
+  ],
+  "/elevator/end": [
+   "common/TDS_SFX_ElevatorEnd_1b.wav"
+  ],
+  "/elevator/middle": [
+   "common/TDS_SFX_ElevatorMiddle_1b.wav"
+  ],
+  "/elevator/start": [
+   "common/TDS_SFX_ElevatorStart_1b.wav"
+  ],
+  "/music/MusicRandomPlaylist": []
+ },
+ "plays_nothing": [
+  "anim_vaderEvict",
+  "background",
+  "charUnlock",
+  "chewieAppear",
+  "craftingQuests",
+  "cs_compactor",
+  "cs_escort",
+  "cs_soundTEST",
+  "cs_spyhunt",
+  "cs_spyhunt2",
+  "deathstarAmbience",
+  "dialogClose",
+  "dialogLeftTutorial",
+  "dialogRightTutorial",
+  "elevatorDisembark",
+  "elevatorStartMoving",
+  "emperorButton",
+  "emperorLightning",
+  "focusCreativeFloor",
+  "imperialIntro",
+  "vaderAppear"
+ ],
+ "categories": {
+  "activateElevator": "sfx",
+  "addLevel": "sfx",
+  "anim_spyFound": "cutscenes",
+  "anim_vaderEvict": "cutscenes",
+  "assignmentsContinue": "sfx",
+  "assignmentsDialogue": "sfx",
+  "assignmentsInstructions": "sfx",
+  "assignmentsInventory": "sfx",
+  "background": "music",
+  "bitizensMovedIn": "sfx",
+  "bottomButtons": "sfx",
+  "bottomCurrency": "sfx",
+  "cargoBayContinue": "sfx",
+  "cargoBayInfo": "sfx",
+  "charUnlock": "sfx",
+  "characterAlbum": "sfx",
+  "characterOptions": "sfx",
+  "chewieAppear": "sfx",
+  "collectCraftedItem": "sfx",
+  "collectItems": "sfx",
+  "craftingIcon": "sfx",
+  "craftingQuests": "sfx",
+  "cs_aqua": "cutscenes",
+  "cs_bobafett_le": "cutscenes",
+  "cs_bounty": "cutscenes",
+  "cs_c3beat": "cutscenes",
+  "cs_cantina": "cutscenes",
+  "cs_cloudCitySpa": "cutscenes",
+  "cs_colEvtEnd_cevt001": "cutscenes",
+  "cs_compactor": "cutscenes",
+  "cs_coms": "cutscenes",
+  "cs_dagobah": "cutscenes",
+  "cs_darthMed": "cutscenes",
+  "cs_decorEnd_de001": "cutscenes",
+  "cs_decorateFloor_de001": "cutscenes",
+  "cs_det": "cutscenes",
+  "cs_droidinter": "cutscenes",
+  "cs_droidstore": "cutscenes",
+  "cs_dsfire": "cutscenes",
+  "cs_escort": "cutscenes",
+  "cs_exBridge": "cutscenes",
+  "cs_holo": "cutscenes",
+  "cs_holochess": "cutscenes",
+  "cs_hyperCuts": "cutscenes",
+  "cs_impCargo": "cutscenes",
+  "cs_impMuseum": "cutscenes",
+  "cs_impmeet": "cutscenes",
+  "cs_interro": "cutscenes",
+  "cs_ipParty": "cutscenes",
+  "cs_ithoreseFood": "cutscenes",
+  "cs_lukeTraining": "cutscenes",
+  "cs_mosespa": "cutscenes",
+  "cs_obidie": "cutscenes",
+  "cs_probe": "cutscenes",
+  "cs_rebCargo": "cutscenes",
+  "cs_scoopHoth": "cutscenes",
+  "cs_soundTEST": "cutscenes",
+  "cs_spyChewieLose": "cutscenes",
+  "cs_spyChewieWin": "cutscenes",
+  "cs_spyHanSoloLose": "cutscenes",
+  "cs_spyHanSoloWin": "cutscenes",
+  "cs_spyLandoLose": "cutscenes",
+  "cs_spyLandoWin": "cutscenes",
+  "cs_spyLeiaLose": "cutscenes",
+  "cs_spyLeiaWin": "cutscenes",
+  "cs_spyLukeLose": "cutscenes",
+  "cs_spyLukeWin": "cutscenes",
+  "cs_spyhunt": "cutscenes",
+  "cs_spyhunt2": "cutscenes",
+  "cs_superlaser": "cutscenes",
+  "cs_tractorBeam": "cutscenes",
+  "cs_trashcomp": "cutscenes",
+  "cs_wattos": "cutscenes",
+  "deathstarAmbience": "ambience",
+  "deathstarAmbience2": "ambience",
+  "dialogChange": "sfx",
+  "dialogClose": "sfx",
+  "dialogLeftR2": "sfx",
+  "dialogLeftTutorial": "sfx",
+  "dialogRightR2": "sfx",
+  "dialogRightTutorial": "sfx",
+  "droidReturn": "sfx",
+  "duckSettings_ambience": "ambience",
+  "duckSettings_cutscenes": "cutscenes",
+  "duckSettings_music": "music",
+  "duckSettings_sfx": "sfx",
+  "elevatorBell": "sfx",
+  "elevatorClose": "sfx",
+  "elevatorDisembark": "sfx",
+  "elevatorLeftRight": "sfx",
+  "elevatorOpen": "sfx",
+  "elevatorSequence": "sfx",
+  "elevatorStartMoving": "sfx",
+  "empContinue": "sfx",
+  "emperorButton": "sfx",
+  "emperorLightning": "sfx",
+  "endConstruction": "sfx",
+  "evictBitizen": "sfx",
+  "floorClosed": "sfx",
+  "floorStocked": "sfx",
+  "focusCreativeFloor": "sfx",
+  "focusFoodFloor": "sfx",
+  "focusRecreationFloor": "sfx",
+  "focusResidentialFloor": "sfx",
+  "focusRetailFloor": "sfx",
+  "focusServiceFloor": "sfx",
+  "generalClose": "sfx",
+  "getCoins": "sfx",
+  "hireBitizen": "sfx",
+  "imperialFinishButton": "sfx",
+  "imperialFloorReward": "sfx",
+  "imperialIntro": "music",
+  "imperialMissionReward": "sfx",
+  "imperialNotice": "sfx",
+  "menuButtons": "sfx",
+  "moreCargo": "sfx",
+  "moveFloor": "sfx",
+  "moveFloorDown": "sfx",
+  "pickFloor": "sfx",
+  "productionFinished": "sfx",
+  "productionStarted": "sfx",
+  "redressBitizen": "sfx",
+  "salvageBays": "sfx",
+  "salvageInfo": "sfx",
+  "salvageOK": "sfx",
+  "salvageScan": "sfx",
+  "sceneChange": "sfx",
+  "seeAllBitizen": "sfx",
+  "selectCharacter": "sfx",
+  "selectionButtons": "sfx",
+  "settingsButton": "sfx",
+  "settingsCheckbox": "sfx",
+  "specialCostume": "sfx",
+  "startConstruction": "sfx",
+  "storeButtons": "sfx",
+  "subMenus": "sfx",
+  "swirlVIP": "sfx",
+  "tapLobby": "sfx",
+  "touchCargo": "sfx",
+  "vaderAppear": "sfx"
+ },
+ "system_ids": {
+  "activateElevator": 5,
+  "addLevel": 9,
+  "anim_spyFound": 87,
+  "anim_vaderEvict": 88,
+  "assignmentsContinue": 57,
+  "assignmentsDialogue": 55,
+  "assignmentsInstructions": 52,
+  "assignmentsInventory": 48,
+  "background": 69,
+  "bitizensMovedIn": 10,
+  "bottomButtons": 38,
+  "bottomCurrency": 44,
+  "cargoBayContinue": 53,
+  "cargoBayInfo": 56,
+  "charUnlock": 75,
+  "characterAlbum": 82,
+  "characterOptions": 32,
+  "chewieAppear": 73,
+  "collectCraftedItem": 54,
+  "collectItems": 50,
+  "craftingIcon": 41,
+  "craftingQuests": 40,
+  "cs_aqua": 89,
+  "cs_bobafett_le": 133,
+  "cs_bounty": 90,
+  "cs_c3beat": 91,
+  "cs_cantina": 92,
+  "cs_cloudCitySpa": 93,
+  "cs_colEvtEnd_cevt001": 137,
+  "cs_compactor": 94,
+  "cs_coms": 121,
+  "cs_dagobah": 95,
+  "cs_darthMed": 96,
+  "cs_decorEnd_de001": 132,
+  "cs_decorateFloor_de001": 134,
+  "cs_det": 97,
+  "cs_droidinter": 98,
+  "cs_droidstore": 99,
+  "cs_dsfire": 100,
+  "cs_escort": 101,
+  "cs_exBridge": 102,
+  "cs_holo": 103,
+  "cs_holochess": 104,
+  "cs_hyperCuts": 105,
+  "cs_impCargo": 136,
+  "cs_impMuseum": 106,
+  "cs_impmeet": 107,
+  "cs_interro": 108,
+  "cs_ipParty": 138,
+  "cs_ithoreseFood": 109,
+  "cs_lukeTraining": 110,
+  "cs_mosespa": 111,
+  "cs_obidie": 112,
+  "cs_probe": 139,
+  "cs_rebCargo": 135,
+  "cs_scoopHoth": 113,
+  "cs_soundTEST": 114,
+  "cs_spyChewieLose": 122,
+  "cs_spyChewieWin": 123,
+  "cs_spyHanSoloLose": 124,
+  "cs_spyHanSoloWin": 125,
+  "cs_spyLandoLose": 126,
+  "cs_spyLandoWin": 127,
+  "cs_spyLeiaLose": 128,
+  "cs_spyLeiaWin": 129,
+  "cs_spyLukeLose": 130,
+  "cs_spyLukeWin": 131,
+  "cs_spyhunt": 115,
+  "cs_spyhunt2": 116,
+  "cs_superlaser": 117,
+  "cs_tractorBeam": 118,
+  "cs_trashcomp": 120,
+  "cs_wattos": 119,
+  "deathstarAmbience": 71,
+  "deathstarAmbience2": 72,
+  "dialogChange": 14,
+  "dialogClose": 15,
+  "dialogLeftR2": 26,
+  "dialogLeftTutorial": 29,
+  "dialogRightR2": 25,
+  "dialogRightTutorial": 28,
+  "droidReturn": 63,
+  "duckSettings_ambience": 68,
+  "duckSettings_cutscenes": 67,
+  "duckSettings_music": 65,
+  "duckSettings_sfx": 66,
+  "elevatorBell": 0,
+  "elevatorClose": 4,
+  "elevatorDisembark": 1,
+  "elevatorLeftRight": 30,
+  "elevatorOpen": 2,
+  "elevatorSequence": 6,
+  "elevatorStartMoving": 3,
+  "empContinue": 24,
+  "emperorButton": 39,
+  "emperorLightning": 80,
+  "endConstruction": 8,
+  "evictBitizen": 76,
+  "floorClosed": 85,
+  "floorStocked": 11,
+  "focusCreativeFloor": 16,
+  "focusFoodFloor": 17,
+  "focusRecreationFloor": 18,
+  "focusResidentialFloor": 21,
+  "focusRetailFloor": 19,
+  "focusServiceFloor": 20,
+  "generalClose": 31,
+  "getCoins": 12,
+  "hireBitizen": 35,
+  "imperialFinishButton": 58,
+  "imperialFloorReward": 43,
+  "imperialIntro": 70,
+  "imperialMissionReward": 42,
+  "imperialNotice": 51,
+  "menuButtons": 27,
+  "moreCargo": 60,
+  "moveFloor": 77,
+  "moveFloorDown": 81,
+  "pickFloor": 33,
+  "productionFinished": 13,
+  "productionStarted": 7,
+  "redressBitizen": 78,
+  "salvageBays": 61,
+  "salvageInfo": 59,
+  "salvageOK": 62,
+  "salvageScan": 64,
+  "sceneChange": 22,
+  "seeAllBitizen": 36,
+  "selectCharacter": 34,
+  "selectionButtons": 46,
+  "settingsButton": 45,
+  "settingsCheckbox": 86,
+  "specialCostume": 47,
+  "startConstruction": 79,
+  "storeButtons": 37,
+  "subMenus": 23,
+  "swirlVIP": 83,
+  "tapLobby": 49,
+  "touchCargo": 84,
+  "vaderAppear": 74
+ }
+}

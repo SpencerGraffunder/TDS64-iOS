@@ -1,0 +1,909 @@
+{
+ "common": {
+  "codec": "PCM16",
+  "samples": [
+   {
+    "name": "TDS_AMB_DeathStar1_1c",
+    "file": "TDS_AMB_DeathStar1_1c.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 17.39
+   },
+   {
+    "name": "TDS_AMB_DeathStar2_1b",
+    "file": "TDS_AMB_DeathStar2_1b.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 17.39
+   },
+   {
+    "name": "TDS_AMB_DeathStarCombo",
+    "file": "TDS_AMB_DeathStarCombo.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 17.42
+   },
+   {
+    "name": "TDS_AMB_MillFlyBy_1a",
+    "file": "TDS_AMB_MillFlyBy_1a.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 6.21
+   },
+   {
+    "name": "TDS_AMB_Misc1_1b",
+    "file": "TDS_AMB_Misc1_1b.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 9.38
+   },
+   {
+    "name": "TDS_AMB_Misc2_1b",
+    "file": "TDS_AMB_Misc2_1b.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 3.81
+   },
+   {
+    "name": "TDS_AMB_Misc3_1b",
+    "file": "TDS_AMB_Misc3_1b.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 6.33
+   },
+   {
+    "name": "TDS_AMB_Misc4_1b",
+    "file": "TDS_AMB_Misc4_1b.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 12.49
+   },
+   {
+    "name": "TDS_AMB_Misc5_1b",
+    "file": "TDS_AMB_Misc5_1b.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 10.04
+   },
+   {
+    "name": "TDS_AMB_Misc6_1b",
+    "file": "TDS_AMB_Misc6_1b.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 7.71
+   },
+   {
+    "name": "TDS_AMB_Misc7_1b",
+    "file": "TDS_AMB_Misc7_1b.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 12.28
+   },
+   {
+    "name": "TDS_AMB_Misc8_1b",
+    "file": "TDS_AMB_Misc8_1b.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 13.74
+   },
+   {
+    "name": "TDS_AMB_Misc9_1b",
+    "file": "TDS_AMB_Misc9_1b.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 9.8
+   },
+   {
+    "name": "TDS_AMB_TIEFlyBy_1a",
+    "file": "TDS_AMB_TIEFlyBy_1a.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 5.38
+   },
+   {
+    "name": "TDS_AMB_XWingFlyBy_1a",
+    "file": "TDS_AMB_XWingFlyBy_1a.wav",
+    "freq": 12000,
+    "chans": 1,
+    "seconds": 8.0
+   },
+   {
+    "name": "TDS_SFX_BitizenMoveIn_1a",
+    "file": "TDS_SFX_BitizenMoveIn_1a.wav",
+    "freq": 16000,
+    "chans": 1,
+    "seconds": 0.39
+   },
+   {
+    "name": "TDS_SFX_DialogChange_1c",
+    "file": "TDS_SFX_DialogChange_1c.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.71
+   },
+   {
+    "name": "TDS_SFX_DroidReturn_1a",
+    "file": "TDS_SFX_DroidReturn_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 3.91
+   },
+   {
+    "name": "TDS_SFX_ElevatorClose_1a",
+    "file": "TDS_SFX_ElevatorClose_1a.wav",
+    "freq": 16000,
+    "chans": 1,
+    "seconds": 1.37
+   },
+   {
+    "name": "TDS_SFX_ElevatorEnd_1b",
+    "file": "TDS_SFX_ElevatorEnd_1b.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 1.83
+   },
+   {
+    "name": "TDS_SFX_ElevatorMiddle_1b",
+    "file": "TDS_SFX_ElevatorMiddle_1b.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 1.11
+   },
+   {
+    "name": "TDS_SFX_ElevatorOpen_1a",
+    "file": "TDS_SFX_ElevatorOpen_1a.wav",
+    "freq": 16000,
+    "chans": 1,
+    "seconds": 1.37
+   },
+   {
+    "name": "TDS_SFX_ElevatorStart_1b",
+    "file": "TDS_SFX_ElevatorStart_1b.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 1.13
+   },
+   {
+    "name": "TDS_SFX_EmpLeft_1a",
+    "file": "TDS_SFX_EmpLeft_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.6
+   },
+   {
+    "name": "TDS_SFX_FoodFloor_1a",
+    "file": "TDS_SFX_FoodFloor_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.84
+   },
+   {
+    "name": "TDS_SFX_GeneralClose_1a",
+    "file": "TDS_SFX_GeneralClose_1a.wav",
+    "freq": 16000,
+    "chans": 1,
+    "seconds": 0.49
+   },
+   {
+    "name": "TDS_SFX_GetCoins_1c",
+    "file": "TDS_SFX_GetCoins_1c.wav",
+    "freq": 16000,
+    "chans": 1,
+    "seconds": 0.24
+   },
+   {
+    "name": "TDS_SFX_ProdEnd_1a",
+    "file": "TDS_SFX_ProdEnd_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 1.47
+   },
+   {
+    "name": "TDS_SFX_ProdEnd_1b",
+    "file": "TDS_SFX_ProdEnd_1b.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.81
+   },
+   {
+    "name": "TDS_SFX_R2Left_1_1a",
+    "file": "TDS_SFX_R2Left_1_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.47
+   },
+   {
+    "name": "TDS_SFX_R2Left_2_1a",
+    "file": "TDS_SFX_R2Left_2_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.9
+   },
+   {
+    "name": "TDS_SFX_R2Left_3_1a",
+    "file": "TDS_SFX_R2Left_3_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.8
+   },
+   {
+    "name": "TDS_SFX_R2Left_4_1a",
+    "file": "TDS_SFX_R2Left_4_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 1.06
+   },
+   {
+    "name": "TDS_SFX_R2Left_5_1a",
+    "file": "TDS_SFX_R2Left_5_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.27
+   },
+   {
+    "name": "TDS_SFX_R2Left_6_1a",
+    "file": "TDS_SFX_R2Left_6_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.35
+   },
+   {
+    "name": "TDS_SFX_R2Left_7_1a",
+    "file": "TDS_SFX_R2Left_7_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.62
+   },
+   {
+    "name": "TDS_SFX_R2Menu_1_1a",
+    "file": "TDS_SFX_R2Menu_1_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.95
+   },
+   {
+    "name": "TDS_SFX_R2Menu_3_1a",
+    "file": "TDS_SFX_R2Menu_3_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.31
+   },
+   {
+    "name": "TDS_SFX_R2Menu_6_1a",
+    "file": "TDS_SFX_R2Menu_6_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.7
+   },
+   {
+    "name": "TDS_SFX_R2Menu_7_1a",
+    "file": "TDS_SFX_R2Menu_7_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.97
+   },
+   {
+    "name": "TDS_SFX_R2Menu_8_1a",
+    "file": "TDS_SFX_R2Menu_8_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 1.45
+   },
+   {
+    "name": "TDS_SFX_R2Right_1_1a",
+    "file": "TDS_SFX_R2Right_1_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.67
+   },
+   {
+    "name": "TDS_SFX_R2Right_2_1a",
+    "file": "TDS_SFX_R2Right_2_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.32
+   },
+   {
+    "name": "TDS_SFX_R2Right_4_1a",
+    "file": "TDS_SFX_R2Right_4_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.39
+   },
+   {
+    "name": "TDS_SFX_R2SubMenu_1a",
+    "file": "TDS_SFX_R2SubMenu_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.95
+   },
+   {
+    "name": "TDS_SFX_RecFloor_1a",
+    "file": "TDS_SFX_RecFloor_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.84
+   },
+   {
+    "name": "TDS_SFX_RedButtonAppear_1a",
+    "file": "TDS_SFX_RedButtonAppear_1a.wav",
+    "freq": 16000,
+    "chans": 1,
+    "seconds": 1.07
+   },
+   {
+    "name": "TDS_SFX_RedButtonPress_1a",
+    "file": "TDS_SFX_RedButtonPress_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.23
+   },
+   {
+    "name": "TDS_SFX_ResFloor_1a",
+    "file": "TDS_SFX_ResFloor_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.84
+   },
+   {
+    "name": "TDS_SFX_Restock_1a",
+    "file": "TDS_SFX_Restock_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.78
+   },
+   {
+    "name": "TDS_SFX_RetailFloor_1a",
+    "file": "TDS_SFX_RetailFloor_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 1.5
+   },
+   {
+    "name": "TDS_SFX_SalvageScan_1a",
+    "file": "TDS_SFX_SalvageScan_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 4.12
+   },
+   {
+    "name": "TDS_SFX_SceneChange_1c",
+    "file": "TDS_SFX_SceneChange_1c.wav",
+    "freq": 16000,
+    "chans": 1,
+    "seconds": 0.88
+   },
+   {
+    "name": "TDS_SFX_ServiceFloor_1a",
+    "file": "TDS_SFX_ServiceFloor_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.84
+   },
+   {
+    "name": "TDS_SFX_Stocked_1a",
+    "file": "TDS_SFX_Stocked_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.96
+   }
+  ]
+ },
+ "cutscenes": {
+  "codec": "PCM16",
+  "samples": [
+   {
+    "name": "TDS_SFX_CS_MosEspa_1c",
+    "file": "TDS_SFX_CS_MosEspa_1c.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 8.23
+   }
+  ]
+ },
+ "cutscenes_download": {
+  "codec": "PCM16",
+  "samples": [
+   {
+    "name": "TDS_SFX_CS_DecorateEnd_1a",
+    "file": "TDS_SFX_CS_DecorateEnd_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 7.53
+   },
+   {
+    "name": "TDS_SFX_CS_DecorateFloor_1a",
+    "file": "TDS_SFX_CS_DecorateFloor_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 4.0
+   },
+   {
+    "name": "TDS_SFX_CS_Aquarium_1c",
+    "file": "TDS_SFX_CS_Aquarium_1c.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 8.67
+   },
+   {
+    "name": "TDS_SFX_CS_Bounty_1a",
+    "file": "TDS_SFX_CS_Bounty_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 9.13
+   },
+   {
+    "name": "TDS_SFX_CS_Cantina_1a",
+    "file": "TDS_SFX_CS_Cantina_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 5.67
+   },
+   {
+    "name": "TDS_SFX_CS_CargoImperial_1a",
+    "file": "TDS_SFX_CS_CargoImperial_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 5.33
+   },
+   {
+    "name": "TDS_SFX_CS_CargoRebel_1a",
+    "file": "TDS_SFX_CS_CargoRebel_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 5.33
+   },
+   {
+    "name": "TDS_SFX_CS_ChewieLose_1a",
+    "file": "TDS_SFX_CS_ChewieLose_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 9.87
+   },
+   {
+    "name": "TDS_SFX_CS_ChewieWin_1a",
+    "file": "TDS_SFX_CS_ChewieWin_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 9.87
+   },
+   {
+    "name": "TDS_SFX_CS_CloudCitySpa_1a",
+    "file": "TDS_SFX_CS_CloudCitySpa_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.07
+   },
+   {
+    "name": "TDS_SFX_CS_Communication_1a",
+    "file": "TDS_SFX_CS_Communication_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 5.0
+   },
+   {
+    "name": "TDS_SFX_CS_DagobahApartment_1b",
+    "file": "TDS_SFX_CS_DagobahApartment_1b.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 6.67
+   },
+   {
+    "name": "TDS_SFX_CS_DeathStarKills_1c",
+    "file": "TDS_SFX_CS_DeathStarKills_1c.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 16.07
+   },
+   {
+    "name": "TDS_SFX_CS_DecorEnd_1b",
+    "file": "TDS_SFX_CS_DecorEnd_1b.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 8.9
+   },
+   {
+    "name": "TDS_SFX_CS_DetentEscape_1c",
+    "file": "TDS_SFX_CS_DetentEscape_1c.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 5.0
+   },
+   {
+    "name": "TDS_SFX_CS_DroidInter_1c",
+    "file": "TDS_SFX_CS_DroidInter_1c.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.42
+   },
+   {
+    "name": "TDS_SFX_CS_DroidStore_1b",
+    "file": "TDS_SFX_CS_DroidStore_1b.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 9.85
+   },
+   {
+    "name": "TDS_SFX_CS_ExtendingBridge_1e",
+    "file": "TDS_SFX_CS_ExtendingBridge_1e.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 4.8
+   },
+   {
+    "name": "TDS_SFX_CS_HanLose_1a",
+    "file": "TDS_SFX_CS_HanLose_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 5.33
+   },
+   {
+    "name": "TDS_SFX_CS_HanWin_1a",
+    "file": "TDS_SFX_CS_HanWin_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.0
+   },
+   {
+    "name": "TDS_SFX_CS_HolidayDecorator_1a",
+    "file": "TDS_SFX_CS_HolidayDecorator_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 11.46
+   },
+   {
+    "name": "TDS_SFX_CS_Holochess_1c",
+    "file": "TDS_SFX_CS_Holochess_1c.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 6.2
+   },
+   {
+    "name": "TDS_SFX_CS_HolonetCineplex_1b",
+    "file": "TDS_SFX_CS_HolonetCineplex_1b.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 8.0
+   },
+   {
+    "name": "TDS_SFX_CS_Hyper Cuts_1b",
+    "file": "TDS_SFX_CS_Hyper Cuts_1b.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.0
+   },
+   {
+    "name": "TDS_SFX_CS_ImpMeet_1a",
+    "file": "TDS_SFX_CS_ImpMeet_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 7.33
+   },
+   {
+    "name": "TDS_SFX_CS_ImperialDecorator_1a",
+    "file": "TDS_SFX_CS_ImperialDecorator_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 11.27
+   },
+   {
+    "name": "TDS_SFX_CS_ImperialEnd_1a",
+    "file": "TDS_SFX_CS_ImperialEnd_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 14.0
+   },
+   {
+    "name": "TDS_SFX_CS_ImperialMarches_1a",
+    "file": "TDS_SFX_CS_ImperialMarches_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 14.0
+   },
+   {
+    "name": "TDS_SFX_CS_ImperialMuseum_1d",
+    "file": "TDS_SFX_CS_ImperialMuseum_1d.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 6.87
+   },
+   {
+    "name": "TDS_SFX_CS_InterroChamber_1d",
+    "file": "TDS_SFX_CS_InterroChamber_1d.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 7.4
+   },
+   {
+    "name": "TDS_SFX_CS_IthoreseFood_1b",
+    "file": "TDS_SFX_CS_IthoreseFood_1b.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 5.27
+   },
+   {
+    "name": "TDS_SFX_CS_LandoLose_1a",
+    "file": "TDS_SFX_CS_LandoLose_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.0
+   },
+   {
+    "name": "TDS_SFX_CS_LandoWin_1a",
+    "file": "TDS_SFX_CS_LandoWin_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.0
+   },
+   {
+    "name": "TDS_SFX_CS_LeiaLose_1a",
+    "file": "TDS_SFX_CS_LeiaLose_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.0
+   },
+   {
+    "name": "TDS_SFX_CS_LeiaWin_1a",
+    "file": "TDS_SFX_CS_LeiaWin_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.0
+   },
+   {
+    "name": "TDS_SFX_CS_LukeLose_1a",
+    "file": "TDS_SFX_CS_LukeLose_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.0
+   },
+   {
+    "name": "TDS_SFX_CS_LukeTraining_1b",
+    "file": "TDS_SFX_CS_LukeTraining_1b.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 9.2
+   },
+   {
+    "name": "TDS_SFX_CS_LukeWin_1a",
+    "file": "TDS_SFX_CS_LukeWin_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.0
+   },
+   {
+    "name": "TDS_SFX_CS_ProbeLaunch_1a",
+    "file": "TDS_SFX_CS_ProbeLaunch_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 8.27
+   },
+   {
+    "name": "TDS_SFX_CS_ScoopHoth_1d",
+    "file": "TDS_SFX_CS_ScoopHoth_1d.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 6.4
+   },
+   {
+    "name": "TDS_SFX_CS_SithMeditation_1d",
+    "file": "TDS_SFX_CS_SithMeditation_1d.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 9.06
+   },
+   {
+    "name": "TDS_SFX_CS_Spy_1b",
+    "file": "TDS_SFX_CS_Spy_1b.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 2.93
+   },
+   {
+    "name": "TDS_SFX_CS_SuperlaserTunnel_1e",
+    "file": "TDS_SFX_CS_SuperlaserTunnel_1e.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 8.0
+   },
+   {
+    "name": "TDS_SFX_CS_TatooineApartment_1a",
+    "file": "TDS_SFX_CS_TatooineApartment_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 8.27
+   },
+   {
+    "name": "TDS_SFX_CS_TractorBeam_1b",
+    "file": "TDS_SFX_CS_TractorBeam_1b.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 6.0
+   },
+   {
+    "name": "TDS_SFX_CS_TrashComp_1a",
+    "file": "TDS_SFX_CS_TrashComp_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 10.0
+   },
+   {
+    "name": "TDS_SFX_CS_VadarvsObi_1d",
+    "file": "TDS_SFX_CS_VadarvsObi_1d.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 9.24
+   },
+   {
+    "name": "TDS_SFX_CS_Wattos_1a",
+    "file": "TDS_SFX_CS_Wattos_1a.wav",
+    "freq": 24000,
+    "chans": 1,
+    "seconds": 8.53
+   }
+  ]
+ },
+ "music": {
+  "codec": "MPEG",
+  "samples": [
+   {
+    "name": "TDS_CantinaStinger_Short_8bit_1b",
+    "file": "TDS_CantinaStinger_Short_8bit_1b.mp3",
+    "freq": 44100,
+    "chans": 2,
+    "seconds": 4.6
+   },
+   {
+    "name": "TDS_ImeperialStinger_8bit_2b",
+    "file": "TDS_ImeperialStinger_8bit_2b.mp3",
+    "freq": 44100,
+    "chans": 2,
+    "seconds": 5.04
+   },
+   {
+    "name": "TDS_MUS_CantinaStingerLong_1a",
+    "file": "TDS_MUS_CantinaStingerLong_1a.mp3",
+    "freq": 44100,
+    "chans": 2,
+    "seconds": 17.08
+   },
+   {
+    "name": "TDS_MUS_CantinaStingerShort_1a",
+    "file": "TDS_MUS_CantinaStingerShort_1a.mp3",
+    "freq": 44100,
+    "chans": 2,
+    "seconds": 4.6
+   },
+   {
+    "name": "TDS_MUS_CantinaTheme_1b",
+    "file": "TDS_MUS_CantinaTheme_1b.mp3",
+    "freq": 44100,
+    "chans": 2,
+    "seconds": 33.02
+   },
+   {
+    "name": "TDS_MUS_ForceTheme_1b",
+    "file": "TDS_MUS_ForceTheme_1b.mp3",
+    "freq": 44100,
+    "chans": 2,
+    "seconds": 37.2
+   },
+   {
+    "name": "TDS_MUS_ImperialStinger_1c",
+    "file": "TDS_MUS_ImperialStinger_1c.mp3",
+    "freq": 44100,
+    "chans": 2,
+    "seconds": 6.32
+   },
+   {
+    "name": "TDS_MUS_Imperial_1c",
+    "file": "TDS_MUS_Imperial_1c.mp3",
+    "freq": 44100,
+    "chans": 2,
+    "seconds": 74.19
+   },
+   {
+    "name": "TDS_MUS_MainStarWarsTheme_1d",
+    "file": "TDS_MUS_MainStarWarsTheme_1d.mp3",
+    "freq": 44100,
+    "chans": 2,
+    "seconds": 86.86
+   },
+   {
+    "name": "TDS_Silence",
+    "file": "TDS_Silence.mp3",
+    "freq": 44100,
+    "chans": 1,
+    "seconds": 5.02
+   }
+  ]
+ },
+ "rare": {
+  "codec": "PCM16",
+  "samples": [
+   {
+    "name": "TDS_SFX_EmpUI_1a",
+    "file": "TDS_SFX_EmpUI_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.37
+   },
+   {
+    "name": "TDS_SFX_Vadar_1a",
+    "file": "TDS_SFX_Vadar_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 2.65
+   },
+   {
+    "name": "TDS_SFX_Evict_1a",
+    "file": "TDS_SFX_Evict_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.63
+   },
+   {
+    "name": "TDS_SFX_FloorClose_1a",
+    "file": "TDS_SFX_FloorClose_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 1.68
+   },
+   {
+    "name": "TDS_SFX_MoveFloorDown_1a",
+    "file": "TDS_SFX_MoveFloorDown_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.72
+   },
+   {
+    "name": "TDS_SFX_MoveFloorUp_1a",
+    "file": "TDS_SFX_MoveFloorUp_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.72
+   },
+   {
+    "name": "TDS_SFX_ProdStart_1a",
+    "file": "TDS_SFX_ProdStart_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 1.35
+   },
+   {
+    "name": "TDS_SFX_ReDress_1a",
+    "file": "TDS_SFX_ReDress_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.2
+   },
+   {
+    "name": "TDS_SFX_ReDress_2a",
+    "file": "TDS_SFX_ReDress_2a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.21
+   },
+   {
+    "name": "TDS_SFX_ReDress_3a",
+    "file": "TDS_SFX_ReDress_3a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 0.21
+   },
+   {
+    "name": "TDS_SFX_TouchCargo_1a",
+    "file": "TDS_SFX_TouchCargo_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 2.27
+   },
+   {
+    "name": "TDS_SFX_VIPSwirl_1a",
+    "file": "TDS_SFX_VIPSwirl_1a.wav",
+    "freq": 19000,
+    "chans": 1,
+    "seconds": 2.48
+   }
+  ]
+ }
+}

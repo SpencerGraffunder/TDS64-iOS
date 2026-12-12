@@ -1,0 +1,104 @@
+{
+ "sizes": {
+  "bottom_bttn_down": [
+   236,
+   72
+  ],
+  "ff_bit_box": [
+   142,
+   186
+  ],
+  "ff_bit_box_down": [
+   142,
+   186
+  ],
+  "ff_bit_box_hire": [
+   142,
+   186
+  ],
+  "ff_bit_box_hire_down": [
+   142,
+   186
+  ],
+  "ff_bit_box_locked": [
+   142,
+   186
+  ],
+  "ff_bit_locked_box": [
+   142,
+   180
+  ],
+  "ff_bottom_info_bar": [
+   464,
+   60
+  ],
+  "ff_green_stock_bttn": [
+   328,
+   66
+  ],
+  "ff_green_stock_bttn_down": [
+   328,
+   66
+  ],
+  "ff_hire_box": [
+   364,
+   180
+  ],
+  "ff_item_lock": [
+   32,
+   38
+  ],
+  "ff_locked_box": [
+   374,
+   180
+  ],
+  "ff_red_stock_bttn": [
+   328,
+   66
+  ],
+  "ff_red_stock_bttn_down": [
+   328,
+   66
+  ],
+  "ff_restock_box": [
+   364,
+   180
+  ],
+  "ff_selling_box": [
+   364,
+   180
+  ],
+  "ff_stocking_box": [
+   364,
+   180
+  ],
+  "ff_yellow_stock_bttn": [
+   328,
+   66
+  ],
+  "ff_yellow_stock_bttn_down": [
+   328,
+   66
+  ],
+  "smallbux": [
+   44,
+   30
+  ],
+  "star_badge": [
+   46,
+   46
+  ],
+  "ff_bottom_bttn": [
+   236,
+   72
+  ],
+  "move_arrows": [
+   37,
+   26
+  ],
+  "ff_bit_lock": [
+   58,
+   72
+  ]
+ }
+}

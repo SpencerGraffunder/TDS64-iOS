@@ -1,0 +1,1495 @@
+{
+ "races": [
+  {
+   "uid": "Race001",
+   "name": "Aqualish",
+   "template": "Aqualish",
+   "atlas": "aqualish",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "faceItem2",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 15,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "hair": {
+     "randomColorOptions": [
+      "7e7e57",
+      "c0bfbe",
+      "363636"
+     ]
+    },
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race002",
+   "name": "Arcona",
+   "template": "Arcona",
+   "atlas": "arcona",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 5,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    4.0,
+    3.44,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race003",
+   "name": "Bith",
+   "template": "Bith",
+   "atlas": "bith",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 20,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race004",
+   "name": "Bothan",
+   "template": "Bothan",
+   "atlas": "bothan",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 10,
+   "buxCost": 1,
+   "characterAlbumSort": 5,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race005",
+   "name": "Chadra-fan",
+   "template": "Chadra-fan",
+   "atlas": "chadra-fan",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 13,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race006",
+   "name": "Chiss",
+   "template": "Chiss",
+   "atlas": "chiss",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 8,
+   "buxCost": 1,
+   "characterAlbumSort": 6,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    3.44,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race007",
+   "name": "Devaronian",
+   "template": "Devaronian",
+   "atlas": "devaronian",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 15,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race008",
+   "name": "Duros",
+   "template": "Duros",
+   "atlas": "duros",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 15,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race009",
+   "name": "Ewok",
+   "template": "Ewok",
+   "atlas": "ewok",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head"
+   ],
+   "has_art": true,
+   "baseRaceCost": 3,
+   "buxCost": 1,
+   "characterAlbumSort": 5,
+   "tiers": [
+    0.0,
+    8.33,
+    4.0,
+    3.44,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race010",
+   "name": "Gamorrean",
+   "template": "Gamorean",
+   "atlas": "gamorean",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 20,
+   "buxCost": 1,
+   "characterAlbumSort": 11,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race011",
+   "name": "Gand",
+   "template": "Gand",
+   "atlas": "gand",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "faceItem1",
+    "feet",
+    "head",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 10,
+   "buxCost": 1,
+   "characterAlbumSort": 6,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race012",
+   "name": "Geonosian",
+   "template": "Geonosian",
+   "atlas": "geonosian",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 10,
+   "buxCost": 1,
+   "characterAlbumSort": 6,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race013",
+   "name": "Gran",
+   "template": "Gran",
+   "atlas": "gran",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 5,
+   "buxCost": 1,
+   "characterAlbumSort": 11,
+   "tiers": [
+    0.0,
+    0.0,
+    4.0,
+    3.44,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race014",
+   "name": "Gungan",
+   "template": "Gungan",
+   "atlas": "gungan",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 5,
+   "buxCost": 1,
+   "characterAlbumSort": 5,
+   "tiers": [
+    0.0,
+    0.0,
+    4.0,
+    3.44,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race015",
+   "name": "Ithorian",
+   "template": "Ithorian",
+   "atlas": "ithorian",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 54,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race017",
+   "name": "Kaminoan",
+   "template": "Kaminoan",
+   "atlas": "kaminoan",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 65,
+   "buxCost": 1,
+   "characterAlbumSort": 6,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race018",
+   "name": "Kel Dor",
+   "template": "Keldor",
+   "atlas": "keldor",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "head",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 18,
+   "buxCost": 1,
+   "characterAlbumSort": 5,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race019",
+   "name": "Kubaz",
+   "template": "Kubaz",
+   "atlas": "kubaz",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 27,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race020",
+   "name": "Mon Calamari",
+   "template": "MonCalamari",
+   "atlas": "monCalamari",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 3,
+   "buxCost": 1,
+   "characterAlbumSort": 5,
+   "tiers": [
+    0.0,
+    8.33,
+    4.0,
+    3.44,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race022",
+   "name": "Nautolan",
+   "template": null,
+   "atlas": null,
+   "has_template": false,
+   "template_parts": [],
+   "has_art": false,
+   "baseRaceCost": null,
+   "buxCost": 1,
+   "characterAlbumSort": 5,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race023",
+   "name": "Quarren",
+   "template": "Quarren",
+   "atlas": null,
+   "has_template": false,
+   "template_parts": [],
+   "has_art": false,
+   "baseRaceCost": null,
+   "buxCost": 1,
+   "characterAlbumSort": 11,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race025",
+   "name": "Rodian",
+   "template": "Rodian",
+   "atlas": "rodian",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 5,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    4.0,
+    3.44,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race026",
+   "name": "Skakoan",
+   "template": "Skakoan",
+   "atlas": "skakoan",
+   "has_template": true,
+   "template_parts": [
+    "eyes",
+    "faceItem1",
+    "feet",
+    "head",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 90,
+   "buxCost": 1,
+   "characterAlbumSort": 6,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race027",
+   "name": "Snivvian",
+   "template": "Snivvian",
+   "atlas": "snivvian",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 8,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    3.44,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "hair": {
+     "randomColorOptions": [
+      "2c1707",
+      "575757",
+      "42302B",
+      "1e1e1e",
+      "783d2c",
+      "a02f0e"
+     ]
+    },
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race028",
+   "name": "Sullustan",
+   "template": "Sullustan",
+   "atlas": "sullustan",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 20,
+   "buxCost": 1,
+   "characterAlbumSort": 5,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race029",
+   "name": "Talz",
+   "template": "Talz",
+   "atlas": "talz",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "eyes",
+    "feet",
+    "head"
+   ],
+   "has_art": true,
+   "baseRaceCost": 77,
+   "buxCost": 1,
+   "characterAlbumSort": 10,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColorOptions": [
+      "383632"
+     ],
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race030",
+   "name": "Togruta",
+   "template": "Togruta",
+   "atlas": "togruta",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 35,
+   "buxCost": 1,
+   "characterAlbumSort": 5,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race031",
+   "name": "Toydarian",
+   "template": "Toydarian",
+   "atlas": "toydarian",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 3,
+   "buxCost": 1,
+   "characterAlbumSort": 6,
+   "tiers": [
+    0.0,
+    8.33,
+    4.0,
+    3.44,
+    2.83,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race032",
+   "name": "Trandoshan",
+   "template": "Trandoshan",
+   "atlas": "trandoshan",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "feet",
+    "head",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 35,
+   "buxCost": 1,
+   "characterAlbumSort": 6,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race034",
+   "name": "Twi'lek",
+   "template": "Twilek",
+   "atlas": "twilek",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 18,
+   "buxCost": 1,
+   "characterAlbumSort": 11,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race035",
+   "name": "Ubese",
+   "template": null,
+   "atlas": null,
+   "has_template": false,
+   "template_parts": [],
+   "has_art": false,
+   "baseRaceCost": null,
+   "buxCost": 1,
+   "characterAlbumSort": 11,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race036",
+   "name": "Ugnaught",
+   "template": "Ugnaught",
+   "atlas": "ugnaught",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "bodyItem2",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 13,
+   "buxCost": 1,
+   "characterAlbumSort": 6,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.64,
+    2.29,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race038",
+   "name": "Weequay",
+   "template": "Weequay",
+   "atlas": "weequay",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 18,
+   "buxCost": 1,
+   "characterAlbumSort": 11,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.1,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race039",
+   "name": "Wookiee",
+   "template": "Wookiee",
+   "atlas": "wookiee",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "faceItem1",
+    "feet",
+    "head",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 44,
+   "buxCost": 1,
+   "characterAlbumSort": 5,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {}
+  },
+  {
+   "uid": "Race040",
+   "name": "Zabrak",
+   "template": "Zabrak",
+   "atlas": "zabrak",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem2",
+    "faceItem1",
+    "feet",
+    "hatHair",
+    "head",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 20,
+   "buxCost": 1,
+   "characterAlbumSort": 6,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.88,
+    1.92,
+    1.89,
+    1.89,
+    1.93,
+    1.97,
+    2.0,
+    2.03
+   ],
+   "colorGroups": {
+    "feet": {
+     "randomColors": true
+    }
+   }
+  },
+  {
+   "uid": "Race041",
+   "name": "Besalisk ",
+   "template": "Besalisk",
+   "atlas": "besalisk",
+   "has_template": true,
+   "template_parts": [
+    "body",
+    "bodyItem1",
+    "eyes",
+    "feet",
+    "head",
+    "mouth",
+    "pants",
+    "shirt"
+   ],
+   "has_art": true,
+   "baseRaceCost": 18,
+   "buxCost": 1,
+   "characterAlbumSort": 14,
+   "tiers": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.14,
+    1.92,
+    1.89,
+    1.96,
+    1.93,
+    1.97,
+    2.0,
+    2.03,
+    0.0
+   ],
+   "colorGroups": {}
+  }
+ ],
+ "field_notes": {
+  "tiers": "unlock chance per UnlockTiers band, read by TDSEconomy::getChangeOfUnlockingUniqueCharacter and used as the weight in TDSCharacterManager::getUnlockableCharacter. The band index is shifted one against the column - band 1 reads tier2. See notes/UNIQUES.md"
+ }
+}

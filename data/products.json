@@ -1,0 +1,4268 @@
+{
+ "formula": {
+  "productQtyMultiplier": 10.0,
+  "note": "capacity(rank) = value * productQtyMultiplier * (1 + 0.1 * (rank - 1)); verified on-device at rank 1 and rank 2 for Ewok Sweets, see docstring"
+ },
+ "products": [
+  {
+   "floor_uid": "floor001",
+   "floor_name": "Mos Espa Cafe",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Blue Milk",
+   "value": 1,
+   "capacity_rank1": 10.0
+  },
+  {
+   "floor_uid": "floor001",
+   "floor_name": "Mos Espa Cafe",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Womp Rat Stew",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor001",
+   "floor_name": "Mos Espa Cafe",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Dustcrepe",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor003",
+   "floor_name": "Ithorian Food",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Corobb Salad",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor003",
+   "floor_name": "Ithorian Food",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Gwethh",
+   "value": 25,
+   "capacity_rank1": 250.0
+  },
+  {
+   "floor_uid": "floor003",
+   "floor_name": "Ithorian Food",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Starfruit",
+   "value": 35,
+   "capacity_rank1": 350.0
+  },
+  {
+   "floor_uid": "floor005",
+   "floor_name": "Star Smoothies",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Kebroot",
+   "value": 20,
+   "capacity_rank1": 200.0
+  },
+  {
+   "floor_uid": "floor005",
+   "floor_name": "Star Smoothies",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Malla Petal",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor005",
+   "floor_name": "Star Smoothies",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Oro Bark",
+   "value": 220,
+   "capacity_rank1": 2200.0
+  },
+  {
+   "floor_uid": "floor006",
+   "floor_name": "Bongo Sandwiches",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Nyork Meat",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor006",
+   "floor_name": "Bongo Sandwiches",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Chuba Chips",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor006",
+   "floor_name": "Bongo Sandwiches",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Fatfish",
+   "value": 20,
+   "capacity_rank1": 200.0
+  },
+  {
+   "floor_uid": "floor008",
+   "floor_name": "Bantha Burger",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Bantha Burger",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor008",
+   "floor_name": "Bantha Burger",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Krayt Bacon Burger",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor008",
+   "floor_name": "Bantha Burger",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Sithwich",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor009",
+   "floor_name": "Neimoidian Food",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Mulch Mold",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor009",
+   "floor_name": "Neimoidian Food",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Neekoflight Pie",
+   "value": 25,
+   "capacity_rank1": 250.0
+  },
+  {
+   "floor_uid": "floor009",
+   "floor_name": "Neimoidian Food",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Pylat Eggs",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor010",
+   "floor_name": "Dex's Diner",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Jawa Juice",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor010",
+   "floor_name": "Dex's Diner",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Sliders",
+   "value": 40,
+   "capacity_rank1": 400.0
+  },
+  {
+   "floor_uid": "floor010",
+   "floor_name": "Dex's Diner",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Fried Nerf Steak",
+   "value": 85,
+   "capacity_rank1": 850.0
+  },
+  {
+   "floor_uid": "floor011",
+   "floor_name": "The Cantina",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Flameout",
+   "value": 1,
+   "capacity_rank1": 10.0
+  },
+  {
+   "floor_uid": "floor011",
+   "floor_name": "The Cantina",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Reactor Core",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor011",
+   "floor_name": "The Cantina",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Meltdown",
+   "value": 25,
+   "capacity_rank1": 250.0
+  },
+  {
+   "floor_uid": "floor012",
+   "floor_name": "Huttza Parlor",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Small Slice",
+   "value": 5,
+   "capacity_rank1": 50.0
+  },
+  {
+   "floor_uid": "floor012",
+   "floor_name": "Huttza Parlor",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Medium Slice",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor012",
+   "floor_name": "Huttza Parlor",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Hutt Size",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor013",
+   "floor_name": "Scoop of Hoth",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Beebleberry",
+   "value": 3,
+   "capacity_rank1": 30.0
+  },
+  {
+   "floor_uid": "floor013",
+   "floor_name": "Scoop of Hoth",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Neuvian Sundae",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor013",
+   "floor_name": "Scoop of Hoth",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Tibanna Split",
+   "value": 180,
+   "capacity_rank1": 1800.0
+  },
+  {
+   "floor_uid": "floor015",
+   "floor_name": "Melahnese Food",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Dinner Reservations",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor015",
+   "floor_name": "Melahnese Food",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Candlelight Dinner",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor015",
+   "floor_name": "Melahnese Food",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Propose A Toast",
+   "value": 50,
+   "capacity_rank1": 500.0
+  },
+  {
+   "floor_uid": "floor017",
+   "floor_name": "Cloud City Spa",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Ugnaught Pedicure",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor017",
+   "floor_name": "Cloud City Spa",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Tibanna Facial",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor017",
+   "floor_name": "Cloud City Spa",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Rodian Massage",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor019",
+   "floor_name": "Bacta Tanks",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Kolto Pack",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor019",
+   "floor_name": "Bacta Tanks",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Bactade Prescription",
+   "value": 180,
+   "capacity_rank1": 1800.0
+  },
+  {
+   "floor_uid": "floor019",
+   "floor_name": "Bacta Tanks",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Bacta Immersion",
+   "value": 300,
+   "capacity_rank1": 3000.0
+  },
+  {
+   "floor_uid": "floor020",
+   "floor_name": "Nightsister's",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Seance",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor020",
+   "floor_name": "Nightsister's",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Crystal Ball",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor020",
+   "floor_name": "Nightsister's",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Voodoo Doll",
+   "value": 160,
+   "capacity_rank1": 1600.0
+  },
+  {
+   "floor_uid": "floor022",
+   "floor_name": "Workout Center",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Denseplast Weights",
+   "value": 1,
+   "capacity_rank1": 10.0
+  },
+  {
+   "floor_uid": "floor022",
+   "floor_name": "Workout Center",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Grav Mill",
+   "value": 5,
+   "capacity_rank1": 50.0
+  },
+  {
+   "floor_uid": "floor022",
+   "floor_name": "Workout Center",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Zero G Gymnastics",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor023",
+   "floor_name": "Teras Kasi Dojo",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Aryx Slash",
+   "value": 240,
+   "capacity_rank1": 2400.0
+  },
+  {
+   "floor_uid": "floor023",
+   "floor_name": "Teras Kasi Dojo",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Charging Wampa",
+   "value": 480,
+   "capacity_rank1": 4800.0
+  },
+  {
+   "floor_uid": "floor023",
+   "floor_name": "Teras Kasi Dojo",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Gundark Slap",
+   "value": 700,
+   "capacity_rank1": 7000.0
+  },
+  {
+   "floor_uid": "floor024",
+   "floor_name": "Marriage Room",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Hyper Hitch",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor024",
+   "floor_name": "Marriage Room",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Full Wedding",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor024",
+   "floor_name": "Marriage Room",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Royal Ceremony",
+   "value": 360,
+   "capacity_rank1": 3600.0
+  },
+  {
+   "floor_uid": "floor027",
+   "floor_name": "Youngling Hall",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Moisture Farms 101",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor027",
+   "floor_name": "Youngling Hall",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Nerf Herding 201",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor027",
+   "floor_name": "Youngling Hall",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Gas Mining 301",
+   "value": 180,
+   "capacity_rank1": 1800.0
+  },
+  {
+   "floor_uid": "floor029",
+   "floor_name": "Millennium Expr",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Local Delivery",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor029",
+   "floor_name": "Millennium Expr",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Outer Rim Overnight",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor029",
+   "floor_name": "Millennium Expr",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Kessel Run",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor030",
+   "floor_name": "Med Bay",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Midi-chlorian Count",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor030",
+   "floor_name": "Med Bay",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Hand Replacement",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor030",
+   "floor_name": "Med Bay",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Twin Birth",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor032",
+   "floor_name": "Holochess Hall",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Dejarik Chess",
+   "value": 5,
+   "capacity_rank1": 50.0
+  },
+  {
+   "floor_uid": "floor032",
+   "floor_name": "Holochess Hall",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Denebian Chess",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor032",
+   "floor_name": "Holochess Hall",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Divoran Chess",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor033",
+   "floor_name": "Holofilm Rental",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Holodrama",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor033",
+   "floor_name": "Holofilm Rental",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "New Release",
+   "value": 35,
+   "capacity_rank1": 350.0
+  },
+  {
+   "floor_uid": "floor033",
+   "floor_name": "Holofilm Rental",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Blockbuster",
+   "value": 195,
+   "capacity_rank1": 1950.0
+  },
+  {
+   "floor_uid": "floor034",
+   "floor_name": "Imperial Museum",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Admission",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor034",
+   "floor_name": "Imperial Museum",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Palpatine Postcard",
+   "value": 80,
+   "capacity_rank1": 800.0
+  },
+  {
+   "floor_uid": "floor034",
+   "floor_name": "Imperial Museum",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Droid Tour",
+   "value": 220,
+   "capacity_rank1": 2200.0
+  },
+  {
+   "floor_uid": "floor035",
+   "floor_name": "Mon Cala Aquarium",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Admission",
+   "value": 5,
+   "capacity_rank1": 50.0
+  },
+  {
+   "floor_uid": "floor035",
+   "floor_name": "Mon Cala Aquarium",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Gooberfish Toy",
+   "value": 8,
+   "capacity_rank1": 80.0
+  },
+  {
+   "floor_uid": "floor035",
+   "floor_name": "Mon Cala Aquarium",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Feed Sea Hogs",
+   "value": 25,
+   "capacity_rank1": 250.0
+  },
+  {
+   "floor_uid": "floor036",
+   "floor_name": "Holonet Cineplex",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Matinee",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor036",
+   "floor_name": "Holonet Cineplex",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Holodrama Marathon",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor036",
+   "floor_name": "Holonet Cineplex",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Midnight Premiere",
+   "value": 200,
+   "capacity_rank1": 2000.0
+  },
+  {
+   "floor_uid": "floor037",
+   "floor_name": "Galaxies Opera",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Squid Lake",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor037",
+   "floor_name": "Galaxies Opera",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "The Agony of Tarkin",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor037",
+   "floor_name": "Galaxies Opera",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Gamorrean Opera",
+   "value": 180,
+   "capacity_rank1": 1800.0
+  },
+  {
+   "floor_uid": "floor038",
+   "floor_name": "Planetarium",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Planet Show",
+   "value": 40,
+   "capacity_rank1": 400.0
+  },
+  {
+   "floor_uid": "floor038",
+   "floor_name": "Planetarium",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "System Show",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor038",
+   "floor_name": "Planetarium",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Hyperspace Show",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor039",
+   "floor_name": "Tatooine Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor039",
+   "floor_name": "Tatooine Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor039",
+   "floor_name": "Tatooine Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor040",
+   "floor_name": "Hoth Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor040",
+   "floor_name": "Hoth Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor040",
+   "floor_name": "Hoth Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor041",
+   "floor_name": "Coruscant Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor041",
+   "floor_name": "Coruscant Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor041",
+   "floor_name": "Coruscant Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor042",
+   "floor_name": "Mon Cala Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor042",
+   "floor_name": "Mon Cala Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor042",
+   "floor_name": "Mon Cala Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor043",
+   "floor_name": "Naboo Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor043",
+   "floor_name": "Naboo Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor043",
+   "floor_name": "Naboo Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor044",
+   "floor_name": "Kamino Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor044",
+   "floor_name": "Kamino Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor044",
+   "floor_name": "Kamino Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor045",
+   "floor_name": "Yavin Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor045",
+   "floor_name": "Yavin Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor045",
+   "floor_name": "Yavin Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor046",
+   "floor_name": "Kashyyyk Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor046",
+   "floor_name": "Kashyyyk Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor046",
+   "floor_name": "Kashyyyk Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor047",
+   "floor_name": "Mustafar Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor047",
+   "floor_name": "Mustafar Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor047",
+   "floor_name": "Mustafar Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor048",
+   "floor_name": "Bespin Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor048",
+   "floor_name": "Bespin Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor048",
+   "floor_name": "Bespin Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor049",
+   "floor_name": "Dagobah Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor049",
+   "floor_name": "Dagobah Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor049",
+   "floor_name": "Dagobah Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor050",
+   "floor_name": "Christophsis Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor050",
+   "floor_name": "Christophsis Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor050",
+   "floor_name": "Christophsis Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor051",
+   "floor_name": "Endor Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor051",
+   "floor_name": "Endor Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor051",
+   "floor_name": "Endor Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor052",
+   "floor_name": "Geonosis Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor052",
+   "floor_name": "Geonosis Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor052",
+   "floor_name": "Geonosis Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor053",
+   "floor_name": "Mandalore Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor053",
+   "floor_name": "Mandalore Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor053",
+   "floor_name": "Mandalore Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor054",
+   "floor_name": "Nal Hutta Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor054",
+   "floor_name": "Nal Hutta Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor054",
+   "floor_name": "Nal Hutta Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor055",
+   "floor_name": "Puttie Course",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "1 Player Round",
+   "value": 25,
+   "capacity_rank1": 250.0
+  },
+  {
+   "floor_uid": "floor055",
+   "floor_name": "Puttie Course",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "2 Player Round",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor055",
+   "floor_name": "Puttie Course",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Player Round",
+   "value": 200,
+   "capacity_rank1": 2000.0
+  },
+  {
+   "floor_uid": "floor061",
+   "floor_name": "Holonet Cafe",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Holonet Access",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor061",
+   "floor_name": "Holonet Cafe",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Hyperband Access",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor061",
+   "floor_name": "Holonet Cafe",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Subspace Message",
+   "value": 800,
+   "capacity_rank1": 8000.0
+  },
+  {
+   "floor_uid": "floor062",
+   "floor_name": "Training Remotes",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Easy Remote",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor062",
+   "floor_name": "Training Remotes",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Medium Remote",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor062",
+   "floor_name": "Training Remotes",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Hard Remote",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor066",
+   "floor_name": "Toydarian Toys",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Skyhopper Model",
+   "value": 6,
+   "capacity_rank1": 60.0
+  },
+  {
+   "floor_uid": "floor066",
+   "floor_name": "Toydarian Toys",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Stuffed Tauntaun",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor066",
+   "floor_name": "Toydarian Toys",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Tri Wheeler",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor067",
+   "floor_name": "Slicer Datapads",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Pocket Secretary",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor067",
+   "floor_name": "Slicer Datapads",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Companion2000",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor067",
+   "floor_name": "Slicer Datapads",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Versafunction88",
+   "value": 300,
+   "capacity_rank1": 3000.0
+  },
+  {
+   "floor_uid": "floor068",
+   "floor_name": "Holocron Library",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Clone Wars Holocron",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor068",
+   "floor_name": "Holocron Library",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Mandalorian Holocron",
+   "value": 25,
+   "capacity_rank1": 250.0
+  },
+  {
+   "floor_uid": "floor068",
+   "floor_name": "Holocron Library",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Old Republic Holocron",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor069",
+   "floor_name": "Hiwalker Shoes",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Liwari Shoes",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor069",
+   "floor_name": "Hiwalker Shoes",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Tarkin Slippers",
+   "value": 70,
+   "capacity_rank1": 700.0
+  },
+  {
+   "floor_uid": "floor069",
+   "floor_name": "Hiwalker Shoes",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Ubese Boots",
+   "value": 240,
+   "capacity_rank1": 2400.0
+  },
+  {
+   "floor_uid": "floor072",
+   "floor_name": "Galactic Music",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Bawoonka",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor072",
+   "floor_name": "Galactic Music",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Floonorp",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor072",
+   "floor_name": "Galactic Music",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Nalargon",
+   "value": 110,
+   "capacity_rank1": 1100.0
+  },
+  {
+   "floor_uid": "floor073",
+   "floor_name": "Swoop Shop",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Nebulon",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor073",
+   "floor_name": "Swoop Shop",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Zephyr",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor073",
+   "floor_name": "Swoop Shop",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Skybird",
+   "value": 230,
+   "capacity_rank1": 2300.0
+  },
+  {
+   "floor_uid": "floor074",
+   "floor_name": "Holocomic Shop",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Back Issue",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor074",
+   "floor_name": "Holocomic Shop",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Graphic Holonovel",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor074",
+   "floor_name": "Holocomic Shop",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Limited Series",
+   "value": 180,
+   "capacity_rank1": 1800.0
+  },
+  {
+   "floor_uid": "floor077",
+   "floor_name": "Cloth Fabricator",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Work Clothes Pattern",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor077",
+   "floor_name": "Cloth Fabricator",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Enlisted Man Pattern",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor077",
+   "floor_name": "Cloth Fabricator",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Officer Pattern",
+   "value": 160,
+   "capacity_rank1": 1600.0
+  },
+  {
+   "floor_uid": "floor080",
+   "floor_name": "Watto's Wares",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Chance Cubes",
+   "value": 20,
+   "capacity_rank1": 200.0
+  },
+  {
+   "floor_uid": "floor080",
+   "floor_name": "Watto's Wares",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Podracer",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor080",
+   "floor_name": "Watto's Wares",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Hyperdrive",
+   "value": 80,
+   "capacity_rank1": 800.0
+  },
+  {
+   "floor_uid": "floor081",
+   "floor_name": "Hologames",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Wampa Whacker",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor081",
+   "floor_name": "Hologames",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Hutt Ball",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor081",
+   "floor_name": "Hologames",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Sith Fighter II",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor082",
+   "floor_name": "Detention Level",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Internal Forcefield",
+   "value": 65,
+   "capacity_rank1": 650.0
+  },
+  {
+   "floor_uid": "floor082",
+   "floor_name": "Detention Level",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Blaster Pistol",
+   "value": 85,
+   "capacity_rank1": 850.0
+  },
+  {
+   "floor_uid": "floor082",
+   "floor_name": "Detention Level",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Rebel Traitors",
+   "value": 105,
+   "capacity_rank1": 1050.0
+  },
+  {
+   "floor_uid": "floor084",
+   "floor_name": "Superlaser Ray",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Cooling Coil",
+   "value": 90,
+   "capacity_rank1": 900.0
+  },
+  {
+   "floor_uid": "floor084",
+   "floor_name": "Superlaser Ray",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Blaster Rifle",
+   "value": 110,
+   "capacity_rank1": 1100.0
+  },
+  {
+   "floor_uid": "floor084",
+   "floor_name": "Superlaser Ray",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Test Firings",
+   "value": 130,
+   "capacity_rank1": 1300.0
+  },
+  {
+   "floor_uid": "floor085",
+   "floor_name": "Tractor Beam",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Power Couplings",
+   "value": 35,
+   "capacity_rank1": 350.0
+  },
+  {
+   "floor_uid": "floor085",
+   "floor_name": "Tractor Beam",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Hull Armor",
+   "value": 55,
+   "capacity_rank1": 550.0
+  },
+  {
+   "floor_uid": "floor085",
+   "floor_name": "Tractor Beam",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Salvage",
+   "value": 75,
+   "capacity_rank1": 750.0
+  },
+  {
+   "floor_uid": "floor086",
+   "floor_name": "Imperial Meeting",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Battle Plans",
+   "value": 65,
+   "capacity_rank1": 650.0
+  },
+  {
+   "floor_uid": "floor086",
+   "floor_name": "Imperial Meeting",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Assault Trooper",
+   "value": 85,
+   "capacity_rank1": 850.0
+  },
+  {
+   "floor_uid": "floor086",
+   "floor_name": "Imperial Meeting",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Battle Plans",
+   "value": 105,
+   "capacity_rank1": 1050.0
+  },
+  {
+   "floor_uid": "floor087",
+   "floor_name": "Interrogation",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Recon Droid",
+   "value": 10,
+   "capacity_rank1": 100.0
+  },
+  {
+   "floor_uid": "floor087",
+   "floor_name": "Interrogation",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Armor Upgrades",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor087",
+   "floor_name": "Interrogation",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Rebel Secrets",
+   "value": 50,
+   "capacity_rank1": 500.0
+  },
+  {
+   "floor_uid": "floor089",
+   "floor_name": "Extending Bridge",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Control Panels",
+   "value": 55,
+   "capacity_rank1": 550.0
+  },
+  {
+   "floor_uid": "floor089",
+   "floor_name": "Extending Bridge",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Security Forces",
+   "value": 75,
+   "capacity_rank1": 750.0
+  },
+  {
+   "floor_uid": "floor089",
+   "floor_name": "Extending Bridge",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Control Panels",
+   "value": 95,
+   "capacity_rank1": 950.0
+  },
+  {
+   "floor_uid": "floor090",
+   "floor_name": "Communications",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Comlink",
+   "value": 65,
+   "capacity_rank1": 650.0
+  },
+  {
+   "floor_uid": "floor090",
+   "floor_name": "Communications",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Imperial Scout",
+   "value": 85,
+   "capacity_rank1": 850.0
+  },
+  {
+   "floor_uid": "floor090",
+   "floor_name": "Communications",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Battle Tactics",
+   "value": 105,
+   "capacity_rank1": 1050.0
+  },
+  {
+   "floor_uid": "floor091",
+   "floor_name": "Droid Works",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Repair Droid",
+   "value": 80,
+   "capacity_rank1": 800.0
+  },
+  {
+   "floor_uid": "floor091",
+   "floor_name": "Droid Works",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Medical Droid",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor091",
+   "floor_name": "Droid Works",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Astromech Droids",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor093",
+   "floor_name": "Sith Meditation",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Sith Droid",
+   "value": 90,
+   "capacity_rank1": 900.0
+  },
+  {
+   "floor_uid": "floor093",
+   "floor_name": "Sith Meditation",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Sith Warrior",
+   "value": 110,
+   "capacity_rank1": 1100.0
+  },
+  {
+   "floor_uid": "floor093",
+   "floor_name": "Sith Meditation",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Mind Tricks",
+   "value": 130,
+   "capacity_rank1": 1300.0
+  },
+  {
+   "floor_uid": "floor094",
+   "floor_name": "Map Room",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "System Scans",
+   "value": 35,
+   "capacity_rank1": 350.0
+  },
+  {
+   "floor_uid": "floor094",
+   "floor_name": "Map Room",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Probe Droid",
+   "value": 55,
+   "capacity_rank1": 550.0
+  },
+  {
+   "floor_uid": "floor094",
+   "floor_name": "Map Room",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Star Maps",
+   "value": 75,
+   "capacity_rank1": 750.0
+  },
+  {
+   "floor_uid": "floor095",
+   "floor_name": "Shuttle Bay",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Diplomatic Envoy",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor095",
+   "floor_name": "Shuttle Bay",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Vader Visit",
+   "value": 50,
+   "capacity_rank1": 500.0
+  },
+  {
+   "floor_uid": "floor095",
+   "floor_name": "Shuttle Bay",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Emperor Reception",
+   "value": 70,
+   "capacity_rank1": 700.0
+  },
+  {
+   "floor_uid": "floor096",
+   "floor_name": "Blaster Repair",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Barrel Replacement",
+   "value": 110,
+   "capacity_rank1": 1100.0
+  },
+  {
+   "floor_uid": "floor096",
+   "floor_name": "Blaster Repair",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Trigger Tighten",
+   "value": 130,
+   "capacity_rank1": 1300.0
+  },
+  {
+   "floor_uid": "floor096",
+   "floor_name": "Blaster Repair",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Scope Adjustment",
+   "value": 150,
+   "capacity_rank1": 1500.0
+  },
+  {
+   "floor_uid": "floor099",
+   "floor_name": "Ryloth Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor099",
+   "floor_name": "Ryloth Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor099",
+   "floor_name": "Ryloth Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor100",
+   "floor_name": "Serenno Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor100",
+   "floor_name": "Serenno Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor100",
+   "floor_name": "Serenno Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor101",
+   "floor_name": "Utapau Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor101",
+   "floor_name": "Utapau Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor101",
+   "floor_name": "Utapau Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor102",
+   "floor_name": "Alderaan Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor102",
+   "floor_name": "Alderaan Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor102",
+   "floor_name": "Alderaan Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor103",
+   "floor_name": "Carlac Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor103",
+   "floor_name": "Carlac Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor103",
+   "floor_name": "Carlac Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor104",
+   "floor_name": "Dathomir Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor104",
+   "floor_name": "Dathomir Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor104",
+   "floor_name": "Dathomir Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor105",
+   "floor_name": "Felucia Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor105",
+   "floor_name": "Felucia Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor105",
+   "floor_name": "Felucia Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor106",
+   "floor_name": "Florrum Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor106",
+   "floor_name": "Florrum Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor106",
+   "floor_name": "Florrum Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor108",
+   "floor_name": "Kadavo Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor108",
+   "floor_name": "Kadavo Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor108",
+   "floor_name": "Kadavo Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor109",
+   "floor_name": "Kiros Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor109",
+   "floor_name": "Kiros Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor109",
+   "floor_name": "Kiros Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor110",
+   "floor_name": "Lotho Minor Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor110",
+   "floor_name": "Lotho Minor Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor110",
+   "floor_name": "Lotho Minor Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor111",
+   "floor_name": "Onderon Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor111",
+   "floor_name": "Onderon Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor111",
+   "floor_name": "Onderon Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor112",
+   "floor_name": "Quarzite Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor112",
+   "floor_name": "Quarzite Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor112",
+   "floor_name": "Quarzite Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor113",
+   "floor_name": "Raydonia Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor113",
+   "floor_name": "Raydonia Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor113",
+   "floor_name": "Raydonia Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor114",
+   "floor_name": "Rugosa Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor114",
+   "floor_name": "Rugosa Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor114",
+   "floor_name": "Rugosa Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor115",
+   "floor_name": "Saleucami Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor115",
+   "floor_name": "Saleucami Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor115",
+   "floor_name": "Saleucami Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor116",
+   "floor_name": "Teth Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor116",
+   "floor_name": "Teth Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor116",
+   "floor_name": "Teth Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor118",
+   "floor_name": "Zanbar Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor118",
+   "floor_name": "Zanbar Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor118",
+   "floor_name": "Zanbar Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor119",
+   "floor_name": "Zygerria Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor119",
+   "floor_name": "Zygerria Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor119",
+   "floor_name": "Zygerria Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor120",
+   "floor_name": "Abafar Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor120",
+   "floor_name": "Abafar Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor120",
+   "floor_name": "Abafar Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor121",
+   "floor_name": "Aleen Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor121",
+   "floor_name": "Aleen Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor121",
+   "floor_name": "Aleen Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor122",
+   "floor_name": "Balnab Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor122",
+   "floor_name": "Balnab Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor122",
+   "floor_name": "Balnab Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor123",
+   "floor_name": "Rodian Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor123",
+   "floor_name": "Rodian Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor123",
+   "floor_name": "Rodian Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor124",
+   "floor_name": "Chiss Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor124",
+   "floor_name": "Chiss Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor124",
+   "floor_name": "Chiss Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor128",
+   "floor_name": "Bothan Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor128",
+   "floor_name": "Bothan Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor128",
+   "floor_name": "Bothan Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor129",
+   "floor_name": "Twi'lek Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor129",
+   "floor_name": "Twi'lek Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor129",
+   "floor_name": "Twi'lek Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor131",
+   "floor_name": "Duros Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor131",
+   "floor_name": "Duros Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor131",
+   "floor_name": "Duros Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor132",
+   "floor_name": "Speeder Dealer",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "X-34",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor132",
+   "floor_name": "Speeder Dealer",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "XP-38",
+   "value": 150,
+   "capacity_rank1": 1500.0
+  },
+  {
+   "floor_uid": "floor132",
+   "floor_name": "Speeder Dealer",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "V-35",
+   "value": 700,
+   "capacity_rank1": 7000.0
+  },
+  {
+   "floor_uid": "floor133",
+   "floor_name": "Dewback Ribs",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Nerf Rinds",
+   "value": 4,
+   "capacity_rank1": 40.0
+  },
+  {
+   "floor_uid": "floor133",
+   "floor_name": "Dewback Ribs",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Krayt Steak",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor133",
+   "floor_name": "Dewback Ribs",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Dewback Ribs",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor134",
+   "floor_name": "Trash Compactor",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Magnetic Seal",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor134",
+   "floor_name": "Trash Compactor",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Compression Walls",
+   "value": 180,
+   "capacity_rank1": 1800.0
+  },
+  {
+   "floor_uid": "floor134",
+   "floor_name": "Trash Compactor",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Dianoga",
+   "value": 400,
+   "capacity_rank1": 4000.0
+  },
+  {
+   "floor_uid": "floor135",
+   "floor_name": "Turbolaser",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Capacitor Bank",
+   "value": 55,
+   "capacity_rank1": 550.0
+  },
+  {
+   "floor_uid": "floor135",
+   "floor_name": "Turbolaser",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Heavy Turret",
+   "value": 75,
+   "capacity_rank1": 750.0
+  },
+  {
+   "floor_uid": "floor135",
+   "floor_name": "Turbolaser",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Defense Grids",
+   "value": 95,
+   "capacity_rank1": 950.0
+  },
+  {
+   "floor_uid": "floor136",
+   "floor_name": "Jedi Jump Up",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Force Bounce",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor136",
+   "floor_name": "Jedi Jump Up",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Force Jump",
+   "value": 90,
+   "capacity_rank1": 900.0
+  },
+  {
+   "floor_uid": "floor136",
+   "floor_name": "Jedi Jump Up",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Force Leap",
+   "value": 135,
+   "capacity_rank1": 1350.0
+  },
+  {
+   "floor_uid": "floor139",
+   "floor_name": "Rebo's Karaoke",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Lapti Nek",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor139",
+   "floor_name": "Rebo's Karaoke",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Jedi Rocks",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor139",
+   "floor_name": "Rebo's Karaoke",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Yub Nub",
+   "value": 400,
+   "capacity_rank1": 4000.0
+  },
+  {
+   "floor_uid": "floor140",
+   "floor_name": "Imperial Grocer",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Foodstuffs",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor140",
+   "floor_name": "Imperial Grocer",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Meatlump",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor140",
+   "floor_name": "Imperial Grocer",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Nutrient Paste",
+   "value": 300,
+   "capacity_rank1": 3000.0
+  },
+  {
+   "floor_uid": "floor141",
+   "floor_name": "Geonosian Grub",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Acklay Claw",
+   "value": 35,
+   "capacity_rank1": 350.0
+  },
+  {
+   "floor_uid": "floor141",
+   "floor_name": "Geonosian Grub",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Reek Ribs",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor141",
+   "floor_name": "Geonosian Grub",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Nexu Chops",
+   "value": 400,
+   "capacity_rank1": 4000.0
+  },
+  {
+   "floor_uid": "floor142",
+   "floor_name": "Droid Lab",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Battle Droid",
+   "value": 80,
+   "capacity_rank1": 800.0
+  },
+  {
+   "floor_uid": "floor142",
+   "floor_name": "Droid Lab",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Research Droid",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor142",
+   "floor_name": "Droid Lab",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Battle Droids",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor143",
+   "floor_name": "Besalisk Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor143",
+   "floor_name": "Besalisk Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor143",
+   "floor_name": "Besalisk Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor144",
+   "floor_name": "Bith Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor144",
+   "floor_name": "Bith Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor144",
+   "floor_name": "Bith Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor145",
+   "floor_name": "Gamorrean Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor145",
+   "floor_name": "Gamorrean Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor145",
+   "floor_name": "Gamorrean Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor146",
+   "floor_name": "Imperial Court",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Court-martial",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor146",
+   "floor_name": "Imperial Court",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Treason Accusation",
+   "value": 240,
+   "capacity_rank1": 2400.0
+  },
+  {
+   "floor_uid": "floor146",
+   "floor_name": "Imperial Court",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Execution",
+   "value": 900,
+   "capacity_rank1": 9000.0
+  },
+  {
+   "floor_uid": "floor147",
+   "floor_name": "Dark Side Cave",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Dark Side Presence",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor147",
+   "floor_name": "Dark Side Cave",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Evil Corruption",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor147",
+   "floor_name": "Dark Side Cave",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "What You Take With You",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor148",
+   "floor_name": "Lightsaber Craft",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Blue Blade Replica",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor148",
+   "floor_name": "Lightsaber Craft",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Green Blade Replica",
+   "value": 50,
+   "capacity_rank1": 500.0
+  },
+  {
+   "floor_uid": "floor148",
+   "floor_name": "Lightsaber Craft",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Red Blade Replica",
+   "value": 190,
+   "capacity_rank1": 1900.0
+  },
+  {
+   "floor_uid": "floor149",
+   "floor_name": "Forcefield Gen",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Force Field",
+   "value": 90,
+   "capacity_rank1": 900.0
+  },
+  {
+   "floor_uid": "floor149",
+   "floor_name": "Forcefield Gen",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Shield Projector",
+   "value": 110,
+   "capacity_rank1": 1100.0
+  },
+  {
+   "floor_uid": "floor149",
+   "floor_name": "Forcefield Gen",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Force Fields",
+   "value": 130,
+   "capacity_rank1": 1300.0
+  },
+  {
+   "floor_uid": "floor150",
+   "floor_name": "Ewok Sweets",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Rainbow Berry Pie",
+   "value": 5,
+   "capacity_rank1": 50.0
+  },
+  {
+   "floor_uid": "floor150",
+   "floor_name": "Ewok Sweets",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Honey Melon Cookie",
+   "value": 25,
+   "capacity_rank1": 250.0
+  },
+  {
+   "floor_uid": "floor150",
+   "floor_name": "Ewok Sweets",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Dangleberry Shake",
+   "value": 40,
+   "capacity_rank1": 400.0
+  },
+  {
+   "floor_uid": "floor151",
+   "floor_name": "Gran Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor151",
+   "floor_name": "Gran Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor151",
+   "floor_name": "Gran Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor153",
+   "floor_name": "Nautolan Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor153",
+   "floor_name": "Nautolan Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor153",
+   "floor_name": "Nautolan Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor154",
+   "floor_name": "Mon Cala Seafood",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Hoi-Broth",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor154",
+   "floor_name": "Mon Cala Seafood",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Gumfish",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor154",
+   "floor_name": "Mon Cala Seafood",
+   "floor_type": 0,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Crab-Stuffed Creampuff",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor156",
+   "floor_name": "Technician",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Tow Cable Removal",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor156",
+   "floor_name": "Technician",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Ewok Dent Repair",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor156",
+   "floor_name": "Technician",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Sweep Wookiee Fur",
+   "value": 180,
+   "capacity_rank1": 1800.0
+  },
+  {
+   "floor_uid": "floor158",
+   "floor_name": "Trooper Barracks",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Plastoid Armor",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor158",
+   "floor_name": "Trooper Barracks",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Armor Polish",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor158",
+   "floor_name": "Trooper Barracks",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "TK421 Post Schedule",
+   "value": 140,
+   "capacity_rank1": 1400.0
+  },
+  {
+   "floor_uid": "floor159",
+   "floor_name": "Snivvian Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor159",
+   "floor_name": "Snivvian Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor159",
+   "floor_name": "Snivvian Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor161",
+   "floor_name": "Talz Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor161",
+   "floor_name": "Talz Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor161",
+   "floor_name": "Talz Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor163",
+   "floor_name": "Pet Emporium",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Womp Rat",
+   "value": 20,
+   "capacity_rank1": 200.0
+  },
+  {
+   "floor_uid": "floor163",
+   "floor_name": "Pet Emporium",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Mynock",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor163",
+   "floor_name": "Pet Emporium",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Monkey-Lizard",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor164",
+   "floor_name": "Officer's Lounge",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Inspections",
+   "value": 80,
+   "capacity_rank1": 800.0
+  },
+  {
+   "floor_uid": "floor164",
+   "floor_name": "Officer's Lounge",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Imperial Gunner",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor164",
+   "floor_name": "Officer's Lounge",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Lieutenants",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor166",
+   "floor_name": "Bounty Hunters",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Carbon Freezing",
+   "value": 50,
+   "capacity_rank1": 500.0
+  },
+  {
+   "floor_uid": "floor166",
+   "floor_name": "Bounty Hunters",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Disintegration",
+   "value": 300,
+   "capacity_rank1": 3000.0
+  },
+  {
+   "floor_uid": "floor166",
+   "floor_name": "Bounty Hunters",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Price on Head",
+   "value": 750,
+   "capacity_rank1": 7500.0
+  },
+  {
+   "floor_uid": "floor167",
+   "floor_name": "Togruta Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor167",
+   "floor_name": "Togruta Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor167",
+   "floor_name": "Togruta Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor171",
+   "floor_name": "Statuary Park",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Park Admission",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor171",
+   "floor_name": "Statuary Park",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Park Birdseed",
+   "value": 120,
+   "capacity_rank1": 1200.0
+  },
+  {
+   "floor_uid": "floor171",
+   "floor_name": "Statuary Park",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Guided Tour",
+   "value": 400,
+   "capacity_rank1": 4000.0
+  },
+  {
+   "floor_uid": "floor172",
+   "floor_name": "Snowspeeder Shop",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Wampa Seat Covers",
+   "value": 50,
+   "capacity_rank1": 500.0
+  },
+  {
+   "floor_uid": "floor172",
+   "floor_name": "Snowspeeder Shop",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Speeder De-icer",
+   "value": 230,
+   "capacity_rank1": 2300.0
+  },
+  {
+   "floor_uid": "floor172",
+   "floor_name": "Snowspeeder Shop",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "T-47 Speeder",
+   "value": 440,
+   "capacity_rank1": 4400.0
+  },
+  {
+   "floor_uid": "floor176",
+   "floor_name": "Ugnaught Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor176",
+   "floor_name": "Ugnaught Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor176",
+   "floor_name": "Ugnaught Apts",
+   "floor_type": 5,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor179",
+   "floor_name": "Duct Repair",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Duct Clean",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor179",
+   "floor_name": "Duct Repair",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Leak Fix",
+   "value": 110,
+   "capacity_rank1": 1100.0
+  },
+  {
+   "floor_uid": "floor179",
+   "floor_name": "Duct Repair",
+   "floor_type": 1,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "New Hoses",
+   "value": 430,
+   "capacity_rank1": 4300.0
+  },
+  {
+   "floor_uid": "floor180",
+   "floor_name": "Rancor Pit",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Leg Bone",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor180",
+   "floor_name": "Rancor Pit",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Green Snout",
+   "value": 200,
+   "capacity_rank1": 2000.0
+  },
+  {
+   "floor_uid": "floor180",
+   "floor_name": "Rancor Pit",
+   "floor_type": 2,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Chains",
+   "value": 660,
+   "capacity_rank1": 6600.0
+  },
+  {
+   "floor_uid": "floor181",
+   "floor_name": "Droid Store",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Mouse Droid",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor181",
+   "floor_name": "Droid Store",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Interrogation Droid",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor181",
+   "floor_name": "Droid Store",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Astromech Droid",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor182",
+   "floor_name": "Blast Doors",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Security System",
+   "value": 15,
+   "capacity_rank1": 150.0
+  },
+  {
+   "floor_uid": "floor182",
+   "floor_name": "Blast Doors",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Improved Alloy",
+   "value": 35,
+   "capacity_rank1": 350.0
+  },
+  {
+   "floor_uid": "floor182",
+   "floor_name": "Blast Doors",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Security Codes",
+   "value": 55,
+   "capacity_rank1": 550.0
+  },
+  {
+   "floor_uid": "floor188",
+   "floor_name": "Emperor's Chamber",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Imperial Edicts",
+   "value": 85,
+   "capacity_rank1": 850.0
+  },
+  {
+   "floor_uid": "floor188",
+   "floor_name": "Emperor's Chamber",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Sith Spies",
+   "value": 105,
+   "capacity_rank1": 1050.0
+  },
+  {
+   "floor_uid": "floor188",
+   "floor_name": "Emperor's Chamber",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Imperial Edicts",
+   "value": 125,
+   "capacity_rank1": 1250.0
+  },
+  {
+   "floor_uid": "floor195",
+   "floor_name": "Livestock Exchange",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Eopie",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor195",
+   "floor_name": "Livestock Exchange",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Tauntaun",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor195",
+   "floor_name": "Livestock Exchange",
+   "floor_type": 3,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Ysalamir",
+   "value": 100,
+   "capacity_rank1": 1000.0
+  },
+  {
+   "floor_uid": "floor203",
+   "floor_name": "Life Support",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 0,
+   "product_name": "Air Scrubber",
+   "value": 95,
+   "capacity_rank1": 950.0
+  },
+  {
+   "floor_uid": "floor203",
+   "floor_name": "Life Support",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 1,
+   "product_name": "Food Stores",
+   "value": 115,
+   "capacity_rank1": 1150.0
+  },
+  {
+   "floor_uid": "floor203",
+   "floor_name": "Life Support",
+   "floor_type": 4,
+   "limited_edition": false,
+   "slot": 2,
+   "product_name": "Water Reserve",
+   "value": 135,
+   "capacity_rank1": 1350.0
+  },
+  {
+   "floor_uid": "floor071",
+   "floor_name": "Imperial Marches",
+   "floor_type": 3,
+   "limited_edition": true,
+   "slot": 0,
+   "product_name": "Imperial March",
+   "value": 25,
+   "capacity_rank1": 250.0
+  },
+  {
+   "floor_uid": "floor071",
+   "floor_name": "Imperial Marches",
+   "floor_type": 3,
+   "limited_edition": true,
+   "slot": 1,
+   "product_name": "Imperial March Remix",
+   "value": 50,
+   "capacity_rank1": 500.0
+  },
+  {
+   "floor_uid": "floor071",
+   "floor_name": "Imperial Marches",
+   "floor_type": 3,
+   "limited_edition": true,
+   "slot": 2,
+   "product_name": "Imperial March Dubstep",
+   "value": 150,
+   "capacity_rank1": 1500.0
+  },
+  {
+   "floor_uid": "floor092",
+   "floor_name": "Overbridge",
+   "floor_type": 4,
+   "limited_edition": true,
+   "slot": 0,
+   "product_name": "Duty Console",
+   "value": 115,
+   "capacity_rank1": 1150.0
+  },
+  {
+   "floor_uid": "floor092",
+   "floor_name": "Overbridge",
+   "floor_type": 4,
+   "limited_edition": true,
+   "slot": 1,
+   "product_name": "Holo Display",
+   "value": 135,
+   "capacity_rank1": 1350.0
+  },
+  {
+   "floor_uid": "floor092",
+   "floor_name": "Overbridge",
+   "floor_type": 4,
+   "limited_edition": true,
+   "slot": 2,
+   "product_name": "Command Platform",
+   "value": 150,
+   "capacity_rank1": 1500.0
+  },
+  {
+   "floor_uid": "floor216",
+   "floor_name": "Panna City Medicines",
+   "floor_type": 1,
+   "limited_edition": true,
+   "slot": 0,
+   "product_name": "Allergy Paste",
+   "value": 12,
+   "capacity_rank1": 120.0
+  },
+  {
+   "floor_uid": "floor216",
+   "floor_name": "Panna City Medicines",
+   "floor_type": 1,
+   "limited_edition": true,
+   "slot": 1,
+   "product_name": "Ice Mushroom",
+   "value": 45,
+   "capacity_rank1": 450.0
+  },
+  {
+   "floor_uid": "floor216",
+   "floor_name": "Panna City Medicines",
+   "floor_type": 1,
+   "limited_edition": true,
+   "slot": 2,
+   "product_name": "Sleep Virus Cure",
+   "value": 200,
+   "capacity_rank1": 2000.0
+  },
+  {
+   "floor_uid": "floor700",
+   "floor_name": "Endor Arms",
+   "floor_type": 5,
+   "limited_edition": true,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor700",
+   "floor_name": "Endor Arms",
+   "floor_type": 5,
+   "limited_edition": true,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor700",
+   "floor_name": "Endor Arms",
+   "floor_type": 5,
+   "limited_edition": true,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor701",
+   "floor_name": "Endor Adventure",
+   "floor_type": 2,
+   "limited_edition": true,
+   "slot": 0,
+   "product_name": "Helmets",
+   "value": 12,
+   "capacity_rank1": 120.0
+  },
+  {
+   "floor_uid": "floor701",
+   "floor_name": "Endor Adventure",
+   "floor_type": 2,
+   "limited_edition": true,
+   "slot": 1,
+   "product_name": "Harnesses",
+   "value": 34,
+   "capacity_rank1": 340.0
+  },
+  {
+   "floor_uid": "floor701",
+   "floor_name": "Endor Adventure",
+   "floor_type": 2,
+   "limited_edition": true,
+   "slot": 2,
+   "product_name": "Cable",
+   "value": 200,
+   "capacity_rank1": 2000.0
+  },
+  {
+   "floor_uid": "floor702",
+   "floor_name": "Csilla Apts",
+   "floor_type": 5,
+   "limited_edition": true,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor702",
+   "floor_name": "Csilla Apts",
+   "floor_type": 5,
+   "limited_edition": true,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor702",
+   "floor_name": "Csilla Apts",
+   "floor_type": 5,
+   "limited_edition": true,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor703",
+   "floor_name": "Chiss HSP",
+   "floor_type": 1,
+   "limited_edition": true,
+   "slot": 0,
+   "product_name": "Holonet Router",
+   "value": 8,
+   "capacity_rank1": 80.0
+  },
+  {
+   "floor_uid": "floor703",
+   "floor_name": "Chiss HSP",
+   "floor_type": 1,
+   "limited_edition": true,
+   "slot": 1,
+   "product_name": "Holonet Hub",
+   "value": 24,
+   "capacity_rank1": 240.0
+  },
+  {
+   "floor_uid": "floor703",
+   "floor_name": "Chiss HSP",
+   "floor_type": 1,
+   "limited_edition": true,
+   "slot": 2,
+   "product_name": "Holonet Comsat",
+   "value": 360,
+   "capacity_rank1": 3600.0
+  },
+  {
+   "floor_uid": "floor704",
+   "floor_name": "Wookie Arms",
+   "floor_type": 5,
+   "limited_edition": true,
+   "slot": 0,
+   "product_name": "2nd Bedroom",
+   "value": 30,
+   "capacity_rank1": 300.0
+  },
+  {
+   "floor_uid": "floor704",
+   "floor_name": "Wookie Arms",
+   "floor_type": 5,
+   "limited_edition": true,
+   "slot": 1,
+   "product_name": "3rd Bedroom",
+   "value": 60,
+   "capacity_rank1": 600.0
+  },
+  {
+   "floor_uid": "floor704",
+   "floor_name": "Wookie Arms",
+   "floor_type": 5,
+   "limited_edition": true,
+   "slot": 2,
+   "product_name": "3 Bed",
+   "value": 1000,
+   "capacity_rank1": 10000.0
+  },
+  {
+   "floor_uid": "floor705",
+   "floor_name": "Kashyyyk Shack",
+   "floor_type": 3,
+   "limited_edition": true,
+   "slot": 0,
+   "product_name": "Heter Valve",
+   "value": 16,
+   "capacity_rank1": 160.0
+  },
+  {
+   "floor_uid": "floor705",
+   "floor_name": "Kashyyyk Shack",
+   "floor_type": 3,
+   "limited_edition": true,
+   "slot": 1,
+   "product_name": "Galven Coil",
+   "value": 36,
+   "capacity_rank1": 360.0
+  },
+  {
+   "floor_uid": "floor705",
+   "floor_name": "Kashyyyk Shack",
+   "floor_type": 3,
+   "limited_edition": true,
+   "slot": 2,
+   "product_name": "5i.2 Ion Afterburner",
+   "value": 280,
+   "capacity_rank1": 2800.0
+  }
+ ]
+}

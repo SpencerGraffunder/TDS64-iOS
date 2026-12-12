@@ -1,0 +1,80 @@
+{
+ "sizes": {
+  "cargo_bay_window": [
+   628,
+   772
+  ],
+  "cargo_bay_window_top": [
+   590,
+   152
+  ],
+  "cargo_character": [
+   90,
+   150
+  ],
+  "cargo_crate_bitizen": [
+   144,
+   156
+  ],
+  "cargo_crate_bux": [
+   144,
+   156
+  ],
+  "cargo_crate_costume": [
+   144,
+   156
+  ],
+  "cargo_crate_crafting": [
+   144,
+   156
+  ],
+  "cargo_crate_credits": [
+   144,
+   156
+  ],
+  "cargo_crate_floor": [
+   144,
+   156
+  ],
+  "cargo_crate_salvage01": [
+   144,
+   156
+  ],
+  "cargo_crate_salvage02": [
+   144,
+   156
+  ],
+  "cargo_crate_salvage03": [
+   144,
+   156
+  ],
+  "cargo_crate_salvage04": [
+   144,
+   156
+  ],
+  "cargo_crate_salvage05": [
+   144,
+   156
+  ],
+  "cargo_crate_vip": [
+   144,
+   156
+  ],
+  "cargo_crates": [
+   216,
+   150
+  ],
+  "cargo_reward_bg": [
+   640,
+   839
+  ],
+  "cargo_shelf_bg": [
+   590,
+   48
+  ],
+  "info_bttn": [
+   76,
+   76
+  ]
+ }
+}

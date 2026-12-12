@@ -1,0 +1,76 @@
+{
+ "sizes": {
+  "old_simple_img01": [
+   532,
+   199
+  ],
+  "old_simple_img02": [
+   192,
+   120
+  ],
+  "old_simple_img05": [
+   98,
+   128
+  ],
+  "old_simple_img06": [
+   78,
+   76
+  ],
+  "simple_box_glow": [
+   640,
+   960
+  ],
+  "simple_button_cancel": [
+   363,
+   75
+  ],
+  "simple_button_confirm": [
+   363,
+   75
+  ],
+  "simple_dialog": [
+   616,
+   910
+  ],
+  "simple_img01": [
+   142,
+   139
+  ],
+  "simple_img02": [
+   81,
+   97
+  ],
+  "simple_img03": [
+   81,
+   134
+  ],
+  "simple_img04": [
+   204,
+   122
+  ],
+  "simple_img05": [
+   50,
+   95
+  ],
+  "simple_img06": [
+   369,
+   283
+  ],
+  "simple_img07": [
+   276,
+   115
+  ],
+  "simple_img08": [
+   120,
+   121
+  ],
+  "simple_img09": [
+   120,
+   120
+  ],
+  "ImpAssChangedSimpleMsg": [
+   512,
+   187
+  ]
+ }
+}

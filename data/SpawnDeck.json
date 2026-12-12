@@ -1,0 +1,72 @@
+[
+  {
+    "cards": 80,
+    "elvUpg": 0.0,
+    "evtBonus": 0,
+    "spawnType": 0,
+    "uid": "spawndeck001"
+  },
+  {
+    "cards": 12,
+    "elvUpg": 1.0,
+    "evtBonus": 0,
+    "spawnType": -1,
+    "uid": "spawndeck002"
+  },
+  {
+    "cards": 1,
+    "elvUpg": 0.2,
+    "evtBonus": 0,
+    "spawnType": 1,
+    "uid": "spawndeck003"
+  },
+  {
+    "cards": 1,
+    "elvUpg": 0.2,
+    "evtBonus": 0,
+    "spawnType": 2,
+    "uid": "spawndeck004"
+  },
+  {
+    "cards": 1,
+    "elvUpg": 0.2,
+    "evtBonus": 0,
+    "spawnType": 3,
+    "uid": "spawndeck005"
+  },
+  {
+    "cards": 1,
+    "elvUpg": 0.0,
+    "evtBonus": 0,
+    "spawnType": 4,
+    "uid": "spawndeck006"
+  },
+  {
+    "cards": 1,
+    "elvUpg": 0.2,
+    "evtBonus": 0,
+    "spawnType": 5,
+    "uid": "spawndeck007"
+  },
+  {
+    "cards": 1,
+    "elvUpg": 0.2,
+    "evtBonus": 0,
+    "spawnType": 6,
+    "uid": "spawndeck008"
+  },
+  {
+    "cards": 1,
+    "elvUpg": 0.2,
+    "evtBonus": 0,
+    "spawnType": 7,
+    "uid": "spawndeck009"
+  },
+  {
+    "cards": 1,
+    "elvUpg": 0.2,
+    "evtBonus": 0,
+    "spawnType": 8,
+    "uid": "spawndeck010"
+  }
+]

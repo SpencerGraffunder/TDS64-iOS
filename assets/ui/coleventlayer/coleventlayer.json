@@ -1,0 +1,40 @@
+{
+ "sizes": {
+  "bg": [
+   160,
+   177
+  ],
+  "btn_info": [
+   78,
+   76
+  ],
+  "btn_story": [
+   78,
+   76
+  ],
+  "event_bg": [
+   618,
+   138
+  ],
+  "next_reward_box": [
+   106,
+   84
+  ],
+  "popup": [
+   640,
+   538
+  ],
+  "progress_bar_empty": [
+   372,
+   103
+  ],
+  "progress_bar_fill": [
+   352,
+   62
+  ],
+  "progress_bar_reward": [
+   170,
+   133
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "sizes": {
+  "achievements_box": [
+   117,
+   76
+  ],
+  "achievements_box_google": [
+   117,
+   76
+  ],
+  "menuIcon_album": [
+   156,
+   156
+  ],
+  "menuIcon_bank": [
+   156,
+   156
+  ],
+  "menuIcon_bitizens": [
+   156,
+   156
+  ],
+  "menuIcon_elevator": [
+   156,
+   156
+  ],
+  "menuIcon_holonet": [
+   156,
+   156
+  ],
+  "menuIcon_levels": [
+   156,
+   156
+  ],
+  "menuIcon_missions": [
+   156,
+   156
+  ],
+  "menuIcon_social": [
+   156,
+   156
+  ],
+  "menuIcon_theforce": [
+   156,
+   156
+  ],
+  "menu_bg_bot": [
+   420,
+   142
+  ],
+  "menu_bg_top": [
+   420,
+   110
+  ],
+  "menu_bitbook_badge": [
+   62,
+   58
+  ],
+  "menu_bottom_hud_border": [
+   420,
+   107
+  ],
+  "menu_icon_bg": [
+   88,
+   88
+  ],
+  "menu_radar_glow": [
+   57,
+   42
+  ],
+  "menu_shadow_bottom": [
+   640,
+   64
+  ],
+  "moregames_box": [
+   117,
+   76
+  ],
+  "settings_box": [
+   117,
+   76
+  ],
+  "tieWindow": [
+   420,
+   480
+  ],
+  "top_bar_fade": [
+   640,
+   64
+  ]
+ }
+}

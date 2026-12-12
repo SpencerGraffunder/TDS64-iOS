@@ -1,0 +1,44 @@
+{
+ "sizes": {
+  "apt_box_for_rent": [
+   494,
+   120
+  ],
+  "apt_box_locked": [
+   494,
+   120
+  ],
+  "apt_box_rented": [
+   494,
+   120
+  ],
+  "apt_box_rented_down": [
+   494,
+   120
+  ],
+  "apt_rent_bttn": [
+   324,
+   86
+  ],
+  "apt_rent_bttn_down": [
+   324,
+   86
+  ],
+  "ff_bottom_bttn": [
+   236,
+   72
+  ],
+  "move_arrows": [
+   37,
+   26
+  ],
+  "ff_bit_lock": [
+   58,
+   72
+  ],
+  "star_badge": [
+   46,
+   46
+  ]
+ }
+}

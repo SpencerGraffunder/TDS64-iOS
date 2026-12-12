@@ -1,0 +1,36 @@
+{
+ "sizes": {
+  "tut_emperor": [
+   252,
+   301
+  ],
+  "tut_vader": [
+   252,
+   301
+  ],
+  "tut_officer": [
+   252,
+   301
+  ],
+  "tut_popup_box": [
+   544,
+   422
+  ],
+  "tut_small_box": [
+   580,
+   410
+  ],
+  "tut_gradient_bg": [
+   638,
+   565
+  ],
+  "button": [
+   285,
+   75
+  ],
+  "tutorial_arrow": [
+   146,
+   158
+  ]
+ }
+}

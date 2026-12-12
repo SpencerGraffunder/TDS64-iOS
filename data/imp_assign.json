@@ -1,0 +1,8623 @@
+{
+ "assignments": [
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 1
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 2000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam001",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 6
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 1368,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam002",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 1674,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam003",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 2
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 2688,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam004",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 4000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam005",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 3150,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam006",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 4032,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam007",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 2
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 3708,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam008",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 2
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 4452,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam009",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 6500,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam010",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 6
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 7000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam011",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 7416,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam012",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 6678,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam013",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 7416,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam014",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 8904,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam015",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 8136,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam016",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 14000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam017",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 5
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 4,
+      "id": 6
+     },
+     "type_name": "vip",
+     "vip_role_name": "Upgrader"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam018",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 182,
+     "prodId": 1,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 15000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam019",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 12096,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam020",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 15
+    },
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 15000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam021",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam022",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 13440,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam023",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 2,
+      "id": 5
+     },
+     "type_name": "vip",
+     "vip_role_name": "Recruiting Officer"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam024",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 6
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 13356,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam025",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 85,
+     "prodId": 1,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 15,
+      "id": 3
+     },
+     "type_name": "vip",
+     "vip_role_name": "Big Spender"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam026",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 18500,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam027",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 14832,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam028",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 15,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam029",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 14832,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam030",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 15696,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam031",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 20000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam032",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 5
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 20,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam033",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 20,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam034",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 30000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam035",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 20
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 22296,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam036",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 23352,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam037",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam038",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 6
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam039",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 25410,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam040",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 15
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 26298,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam041",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 12,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam042",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 12,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam043",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 27216,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam044",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 29802,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam045",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 182,
+     "prodId": 1,
+     "qty": 14
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 29316,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam046",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 45,
+   "minLvlReq": 20,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 10,
+      "id": 1
+     },
+     "type_name": "vip",
+     "vip_role_name": "Worker"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam047",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 40000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam048",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 40000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam049",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 13
+    },
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 31722,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam050",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 32760,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam051",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 6,
+      "id": 5
+     },
+     "type_name": "vip",
+     "vip_role_name": "Recruiting Officer"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam052",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 20,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam053",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 6
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 35616,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam054",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 35628,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam055",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 36036,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam056",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 4,
+      "id": 6
+     },
+     "type_name": "vip",
+     "vip_role_name": "Upgrader"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam057",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 5,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam058",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 6,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam059",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 17
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 10,
+      "id": 4
+     },
+     "type_name": "vip",
+     "vip_role_name": "Celebrity"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam060",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 57,
+   "minLvlReq": 27,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 50000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam061",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 1,
+     "qty": 14
+    },
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 10
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 70000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam062",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 14
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 50436,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam063",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 26
+    },
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 28
+    },
+    {
+     "floorId": 182,
+     "prodId": 1,
+     "qty": 12
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 75000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam064",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 28
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 51582,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam065",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 20
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 75000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam066",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 21
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 52326,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam067",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 23
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 142,
+     "prodId": 1,
+     "qty": 10
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 80000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam068",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 34
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 52998,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam069",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 23
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 22
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam070",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 18
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 54018,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam071",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 53424,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam072",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 90,
+     "prodId": 1,
+     "qty": 15
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 54648,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam073",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 15
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 23
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 55152,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam074",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 26
+    },
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 85,
+     "prodId": 1,
+     "qty": 16
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 55920,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam075",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 22
+    },
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 55818,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam076",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 18
+    },
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 56448,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam077",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 23
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 56082,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam078",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 6
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 22
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 57036,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam079",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 23
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 6
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 20,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam080",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 57456,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam081",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 90000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam082",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 22
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 59724,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam083",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 90000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam084",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 21
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 91,
+     "prodId": 1,
+     "qty": 10
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 59976,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam085",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 23
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 70,
+   "minLvlReq": 37,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 5,
+      "id": 7
+     },
+     "type_name": "vip",
+     "vip_role_name": "Supply Officer"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam086",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 10
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 45,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 80000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam087",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 7
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 61122,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam088",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 80000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam089",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 15
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 27
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 62712,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam090",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 84,
+     "prodId": 1,
+     "qty": 14
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 85000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam091",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 93,
+     "prodId": 1,
+     "qty": 9
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 64206,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam092",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 9
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 85000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam093",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 66468,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam094",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 3
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 90000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam095",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 26
+    },
+    {
+     "floorId": 149,
+     "prodId": 1,
+     "qty": 20
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 68400,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam096",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 135,
+     "prodId": 1,
+     "qty": 2
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 100000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam097",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 69426,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam098",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 20
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 27
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 100000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam099",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 28
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 71778,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam100",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 33
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 20
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 72948,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam101",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 6
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 74124,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam102",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 15,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam103",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 13
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 28
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 75978,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam104",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 20
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 76620,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam105",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 149,
+     "prodId": 1,
+     "qty": 13
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 78042,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam106",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 22
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 27
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 78018,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam107",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 19
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 79302,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam108",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 110000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam109",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 33
+    },
+    {
+     "floorId": 164,
+     "prodId": 1,
+     "qty": 8
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 81102,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam110",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 17
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 5,
+      "id": 5
+     },
+     "type_name": "vip",
+     "vip_role_name": "Recruiting Officer"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam111",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 27
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 83658,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam112",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 19
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 26
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 115000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam113",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 22
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 85188,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam114",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 32
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 32
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 16
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 120000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam115",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 20
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam116",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 15
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 27
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 5,
+      "id": 2
+     },
+     "type_name": "vip",
+     "vip_role_name": "Level Mover"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam117",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 21
+    },
+    {
+     "floorId": 149,
+     "prodId": 1,
+     "qty": 10
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam118",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 120000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam119",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 17
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 32
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 10,
+      "id": 4
+     },
+     "type_name": "vip",
+     "vip_role_name": "Celebrity"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam120",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 20,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam121",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 20
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 92700,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam122",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 33
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 82,
+     "prodId": 1,
+     "qty": 12
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 92658,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam123",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 19
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 94212,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam124",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 32
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 35
+    },
+    {
+     "floorId": 87,
+     "prodId": 1,
+     "qty": 9
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 94920,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam125",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 96054,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam126",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 22
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 26
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 97176,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam127",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 20
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 97944,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam128",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 97920,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam129",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 188,
+     "prodId": 1,
+     "qty": 14
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 98574,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam130",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 21
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 27
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 101664,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam131",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 35
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 32
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 101418,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam132",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 16
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam133",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 135,
+     "prodId": 1,
+     "qty": 11
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 103602,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam134",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 34
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 35
+    },
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 20
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 104862,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam135",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 36
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 32
+    },
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 32
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 104952,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam136",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 36
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 33
+    },
+    {
+     "floorId": 95,
+     "prodId": 1,
+     "qty": 21
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 5,
+      "id": 1
+     },
+     "type_name": "vip",
+     "vip_role_name": "Worker"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam137",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 10
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 15,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam138",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 27
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 33
+    },
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 35
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 107898,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam139",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 28
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 93,
+     "prodId": 1,
+     "qty": 20
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 150000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam140",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 135,
+     "prodId": 1,
+     "qty": 29
+    },
+    {
+     "floorId": 182,
+     "prodId": 1,
+     "qty": 30
+    },
+    {
+     "floorId": 82,
+     "prodId": 1,
+     "qty": 22
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 110034,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam141",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 10
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 150000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam142",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 110904,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam143",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 6,
+      "id": 4
+     },
+     "type_name": "vip",
+     "vip_role_name": "Celebrity"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam144",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 25
+    },
+    {
+     "floorId": 90,
+     "prodId": 1,
+     "qty": 30
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 6,
+      "id": 6
+     },
+     "type_name": "vip",
+     "vip_role_name": "Upgrader"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam145",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 29
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 20,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam146",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 26
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 114984,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam147",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 32
+    },
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 15
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 160000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam148",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 27
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 28
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 117054,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam149",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 32
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 30
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 165000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam150",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 31
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 30
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 118494,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam151",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 182,
+     "prodId": 1,
+     "qty": 10
+    },
+    {
+     "floorId": 188,
+     "prodId": 1,
+     "qty": 18
+    },
+    {
+     "floorId": 96,
+     "prodId": 1,
+     "qty": 16
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 42,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 200000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam152",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 12000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam153",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 10512,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam154",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 9162,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam155",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 15
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 15
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 70,
+   "minLvlReq": 10,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 13500,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam156",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 17580,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam157",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 16434,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam158",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 5
+    },
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 22000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam159",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 17580,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam160",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 2
+    },
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 15,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam161",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 6
+    },
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 6
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 18540,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam162",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 19488,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam163",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 3
+    },
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 19674,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam164",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 5
+    },
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 25000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam165",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 20664,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam166",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 6
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 21312,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam167",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 5
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 70,
+   "minLvlReq": 12,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 19890,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam168",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 10,
+     "data": {
+      "qty": 20,
+      "id": 0
+     },
+     "type_name": "random_costume"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam169",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam170",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 13
+    },
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 60000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam171",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 40104,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam172",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 60000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam173",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 40638,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam174",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 65000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam175",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 40926,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam176",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 65000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam177",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 41748,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam178",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 13
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 10,
+      "id": 2
+     },
+     "type_name": "vip",
+     "vip_role_name": "Level Mover"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam179",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 6,
+      "id": 4
+     },
+     "type_name": "vip",
+     "vip_role_name": "Celebrity"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam180",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 70000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam181",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 42780,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam182",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 42432,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam183",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 203,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 10,
+      "id": 6
+     },
+     "type_name": "vip",
+     "vip_role_name": "Upgrader"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam184",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 42408,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam185",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 1,
+     "qty": 6
+    },
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 4,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam186",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 1,
+     "qty": 10
+    },
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 42972,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam187",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 43692,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam188",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 43260,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam189",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 43608,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam190",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 70000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam191",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 42966,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam192",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 10,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "random_costume"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam193",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 15
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 45000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam194",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 20,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam195",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 44820,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam196",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 10,
+      "id": 3
+     },
+     "type_name": "vip",
+     "vip_role_name": "Big Spender"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam197",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 44820,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam198",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 6,
+      "id": 7
+     },
+     "type_name": "vip",
+     "vip_role_name": "Supply Officer"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam199",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 158,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 10,
+      "id": 3
+     },
+     "type_name": "vip",
+     "vip_role_name": "Big Spender"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam200",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 80000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam201",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 12,
+      "id": 6
+     },
+     "type_name": "vip",
+     "vip_role_name": "Upgrader"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam202",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 45576,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam203",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 45324,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam204",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 18
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 45888,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam205",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 89,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 46098,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam206",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 45690,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam207",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam208",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 45864,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam209",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 18
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 46692,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam210",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 15
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 10,
+     "data": {
+      "qty": 12,
+      "id": 0
+     },
+     "type_name": "random_costume"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam211",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam212",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 8
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 46692,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam213",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 47226,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam214",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 21
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 4,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 47544,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_4",
+   "uid": "iam215",
+   "giver_name_key": "giver_name_4"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 96,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 10
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 47826,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam216",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 24
+    },
+    {
+     "floorId": 82,
+     "prodId": 0,
+     "qty": 27
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 47376,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam217",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 17
+    },
+    {
+     "floorId": 84,
+     "prodId": 0,
+     "qty": 18
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 4,
+      "id": 1
+     },
+     "type_name": "vip",
+     "vip_role_name": "Worker"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam218",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 20
+    },
+    {
+     "floorId": 85,
+     "prodId": 0,
+     "qty": 20
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 15
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 48210,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam219",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 15
+    },
+    {
+     "floorId": 86,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 142,
+     "prodId": 1,
+     "qty": 10
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 80000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam220",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 20
+    },
+    {
+     "floorId": 87,
+     "prodId": 1,
+     "qty": 16
+    },
+    {
+     "floorId": 91,
+     "prodId": 1,
+     "qty": 12
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 48168,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam221",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 89,
+     "prodId": 1,
+     "qty": 14
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 11
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 3,
+      "id": 5
+     },
+     "type_name": "vip",
+     "vip_role_name": "Recruiting Officer"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam222",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 41
+    },
+    {
+     "floorId": 90,
+     "prodId": 0,
+     "qty": 22
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 48510,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam223",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 42
+    },
+    {
+     "floorId": 91,
+     "prodId": 0,
+     "qty": 16
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 100000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam224",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 45
+    },
+    {
+     "floorId": 93,
+     "prodId": 0,
+     "qty": 13
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 49728,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam225",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 39
+    },
+    {
+     "floorId": 94,
+     "prodId": 0,
+     "qty": 9
+    },
+    {
+     "floorId": 142,
+     "prodId": 1,
+     "qty": 10
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 80000,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam226",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 40
+    },
+    {
+     "floorId": 135,
+     "prodId": 0,
+     "qty": 21
+    },
+    {
+     "floorId": 87,
+     "prodId": 1,
+     "qty": 18
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 48846,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam227",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 39
+    },
+    {
+     "floorId": 142,
+     "prodId": 0,
+     "qty": 17
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 3,
+      "id": 5
+     },
+     "type_name": "vip",
+     "vip_role_name": "Recruiting Officer"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam228",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 40
+    },
+    {
+     "floorId": 149,
+     "prodId": 0,
+     "qty": 14
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 3,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 10,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_3",
+   "uid": "iam229",
+   "giver_name_key": "giver_name_3"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 41
+    },
+    {
+     "floorId": 164,
+     "prodId": 0,
+     "qty": 11
+    },
+    {
+     "floorId": 85,
+     "prodId": 1,
+     "qty": 10
+    }
+   ],
+   "giver": 2,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 49836,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_2",
+   "uid": "iam230",
+   "giver_name_key": "giver_name_2"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 38
+    },
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 17
+    },
+    {
+     "floorId": 90,
+     "prodId": 1,
+     "qty": 14
+    }
+   ],
+   "giver": 1,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 49908,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_1",
+   "uid": "iam231",
+   "giver_name_key": "giver_name_1"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 95,
+     "prodId": 0,
+     "qty": 41
+    },
+    {
+     "floorId": 188,
+     "prodId": 0,
+     "qty": 12
+    },
+    {
+     "floorId": 89,
+     "prodId": 1,
+     "qty": 4
+    }
+   ],
+   "giver": 5,
+   "maxLvlReq": 99,
+   "minLvlReq": 31,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 20,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 10,
+   "title": "ImpAssignTitle_5",
+   "uid": "iam232",
+   "giver_name_key": "giver_name_5"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 1
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 10,
+   "minLvlReq": 7,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 300,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam233",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 2
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 10,
+   "minLvlReq": 7,
+   "reward": [
+    {
+     "type": 10,
+     "data": {
+      "qty": 2,
+      "id": 0
+     },
+     "type_name": "random_costume"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam234",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 10,
+   "minLvlReq": 7,
+   "reward": [
+    {
+     "type": 5,
+     "data": {
+      "qty": 1,
+      "id": 3
+     },
+     "type_name": "vip",
+     "vip_role_name": "Big Spender"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam235",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 4
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 10,
+   "minLvlReq": 7,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 912,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam236",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 87,
+     "prodId": 0,
+     "qty": 7
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 10,
+   "minLvlReq": 7,
+   "reward": [
+    {
+     "type": 1,
+     "data": {
+      "qty": 1218,
+      "id": 0
+     },
+     "type_name": "coins"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam237",
+   "giver_name_key": "giver_name_0"
+  },
+  {
+   "ItmReq": [
+    {
+     "floorId": 182,
+     "prodId": 0,
+     "qty": 6
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    },
+    {
+     "floorId": 0,
+     "prodId": 0,
+     "qty": 0
+    }
+   ],
+   "giver": 0,
+   "maxLvlReq": 10,
+   "minLvlReq": 7,
+   "reward": [
+    {
+     "type": 2,
+     "data": {
+      "qty": 6,
+      "id": 0
+     },
+     "type_name": "bux"
+    }
+   ],
+   "skip": 5,
+   "title": "ImpAssignTitle_0",
+   "uid": "iam238",
+   "giver_name_key": "giver_name_0"
+  }
+ ],
+ "reward_type_names": {
+  "1": "coins",
+  "2": "bux",
+  "3": "unique_bitizen",
+  "4": "floor",
+  "5": "vip",
+  "6": "crafting_item_random_floor",
+  "7": "crafting_item",
+  "8": "floor_or_random_le_floor",
+  "9": "random_le_bitizen",
+  "10": "random_costume",
+  "11": "named_costume"
+ },
+ "vip_role_names": {
+  "1": "Worker",
+  "2": "Level Mover",
+  "3": "Big Spender",
+  "4": "Celebrity",
+  "5": "Recruiting Officer",
+  "6": "Upgrader",
+  "7": "Supply Officer",
+  "8": "Decorator Droid"
+ },
+ "field_notes": {
+  "story_variant_selection": "TRACED 2026-08-25 - CraftingQuestLayer::init picks it with TDSScene::getRandomNumber(0, 3) and stores it through TTGameData::setActiveImpAssignStoryText(tab, n), so it is random per assignment instance and then fixed. The same n indexes both the opening (ImpAssignStory_) and closing (ImpAssignStoryEnd_) line. See notes/ASSIGNMENTS.md"
+ }
+}

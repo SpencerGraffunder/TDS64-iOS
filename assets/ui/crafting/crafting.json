@@ -1,0 +1,52 @@
+{
+ "sizes": {
+  "btn_complete": [
+   320,
+   60
+  ],
+  "btn_move": [
+   235,
+   71
+  ],
+  "btn_normal": [
+   320,
+   60
+  ],
+  "btn_progress": [
+   320,
+   60
+  ],
+  "icon_move": [
+   37,
+   24
+  ],
+  "item_complete": [
+   577,
+   185
+  ],
+  "item_event": [
+   577,
+   185
+  ],
+  "item_locked": [
+   577,
+   185
+  ],
+  "item_normal": [
+   577,
+   185
+  ],
+  "item_progress": [
+   577,
+   185
+  ],
+  "red_large_bg": [
+   628,
+   764
+  ],
+  "yellow_bar": [
+   370,
+   50
+  ]
+ }
+}

@@ -1,0 +1,373 @@
+[
+ {
+  "coins": 170,
+  "skipCost": 0,
+  "type": "restock",
+  "uid": "msn001",
+  "unique": true,
+  "x": 1.0,
+  "name_key": "kTMis_restock_name",
+  "desc_key": "kTMis_restock_desc"
+ },
+ {
+  "coins": 300,
+  "skipCost": 0,
+  "type": "buildLevels",
+  "uid": "msn002",
+  "unique": true,
+  "x": 1.0,
+  "y": "recreation",
+  "name_key": "kTMis_buildLevels_name",
+  "desc_key": "kTMis_buildLevels_desc",
+  "build_floor_type": 2
+ },
+ {
+  "coins": 150,
+  "skipCost": 0,
+  "type": "restock",
+  "uid": "msn003",
+  "unique": true,
+  "x": 2.0,
+  "name_key": "kTMis_restock_name",
+  "desc_key": "kTMis_restock_desc"
+ },
+ {
+  "coins": 300,
+  "skipCost": 0,
+  "type": "buildLevels",
+  "uid": "msn004",
+  "unique": true,
+  "x": 1.0,
+  "y": "residential",
+  "name_key": "kTMis_buildLevels_name",
+  "desc_key": "kTMis_buildLevels_desc",
+  "build_floor_type": 5
+ },
+ {
+  "coins": 150,
+  "skipCost": 0,
+  "type": "openBit",
+  "uid": "msn005",
+  "unique": true,
+  "name_key": "kTMis_openBit_name",
+  "desc_key": "kTMis_openBit_desc"
+ },
+ {
+  "coins": 400,
+  "skipCost": 0,
+  "type": "buildLevels",
+  "uid": "msn006",
+  "unique": true,
+  "x": 1.0,
+  "y": "retail",
+  "name_key": "kTMis_buildLevels_name",
+  "desc_key": "kTMis_buildLevels_desc",
+  "build_floor_type": 3
+ },
+ {
+  "coins": 150,
+  "skipCost": 0,
+  "type": "openHolonet",
+  "uid": "msn007",
+  "unique": true,
+  "name_key": "kTMis_openHolonet_name",
+  "desc_key": "kTMis_openHolonet_desc"
+ },
+ {
+  "coins": 400,
+  "skipCost": 0,
+  "type": "buildLevels",
+  "uid": "msn008",
+  "unique": true,
+  "x": 1.0,
+  "y": "imperial",
+  "name_key": "kTMis_buildLevels_name",
+  "desc_key": "kTMis_buildLevels_desc",
+  "build_floor_type": 4
+ },
+ {
+  "coins": 200,
+  "skipCost": 0,
+  "type": "openStore",
+  "uid": "msn009",
+  "unique": true,
+  "name_key": "kTMis_openStore_name",
+  "desc_key": "kTMis_openStore_desc"
+ },
+ {
+  "coins": 400,
+  "skipCost": 0,
+  "type": "buildLevels",
+  "uid": "msn010",
+  "unique": true,
+  "x": 1.0,
+  "y": "service",
+  "name_key": "kTMis_buildLevels_name",
+  "desc_key": "kTMis_buildLevels_desc",
+  "build_floor_type": 1
+ },
+ {
+  "coins": 200,
+  "skipCost": 2,
+  "type": "stocked",
+  "uid": "msn011",
+  "unique": true,
+  "x": 1.0,
+  "name_key": "kTMis_stocked_name",
+  "desc_key": "kTMis_stocked_desc"
+ },
+ {
+  "coins": 200,
+  "skipCost": 0,
+  "type": "openLevels",
+  "uid": "msn012",
+  "unique": true,
+  "name_key": "kTMis_openLevels_name",
+  "desc_key": "kTMis_openLevels_desc"
+ },
+ {
+  "coins": 300,
+  "skipCost": 2,
+  "type": "moveLevels",
+  "uid": "msn013",
+  "unique": false,
+  "x": 1.0,
+  "name_key": "kTMis_moveLevels_name",
+  "desc_key": "kTMis_moveLevels_desc"
+ },
+ {
+  "coins": 250,
+  "skipCost": 0,
+  "type": "openAlbum",
+  "uid": "msn014",
+  "unique": true,
+  "name_key": "kTMis_openAlbum_name",
+  "desc_key": "kTMis_openAlbum_desc"
+ },
+ {
+  "coins": 400,
+  "skipCost": 2,
+  "type": "buildLevels",
+  "uid": "msn015",
+  "unique": false,
+  "x": 1.0,
+  "y": "any",
+  "name_key": "kTMis_buildLevels_name",
+  "desc_key": "kTMis_buildLevels_desc",
+  "build_floor_type": null
+ },
+ {
+  "coins": 200,
+  "skipCost": 0,
+  "type": "openBank",
+  "uid": "msn016",
+  "unique": true,
+  "name_key": "kTMis_openBank_name",
+  "desc_key": "kTMis_openBank_desc"
+ },
+ {
+  "coins": 280,
+  "skipCost": 2,
+  "type": "maxLevelSkill",
+  "uid": "msn017",
+  "unique": false,
+  "name_key": "kTMis_maxLevelSkill_name",
+  "desc_key": "kTMis_maxLevelSkill_desc"
+ },
+ {
+  "coins": 280,
+  "skipCost": 2,
+  "type": "waldo",
+  "uid": "msn018",
+  "unique": false,
+  "x": 1.0,
+  "name_key": "kTMis_waldo_name",
+  "desc_key": "kTMis_waldo_desc"
+ },
+ {
+  "coins": 300,
+  "skipCost": 2,
+  "type": "upgradeLevels",
+  "uid": "msn019",
+  "unique": false,
+  "x": 1.0,
+  "name_key": "kTMis_upgradeLevels_name",
+  "desc_key": "kTMis_upgradeLevels_desc"
+ },
+ {
+  "coins": 300,
+  "skipCost": 2,
+  "type": "vips",
+  "uid": "msn020",
+  "unique": false,
+  "x": 1.0,
+  "name_key": "kTMis_vips_name",
+  "desc_key": "kTMis_vips_desc"
+ },
+ {
+  "coins": 400,
+  "skipCost": 2,
+  "type": "buildLevels",
+  "uid": "msn021",
+  "unique": false,
+  "x": 1.0,
+  "y": "any",
+  "name_key": "kTMis_buildLevels_name",
+  "desc_key": "kTMis_buildLevels_desc",
+  "build_floor_type": null
+ },
+ {
+  "coins": 400,
+  "skipCost": 2,
+  "type": "spies",
+  "uid": "msn022",
+  "unique": false,
+  "x": 1.0,
+  "name_key": "kTMis_spies_name",
+  "desc_key": "kTMis_spies_desc"
+ },
+ {
+  "coins": 400,
+  "skipCost": 2,
+  "type": "evict",
+  "uid": "msn023",
+  "unique": false,
+  "x": 1.0,
+  "name_key": "kTMis_evict_name",
+  "desc_key": "kTMis_evict_desc"
+ },
+ {
+  "coins": 600,
+  "skipCost": 3,
+  "type": "stocked",
+  "uid": "msn024",
+  "unique": false,
+  "x": 3.0,
+  "name_key": "kTMis_stocked_name",
+  "desc_key": "kTMis_stocked_desc"
+ },
+ {
+  "coins": 400,
+  "skipCost": 2,
+  "type": "dreamJob",
+  "uid": "msn025",
+  "unique": false,
+  "x": 1.0,
+  "name_key": "kTMis_dreamJob_name",
+  "desc_key": "kTMis_dreamJob_desc"
+ },
+ {
+  "coins": 500,
+  "skipCost": 5,
+  "type": "population",
+  "uid": "msn026",
+  "unique": false,
+  "x": 5.0,
+  "name_key": "kTMis_population_name",
+  "desc_key": "kTMis_population_desc"
+ },
+ {
+  "coins": 400,
+  "skipCost": 4,
+  "type": "waldo",
+  "uid": "msn027",
+  "unique": false,
+  "x": 2.0,
+  "name_key": "kTMis_waldo_name",
+  "desc_key": "kTMis_waldo_desc"
+ },
+ {
+  "coins": 800,
+  "skipCost": 4,
+  "type": "buildLevels",
+  "uid": "msn028",
+  "unique": false,
+  "x": 2.0,
+  "y": "any",
+  "name_key": "kTMis_buildLevels_name",
+  "desc_key": "kTMis_buildLevels_desc",
+  "build_floor_type": null
+ },
+ {
+  "coins": 600,
+  "skipCost": 3,
+  "type": "restock",
+  "uid": "msn029",
+  "unique": false,
+  "x": 3.0,
+  "name_key": "kTMis_restock_name",
+  "desc_key": "kTMis_restock_desc"
+ },
+ {
+  "coins": 800,
+  "skipCost": 4,
+  "type": "dreamJob",
+  "uid": "msn030",
+  "unique": false,
+  "x": 2.0,
+  "name_key": "kTMis_dreamJob_name",
+  "desc_key": "kTMis_dreamJob_desc"
+ },
+ {
+  "coins": 1200,
+  "skipCost": 6,
+  "type": "buildLevels",
+  "uid": "msn031",
+  "unique": false,
+  "x": 3.0,
+  "y": "any",
+  "name_key": "kTMis_buildLevels_name",
+  "desc_key": "kTMis_buildLevels_desc",
+  "build_floor_type": null
+ },
+ {
+  "coins": 600,
+  "skipCost": 4,
+  "type": "vips",
+  "uid": "msn032",
+  "unique": false,
+  "x": 2.0,
+  "name_key": "kTMis_vips_name",
+  "desc_key": "kTMis_vips_desc"
+ },
+ {
+  "coins": 600,
+  "skipCost": 2,
+  "type": "moveLevels",
+  "uid": "msn033",
+  "unique": false,
+  "x": 2.0,
+  "name_key": "kTMis_moveLevels_name",
+  "desc_key": "kTMis_moveLevels_desc"
+ },
+ {
+  "coins": 1000,
+  "skipCost": 5,
+  "type": "stocked",
+  "uid": "msn034",
+  "unique": false,
+  "x": 5.0,
+  "name_key": "kTMis_stocked_name",
+  "desc_key": "kTMis_stocked_desc"
+ },
+ {
+  "coins": 800,
+  "skipCost": 4,
+  "type": "spies",
+  "uid": "msn035",
+  "unique": false,
+  "x": 2.0,
+  "name_key": "kTMis_spies_name",
+  "desc_key": "kTMis_spies_desc"
+ },
+ {
+  "coins": 1000,
+  "skipCost": 5,
+  "type": "restock",
+  "uid": "msn036",
+  "unique": false,
+  "x": 5.0,
+  "name_key": "kTMis_restock_name",
+  "desc_key": "kTMis_restock_desc"
+ }
+]

@@ -1,0 +1,947 @@
+{
+ "floor001": {
+  "art": "floor1",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 1,
+  "name": "Mos Espa Cafe"
+ },
+ "floor003": {
+  "art": "floor3",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 3,
+  "name": "Ithorian Food"
+ },
+ "floor005": {
+  "art": "floor5",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 5,
+  "name": "Star Smoothies"
+ },
+ "floor006": {
+  "art": "floor6",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 6,
+  "name": "Bongo Sandwiches"
+ },
+ "floor008": {
+  "art": "floor8",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 8,
+  "name": "Bantha Burger"
+ },
+ "floor009": {
+  "art": "floor9",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 9,
+  "name": "Neimoidian Food"
+ },
+ "floor010": {
+  "art": "floor10",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 10,
+  "name": "Dex's Diner"
+ },
+ "floor011": {
+  "art": "floor11",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 11,
+  "name": "The Cantina"
+ },
+ "floor012": {
+  "art": "floor12",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 12,
+  "name": "Huttza Parlor"
+ },
+ "floor013": {
+  "art": "floor13",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 13,
+  "name": "Scoop of Hoth"
+ },
+ "floor015": {
+  "art": "floor15",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 15,
+  "name": "Melahnese Food"
+ },
+ "floor017": {
+  "art": "floor17",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 17,
+  "name": "Cloud City Spa"
+ },
+ "floor019": {
+  "art": "floor19",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 19,
+  "name": "Bacta Tanks"
+ },
+ "floor020": {
+  "art": "floor20",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 20,
+  "name": "Nightsister's"
+ },
+ "floor022": {
+  "art": "floor22",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 22,
+  "name": "Workout Center"
+ },
+ "floor023": {
+  "art": "floor23",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 23,
+  "name": "Teras Kasi Dojo"
+ },
+ "floor024": {
+  "art": "floor24",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 24,
+  "name": "Marriage Room"
+ },
+ "floor027": {
+  "art": "floor27",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 27,
+  "name": "Youngling Hall"
+ },
+ "floor029": {
+  "art": "floor29",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 29,
+  "name": "Millennium Expr"
+ },
+ "floor030": {
+  "art": "floor30",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 30,
+  "name": "Med Bay"
+ },
+ "floor032": {
+  "art": "floor32",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 32,
+  "name": "Holochess Hall"
+ },
+ "floor033": {
+  "art": "floor33",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 33,
+  "name": "Holofilm Rental"
+ },
+ "floor034": {
+  "art": "floor34",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 34,
+  "name": "Imperial Museum"
+ },
+ "floor035": {
+  "art": "floor35",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 35,
+  "name": "Mon Cala Aquarium"
+ },
+ "floor036": {
+  "art": "floor36",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 36,
+  "name": "Holonet Cineplex"
+ },
+ "floor037": {
+  "art": "floor37",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 37,
+  "name": "Galaxies Opera"
+ },
+ "floor038": {
+  "art": "floor38",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 38,
+  "name": "Planetarium"
+ },
+ "floor039": {
+  "art": "floor39",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 39,
+  "name": "Tatooine Apts"
+ },
+ "floor040": {
+  "art": "floor40",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 40,
+  "name": "Hoth Apts"
+ },
+ "floor041": {
+  "art": "floor41",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 41,
+  "name": "Coruscant Apts"
+ },
+ "floor042": {
+  "art": "floor42",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 42,
+  "name": "Mon Cala Apts"
+ },
+ "floor043": {
+  "art": "floor43",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 43,
+  "name": "Naboo Apts"
+ },
+ "floor044": {
+  "art": "floor44",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 44,
+  "name": "Kamino Apts"
+ },
+ "floor045": {
+  "art": "floor45",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 45,
+  "name": "Yavin Apts"
+ },
+ "floor046": {
+  "art": "floor46",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 46,
+  "name": "Kashyyyk Apts"
+ },
+ "floor047": {
+  "art": "floor47",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 47,
+  "name": "Mustafar Apts"
+ },
+ "floor048": {
+  "art": "floor48",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 48,
+  "name": "Bespin Apts"
+ },
+ "floor049": {
+  "art": "floor49",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 49,
+  "name": "Dagobah Apts"
+ },
+ "floor050": {
+  "art": "floor50",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 50,
+  "name": "Christophsis Apts"
+ },
+ "floor051": {
+  "art": "floor51",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 51,
+  "name": "Endor Apts"
+ },
+ "floor052": {
+  "art": "floor52",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 52,
+  "name": "Geonosis Apts"
+ },
+ "floor053": {
+  "art": "floor53",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 53,
+  "name": "Mandalore Apts"
+ },
+ "floor054": {
+  "art": "floor54",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 54,
+  "name": "Nal Hutta Apts"
+ },
+ "floor055": {
+  "art": "floor55",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 55,
+  "name": "Puttie Course"
+ },
+ "floor058": {
+  "art": "floor58",
+  "has_art": false,
+  "has_source_art": true,
+  "index": 58,
+  "name": null
+ },
+ "floor059": {
+  "art": "floor59",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 59,
+  "name": null
+ },
+ "floor061": {
+  "art": "floor61",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 61,
+  "name": "Holonet Cafe"
+ },
+ "floor062": {
+  "art": "floor62",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 62,
+  "name": "Training Remotes"
+ },
+ "floor066": {
+  "art": "floor66",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 66,
+  "name": "Toydarian Toys"
+ },
+ "floor067": {
+  "art": "floor67",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 67,
+  "name": "Slicer Datapads"
+ },
+ "floor068": {
+  "art": "floor68",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 68,
+  "name": "Holocron Library"
+ },
+ "floor069": {
+  "art": "floor69",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 69,
+  "name": "Hiwalker Shoes"
+ },
+ "floor072": {
+  "art": "floor72",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 72,
+  "name": "Galactic Music"
+ },
+ "floor073": {
+  "art": "floor73",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 73,
+  "name": "Swoop Shop"
+ },
+ "floor074": {
+  "art": "floor74",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 74,
+  "name": "Holocomic Shop"
+ },
+ "floor077": {
+  "art": "floor77",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 77,
+  "name": "Cloth Fabricator"
+ },
+ "floor080": {
+  "art": "floor80",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 80,
+  "name": "Watto's Wares"
+ },
+ "floor081": {
+  "art": "floor81",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 81,
+  "name": "Hologames"
+ },
+ "floor082": {
+  "art": "floor82",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 82,
+  "name": "Detention Level"
+ },
+ "floor084": {
+  "art": "floor84",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 84,
+  "name": "Superlaser Ray"
+ },
+ "floor085": {
+  "art": "floor85",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 85,
+  "name": "Tractor Beam"
+ },
+ "floor086": {
+  "art": "floor86",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 86,
+  "name": "Imperial Meeting"
+ },
+ "floor087": {
+  "art": "floor87",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 87,
+  "name": "Interrogation"
+ },
+ "floor089": {
+  "art": "floor89",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 89,
+  "name": "Extending Bridge"
+ },
+ "floor090": {
+  "art": "floor90",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 90,
+  "name": "Communications"
+ },
+ "floor091": {
+  "art": "floor91",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 91,
+  "name": "Droid Works"
+ },
+ "floor093": {
+  "art": "floor93",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 93,
+  "name": "Sith Meditation"
+ },
+ "floor094": {
+  "art": "floor94",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 94,
+  "name": "Map Room"
+ },
+ "floor095": {
+  "art": "floor95",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 95,
+  "name": "Shuttle Bay"
+ },
+ "floor096": {
+  "art": "floor96",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 96,
+  "name": "Blaster Repair"
+ },
+ "floor099": {
+  "art": "floor99",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 99,
+  "name": "Ryloth Apts"
+ },
+ "floor100": {
+  "art": "floor100",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 100,
+  "name": "Serenno Apts"
+ },
+ "floor101": {
+  "art": "floor101",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 101,
+  "name": "Utapau Apts"
+ },
+ "floor102": {
+  "art": "floor102",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 102,
+  "name": "Alderaan Apts"
+ },
+ "floor103": {
+  "art": "floor103",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 103,
+  "name": "Carlac Apts"
+ },
+ "floor104": {
+  "art": "floor104",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 104,
+  "name": "Dathomir Apts"
+ },
+ "floor105": {
+  "art": "floor105",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 105,
+  "name": "Felucia Apts"
+ },
+ "floor106": {
+  "art": "floor106",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 106,
+  "name": "Florrum Apts"
+ },
+ "floor108": {
+  "art": "floor108",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 108,
+  "name": "Kadavo Apts"
+ },
+ "floor109": {
+  "art": "floor109",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 109,
+  "name": "Kiros Apts"
+ },
+ "floor110": {
+  "art": "floor110",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 110,
+  "name": "Lotho Minor Apts"
+ },
+ "floor111": {
+  "art": "floor111",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 111,
+  "name": "Onderon Apts"
+ },
+ "floor112": {
+  "art": "floor112",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 112,
+  "name": "Quarzite Apts"
+ },
+ "floor113": {
+  "art": "floor113",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 113,
+  "name": "Raydonia Apts"
+ },
+ "floor114": {
+  "art": "floor114",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 114,
+  "name": "Rugosa Apts"
+ },
+ "floor115": {
+  "art": "floor115",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 115,
+  "name": "Saleucami Apts"
+ },
+ "floor116": {
+  "art": "floor116",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 116,
+  "name": "Teth Apts"
+ },
+ "floor118": {
+  "art": "floor118",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 118,
+  "name": "Zanbar Apts"
+ },
+ "floor119": {
+  "art": "floor119",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 119,
+  "name": "Zygerria Apts"
+ },
+ "floor120": {
+  "art": "floor120",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 120,
+  "name": "Abafar Apts"
+ },
+ "floor121": {
+  "art": "floor121",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 121,
+  "name": "Aleen Apts"
+ },
+ "floor122": {
+  "art": "floor122",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 122,
+  "name": "Balnab Apts"
+ },
+ "floor123": {
+  "art": "floor123",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 123,
+  "name": "Rodian Apts"
+ },
+ "floor124": {
+  "art": "floor124",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 124,
+  "name": "Chiss Apts"
+ },
+ "floor128": {
+  "art": "floor128",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 128,
+  "name": "Bothan Apts"
+ },
+ "floor129": {
+  "art": "floor129",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 129,
+  "name": "Twi'lek Apts"
+ },
+ "floor131": {
+  "art": "floor131",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 131,
+  "name": "Duros Apts"
+ },
+ "floor132": {
+  "art": "floor132",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 132,
+  "name": "Speeder Dealer"
+ },
+ "floor133": {
+  "art": "floor133",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 133,
+  "name": "Dewback Ribs"
+ },
+ "floor134": {
+  "art": "floor134",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 134,
+  "name": "Trash Compactor"
+ },
+ "floor135": {
+  "art": "floor135",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 135,
+  "name": "Turbolaser"
+ },
+ "floor136": {
+  "art": "floor136",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 136,
+  "name": "Jedi Jump Up"
+ },
+ "floor139": {
+  "art": "floor139",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 139,
+  "name": "Rebo's Karaoke"
+ },
+ "floor140": {
+  "art": "floor140",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 140,
+  "name": "Imperial Grocer"
+ },
+ "floor141": {
+  "art": "floor141",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 141,
+  "name": "Geonosian Grub"
+ },
+ "floor142": {
+  "art": "floor142",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 142,
+  "name": "Droid Lab"
+ },
+ "floor143": {
+  "art": "floor143",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 143,
+  "name": "Besalisk Apts"
+ },
+ "floor144": {
+  "art": "floor144",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 144,
+  "name": "Bith Apts"
+ },
+ "floor145": {
+  "art": "floor145",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 145,
+  "name": "Gamorrean Apts"
+ },
+ "floor146": {
+  "art": "floor146",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 146,
+  "name": "Imperial Court"
+ },
+ "floor147": {
+  "art": "floor147",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 147,
+  "name": "Dark Side Cave"
+ },
+ "floor148": {
+  "art": "floor148",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 148,
+  "name": "Lightsaber Craft"
+ },
+ "floor149": {
+  "art": "floor149",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 149,
+  "name": "Forcefield Gen"
+ },
+ "floor150": {
+  "art": "floor150",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 150,
+  "name": "Ewok Sweets"
+ },
+ "floor151": {
+  "art": "floor151",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 151,
+  "name": "Gran Apts"
+ },
+ "floor153": {
+  "art": "floor153",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 153,
+  "name": "Nautolan Apts"
+ },
+ "floor154": {
+  "art": "floor154",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 154,
+  "name": "Mon Cala Seafood"
+ },
+ "floor156": {
+  "art": "floor156",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 156,
+  "name": "Technician"
+ },
+ "floor158": {
+  "art": "floor158",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 158,
+  "name": "Trooper Barracks"
+ },
+ "floor159": {
+  "art": "floor159",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 159,
+  "name": "Snivvian Apts"
+ },
+ "floor161": {
+  "art": "floor161",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 161,
+  "name": "Talz Apts"
+ },
+ "floor163": {
+  "art": "floor163",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 163,
+  "name": "Pet Emporium"
+ },
+ "floor164": {
+  "art": "floor164",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 164,
+  "name": "Officer's Lounge"
+ },
+ "floor166": {
+  "art": "floor166",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 166,
+  "name": "Bounty Hunters"
+ },
+ "floor167": {
+  "art": "floor167",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 167,
+  "name": "Togruta Apts"
+ },
+ "floor171": {
+  "art": "floor171",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 171,
+  "name": "Statuary Park"
+ },
+ "floor172": {
+  "art": "floor172",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 172,
+  "name": "Snowspeeder Shop"
+ },
+ "floor176": {
+  "art": "floor176",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 176,
+  "name": "Ugnaught Apts"
+ },
+ "floor179": {
+  "art": "floor179",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 179,
+  "name": "Duct Repair"
+ },
+ "floor180": {
+  "art": "floor180",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 180,
+  "name": "Rancor Pit"
+ },
+ "floor181": {
+  "art": "floor181",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 181,
+  "name": "Droid Store"
+ },
+ "floor182": {
+  "art": "floor182",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 182,
+  "name": "Blast Doors"
+ },
+ "floor188": {
+  "art": "floor188",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 188,
+  "name": "Emperor's Chamber"
+ },
+ "floor195": {
+  "art": "floor195",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 195,
+  "name": "Livestock Exchange"
+ },
+ "floor203": {
+  "art": "floor203",
+  "has_art": true,
+  "has_source_art": true,
+  "index": 203,
+  "name": "Life Support"
+ }
+}

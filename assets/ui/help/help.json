@@ -1,0 +1,100 @@
+{
+ "sizes": {
+  "background": [
+   632,
+   781
+  ],
+  "textBox": [
+   488,
+   194
+  ],
+  "navButtonOff": [
+   205,
+   81
+  ],
+  "navButtonOn": [
+   205,
+   81
+  ],
+  "close_btn_off": [
+   205,
+   81
+  ],
+  "close_btn_on": [
+   205,
+   81
+  ],
+  "tut_officer": [
+   252,
+   301
+  ],
+  "help_screen_CargoBay_0": [
+   540,
+   202
+  ],
+  "help_screen_CargoBay_1": [
+   544,
+   171
+  ],
+  "help_screen_CollectionEvent_0": [
+   572,
+   186
+  ],
+  "help_screen_CollectionEvent_1": [
+   556,
+   130
+  ],
+  "help_screen_CollectionEvent_2": [
+   456,
+   332
+  ],
+  "help_screen_CraftingQuest_0": [
+   570,
+   214
+  ],
+  "help_screen_CraftingQuest_1": [
+   629,
+   132
+  ],
+  "help_screen_CraftingQuest_2": [
+   440,
+   350
+  ],
+  "help_screen_CraftingQuest_3": [
+   356,
+   356
+  ],
+  "help_screen_ImpFloorUnlocked_0": [
+   594,
+   356
+  ],
+  "help_screen_ImpFloorUnlocked_1": [
+   594,
+   356
+  ],
+  "help_screen_ImpFloorUnlocked_2": [
+   594,
+   356
+  ],
+  "help_screen_ImpFloorUnlocked_3": [
+   594,
+   356
+  ],
+  "help_screen_ImpFloorUnlocked_4": [
+   594,
+   356
+  ],
+  "help_screen_salvageDroids_0": [
+   542,
+   175
+  ],
+  "help_screen_salvageDroids_1": [
+   551,
+   197
+  ],
+  "help_screen_salvageDroids_2": [
+   517,
+   288
+  ]
+ }
+}

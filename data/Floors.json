@@ -1,0 +1,3771 @@
+[
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 1,
+    "level": 1,
+    "localFloorFilename": "floor1_bgStatic_0.png",
+    "name": "MOS ESPA CAFE",
+    "product": [
+      {
+        "name": "Blue Milk",
+        "value": 1
+      },
+      {
+        "name": "Womp Rat Stew",
+        "value": 10
+      },
+      {
+        "name": "Dustcrepe",
+        "value": 30
+      }
+    ],
+    "type": 0,
+    "uid": "floor001",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 3,
+    "level": 1,
+    "localFloorFilename": "floor3_bgStatic_0.png",
+    "name": "ITHORIAN FOOD",
+    "product": [
+      {
+        "name": "Corobb Salad",
+        "value": 10
+      },
+      {
+        "name": "Gwethh",
+        "value": 25
+      },
+      {
+        "name": "Starfruit",
+        "value": 35
+      }
+    ],
+    "type": 0,
+    "uid": "floor003",
+    "unlockTier": 9
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 5,
+    "level": 1,
+    "localFloorFilename": "floor5_bgStatic_0.png",
+    "name": "STAR SMOOTHIES",
+    "product": [
+      {
+        "name": "Kebroot",
+        "value": 20
+      },
+      {
+        "name": "Malla Petal",
+        "value": 60
+      },
+      {
+        "name": "Oro Bark",
+        "value": 220
+      }
+    ],
+    "type": 0,
+    "uid": "floor005",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 6,
+    "level": 1,
+    "localFloorFilename": "floor6_bgStatic_0.png",
+    "name": "BONGO SANDWICHES",
+    "product": [
+      {
+        "name": "Nyork Meat",
+        "value": 10
+      },
+      {
+        "name": "Chuba Chips",
+        "value": 15
+      },
+      {
+        "name": "Fatfish",
+        "value": 20
+      }
+    ],
+    "type": 0,
+    "uid": "floor006",
+    "unlockTier": 40
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 8,
+    "level": 1,
+    "localFloorFilename": "floor8_bgStatic_0.png",
+    "name": "BANTHA BURGER",
+    "product": [
+      {
+        "name": "Bantha Burger",
+        "value": 10
+      },
+      {
+        "name": "Krayt Bacon Burger",
+        "value": 15
+      },
+      {
+        "name": "Sithwich",
+        "value": 30
+      }
+    ],
+    "type": 0,
+    "uid": "floor008",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 9,
+    "level": 1,
+    "localFloorFilename": "floor9_bgStatic_0.png",
+    "name": "NEIMOIDIAN FOOD",
+    "product": [
+      {
+        "name": "Mulch Mold",
+        "value": 10
+      },
+      {
+        "name": "Neekoflight Pie",
+        "value": 25
+      },
+      {
+        "name": "Pylat Eggs",
+        "value": 45
+      }
+    ],
+    "type": 0,
+    "uid": "floor009",
+    "unlockTier": 17
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 10,
+    "level": 1,
+    "localFloorFilename": "floor10_bgStatic_0.png",
+    "name": "DEX'S DINER",
+    "product": [
+      {
+        "name": "Jawa Juice",
+        "value": 15
+      },
+      {
+        "name": "Sliders",
+        "value": 40
+      },
+      {
+        "name": "Fried Nerf Steak",
+        "value": 85
+      }
+    ],
+    "type": 0,
+    "uid": "floor010",
+    "unlockTier": 70
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 11,
+    "level": 1,
+    "localFloorFilename": "floor11_bgStatic_0.png",
+    "name": "THE CANTINA",
+    "product": [
+      {
+        "name": "Flameout",
+        "value": 1
+      },
+      {
+        "name": "Reactor Core",
+        "value": 10
+      },
+      {
+        "name": "Meltdown",
+        "value": 25
+      }
+    ],
+    "type": 0,
+    "uid": "floor011",
+    "unlockTier": 1
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 12,
+    "level": 1,
+    "localFloorFilename": "floor12_bgStatic_0.png",
+    "name": "HUTTZA PARLOR",
+    "product": [
+      {
+        "name": "Small Slice",
+        "value": 5
+      },
+      {
+        "name": "Medium Slice",
+        "value": 30
+      },
+      {
+        "name": "Hutt Size",
+        "value": 45
+      }
+    ],
+    "type": 0,
+    "uid": "floor012",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 13,
+    "level": 1,
+    "localFloorFilename": "floor13_bgStatic_0.png",
+    "name": "SCOOP OF HOTH",
+    "product": [
+      {
+        "name": "Beebleberry",
+        "value": 3
+      },
+      {
+        "name": "Neuvian Sundae",
+        "value": 15
+      },
+      {
+        "name": "Tibanna Split",
+        "value": 180
+      }
+    ],
+    "type": 0,
+    "uid": "floor013",
+    "unlockTier": 17
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 15,
+    "level": 1,
+    "localFloorFilename": "floor15_bgStatic_0.png",
+    "name": "MELAHNESE FOOD",
+    "product": [
+      {
+        "name": "Dinner Reservations",
+        "value": 10
+      },
+      {
+        "name": "Candlelight Dinner",
+        "value": 30
+      },
+      {
+        "name": "Propose A Toast",
+        "value": 50
+      }
+    ],
+    "type": 0,
+    "uid": "floor015",
+    "unlockTier": 9
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "forcePerBitizen": 0,
+    "index": 17,
+    "level": 1,
+    "localFloorFilename": "floor17_bgStatic_0.png",
+    "name": "CLOUD CITY SPA",
+    "product": [
+      {
+        "name": "Ugnaught Pedicure",
+        "value": 45
+      },
+      {
+        "name": "Tibanna Facial",
+        "value": 60
+      },
+      {
+        "name": "Rodian Massage",
+        "value": 120
+      }
+    ],
+    "type": 1,
+    "uid": "floor017",
+    "unlockTier": 25
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 19,
+    "level": 1,
+    "localFloorFilename": "floor19_bgStatic_0.png",
+    "name": "BACTA TANKS",
+    "product": [
+      {
+        "name": "Kolto Pack",
+        "value": 45
+      },
+      {
+        "name": "Bactade Prescription",
+        "value": 180
+      },
+      {
+        "name": "Bacta Immersion",
+        "value": 300
+      }
+    ],
+    "type": 1,
+    "uid": "floor019",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 20,
+    "level": 1,
+    "localFloorFilename": "floor20_bgStatic_0.png",
+    "name": "NIGHTSISTER'S",
+    "product": [
+      {
+        "name": "Seance",
+        "value": 30
+      },
+      {
+        "name": "Crystal Ball",
+        "value": 45
+      },
+      {
+        "name": "Voodoo Doll",
+        "value": 160
+      }
+    ],
+    "type": 1,
+    "uid": "floor020",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 22,
+    "level": 1,
+    "localFloorFilename": "floor22_bgStatic_0.png",
+    "name": "WORKOUT CENTER",
+    "product": [
+      {
+        "name": "Denseplast Weights",
+        "value": 1
+      },
+      {
+        "name": "Grav Mill",
+        "value": 5
+      },
+      {
+        "name": "Zero G Gymnastics",
+        "value": 10
+      }
+    ],
+    "type": 1,
+    "uid": "floor022",
+    "unlockTier": 1
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 23,
+    "level": 1,
+    "localFloorFilename": "floor23_bgStatic_0.png",
+    "name": "TERAS KASI DOJO",
+    "product": [
+      {
+        "name": "Aryx Slash",
+        "value": 240
+      },
+      {
+        "name": "Charging Wampa",
+        "value": 480
+      },
+      {
+        "name": "Gundark Slap",
+        "value": 700
+      }
+    ],
+    "type": 1,
+    "uid": "floor023",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 24,
+    "level": 1,
+    "localFloorFilename": "floor24_bgStatic_0.png",
+    "name": "MARRIAGE ROOM",
+    "product": [
+      {
+        "name": "Hyper Hitch",
+        "value": 30
+      },
+      {
+        "name": "Full Wedding",
+        "value": 120
+      },
+      {
+        "name": "Royal Ceremony",
+        "value": 360
+      }
+    ],
+    "type": 1,
+    "uid": "floor024",
+    "unlockTier": 9
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 27,
+    "level": 1,
+    "localFloorFilename": "floor27_bgStatic_0.png",
+    "name": "YOUNGLING HALL",
+    "product": [
+      {
+        "name": "Moisture Farms 101",
+        "value": 60
+      },
+      {
+        "name": "Nerf Herding 201",
+        "value": 120
+      },
+      {
+        "name": "Gas Mining 301",
+        "value": 180
+      }
+    ],
+    "type": 1,
+    "uid": "floor027",
+    "unlockTier": 17
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 29,
+    "level": 1,
+    "localFloorFilename": "floor29_bgStatic_0.png",
+    "name": "MILLENNIUM EXPR",
+    "product": [
+      {
+        "name": "Local Delivery",
+        "value": 15
+      },
+      {
+        "name": "Outer Rim Overnight",
+        "value": 60
+      },
+      {
+        "name": "Kessel Run",
+        "value": 120
+      }
+    ],
+    "type": 1,
+    "uid": "floor029",
+    "unlockTier": 1
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 30,
+    "level": 1,
+    "localFloorFilename": "floor30_bgStatic_0.png",
+    "name": "MED BAY",
+    "product": [
+      {
+        "name": "Midi-chlorian Count",
+        "value": 10
+      },
+      {
+        "name": "Hand Replacement",
+        "value": 60
+      },
+      {
+        "name": "Twin Birth",
+        "value": 120
+      }
+    ],
+    "type": 1,
+    "uid": "floor030",
+    "unlockTier": 30
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 32,
+    "level": 1,
+    "localFloorFilename": "floor32_bgStatic_0.png",
+    "name": "HOLOCHESS HALL",
+    "product": [
+      {
+        "name": "Dejarik Chess",
+        "value": 5
+      },
+      {
+        "name": "Denebian Chess",
+        "value": 15
+      },
+      {
+        "name": "Divoran Chess",
+        "value": 120
+      }
+    ],
+    "type": 2,
+    "uid": "floor032",
+    "unlockTier": 1
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 33,
+    "level": 1,
+    "localFloorFilename": "floor33_bgStatic_0.png",
+    "name": "HOLOFILM RENTAL",
+    "product": [
+      {
+        "name": "Holodrama",
+        "value": 10
+      },
+      {
+        "name": "New Release",
+        "value": 35
+      },
+      {
+        "name": "Blockbuster",
+        "value": 195
+      }
+    ],
+    "type": 2,
+    "uid": "floor033",
+    "unlockTier": 70
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 34,
+    "level": 1,
+    "localFloorFilename": "floor34_bgStatic_0.png",
+    "name": "IMPERIAL MUSEUM",
+    "product": [
+      {
+        "name": "Admission",
+        "value": 45
+      },
+      {
+        "name": "Palpatine Postcard",
+        "value": 80
+      },
+      {
+        "name": "Droid Tour",
+        "value": 220
+      }
+    ],
+    "type": 2,
+    "uid": "floor034",
+    "unlockTier": 17
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 35,
+    "level": 1,
+    "localFloorFilename": "floor35_bgStatic_0.png",
+    "name": "MON CALA AQUARIUM",
+    "product": [
+      {
+        "name": "Admission",
+        "value": 5
+      },
+      {
+        "name": "Gooberfish Toy",
+        "value": 8
+      },
+      {
+        "name": "Feed Sea Hogs",
+        "value": 25
+      }
+    ],
+    "type": 2,
+    "uid": "floor035",
+    "unlockTier": 9
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 36,
+    "level": 1,
+    "localFloorFilename": "floor36_bgStatic_0.png",
+    "name": "HOLONET CINEPLEX",
+    "product": [
+      {
+        "name": "Matinee",
+        "value": 15
+      },
+      {
+        "name": "Holodrama Marathon",
+        "value": 120
+      },
+      {
+        "name": "Midnight Premiere",
+        "value": 200
+      }
+    ],
+    "type": 2,
+    "uid": "floor036",
+    "unlockTier": 9
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 37,
+    "level": 1,
+    "localFloorFilename": "floor37_bgStatic_0.png",
+    "name": "GALAXIES OPERA",
+    "product": [
+      {
+        "name": "Squid Lake",
+        "value": 45
+      },
+      {
+        "name": "The Agony of Tarkin",
+        "value": 120
+      },
+      {
+        "name": "Gamorrean Opera",
+        "value": 180
+      }
+    ],
+    "type": 2,
+    "uid": "floor037",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 38,
+    "level": 1,
+    "localFloorFilename": "floor38_bgStatic_0.png",
+    "name": "PLANETARIUM",
+    "product": [
+      {
+        "name": "Planet Show",
+        "value": 40
+      },
+      {
+        "name": "System Show",
+        "value": 100
+      },
+      {
+        "name": "Hyperspace Show",
+        "value": 120
+      }
+    ],
+    "type": 2,
+    "uid": "floor038",
+    "unlockTier": 40
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 39,
+    "level": 200,
+    "localFloorFilename": "floor39_bgStatic_0.png",
+    "name": "TATOOINE APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor039",
+    "unlockTier": 20
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 40,
+    "level": 300,
+    "localFloorFilename": "floor40_bgStatic_0.png",
+    "name": "HOTH APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor040",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 41,
+    "level": 1000,
+    "localFloorFilename": "floor41_bgStatic_0.png",
+    "name": "CORUSCANT APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor041",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 42,
+    "level": 800,
+    "localFloorFilename": "floor42_bgStatic_0.png",
+    "name": "MON CALA APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor042",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 43,
+    "level": 5000,
+    "localFloorFilename": "floor43_bgStatic_0.png",
+    "name": "NABOO APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor043",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 44,
+    "level": 7000,
+    "localFloorFilename": "floor44_bgStatic_0.png",
+    "name": "KAMINO APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor044",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 45,
+    "level": 2000,
+    "localFloorFilename": "floor45_bgStatic_0.png",
+    "name": "YAVIN APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor045",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 46,
+    "level": 3000,
+    "localFloorFilename": "floor46_bgStatic_0.png",
+    "name": "KASHYYYK APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor046",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 47,
+    "level": 10000,
+    "localFloorFilename": "floor47_bgStatic_0.png",
+    "name": "MUSTAFAR APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor047",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 48,
+    "level": 2000,
+    "localFloorFilename": "floor48_bgStatic_0.png",
+    "name": "BESPIN APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor048",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 49,
+    "level": 3000,
+    "localFloorFilename": "floor49_bgStatic_0.png",
+    "name": "DAGOBAH APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor049",
+    "unlockTier": 20
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 50,
+    "level": 4000,
+    "localFloorFilename": "floor50_bgStatic_0.png",
+    "name": "CHRISTOPHSIS APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor050",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 51,
+    "level": 2000,
+    "localFloorFilename": "floor51_bgStatic_0.png",
+    "name": "ENDOR APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor051",
+    "unlockTier": 20
+  },
+  {
+    "active": true,
+    "baseFloorCost": 35,
+    "forcePerBitizen": 0,
+    "index": 52,
+    "level": 1500,
+    "localFloorFilename": "floor52_bgStatic_0.png",
+    "name": "GEONOSIS APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor052",
+    "unlockTier": 50
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 53,
+    "level": 1000,
+    "localFloorFilename": "floor53_bgStatic_0.png",
+    "name": "MANDALORE APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor053",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 54,
+    "level": 8000,
+    "localFloorFilename": "floor54_bgStatic_0.png",
+    "name": "NAL HUTTA APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor054",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 55,
+    "level": 1,
+    "localFloorFilename": "floor55_bgStatic_0.png",
+    "name": "PUTTIE COURSE",
+    "product": [
+      {
+        "name": "1 Player Round",
+        "value": 25
+      },
+      {
+        "name": "2 Player Round",
+        "value": 60
+      },
+      {
+        "name": "3 Player Round",
+        "value": 200
+      }
+    ],
+    "type": 2,
+    "uid": "floor055",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "forcePerBitizen": 0,
+    "index": 58,
+    "level": 1,
+    "localFloorFilename": "floor58_bgStatic_0.png",
+    "name": "",
+    "product": [
+      {
+        "name": "na",
+        "value": 0
+      },
+      {
+        "name": "na",
+        "value": 0
+      },
+      {
+        "name": "na",
+        "value": 0
+      }
+    ],
+    "type": 6,
+    "uid": "floor058"
+  },
+  {
+    "active": true,
+    "forcePerBitizen": 0,
+    "index": 59,
+    "level": 1,
+    "localFloorFilename": "floor59_bgStatic_0.png",
+    "name": "",
+    "product": [
+      {
+        "name": "construction",
+        "value": 60
+      },
+      {
+        "name": "na",
+        "value": 0
+      },
+      {
+        "name": "na",
+        "value": 0
+      }
+    ],
+    "type": 7,
+    "uid": "floor059"
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 61,
+    "level": 1,
+    "localFloorFilename": "floor61_bgStatic_0.png",
+    "name": "HOLONET CAFE",
+    "product": [
+      {
+        "name": "Holonet Access",
+        "value": 30
+      },
+      {
+        "name": "Hyperband Access",
+        "value": 100
+      },
+      {
+        "name": "Subspace Message",
+        "value": 800
+      }
+    ],
+    "type": 2,
+    "uid": "floor061",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "forcePerBitizen": 0,
+    "index": 62,
+    "level": 1,
+    "localFloorFilename": "floor62_bgStatic_0.png",
+    "name": "TRAINING REMOTES",
+    "product": [
+      {
+        "name": "Easy Remote",
+        "value": 30
+      },
+      {
+        "name": "Medium Remote",
+        "value": 60
+      },
+      {
+        "name": "Hard Remote",
+        "value": 100
+      }
+    ],
+    "type": 2,
+    "uid": "floor062",
+    "unlockTier": 25
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 66,
+    "level": 1,
+    "localFloorFilename": "floor66_bgStatic_0.png",
+    "name": "TOYDARIAN TOYS",
+    "product": [
+      {
+        "name": "Skyhopper Model",
+        "value": 6
+      },
+      {
+        "name": "Stuffed Tauntaun",
+        "value": 15
+      },
+      {
+        "name": "Tri Wheeler",
+        "value": 30
+      }
+    ],
+    "type": 3,
+    "uid": "floor066",
+    "unlockTier": 1
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 67,
+    "level": 1,
+    "localFloorFilename": "floor67_bgStatic_0.png",
+    "name": "SLICER DATAPADS",
+    "product": [
+      {
+        "name": "Pocket Secretary",
+        "value": 30
+      },
+      {
+        "name": "Companion2000",
+        "value": 120
+      },
+      {
+        "name": "Versafunction88",
+        "value": 300
+      }
+    ],
+    "type": 3,
+    "uid": "floor067",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 68,
+    "level": 1,
+    "localFloorFilename": "floor68_bgStatic_0.png",
+    "name": "HOLOCRON LIBRARY",
+    "product": [
+      {
+        "name": "Clone Wars Holocron",
+        "value": 15
+      },
+      {
+        "name": "Madalorian Holocron",
+        "value": 25
+      },
+      {
+        "name": "Old Republic Holocron",
+        "value": 60
+      }
+    ],
+    "type": 3,
+    "uid": "floor068",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 69,
+    "level": 1,
+    "localFloorFilename": "floor69_bgStatic_0.png",
+    "name": "HIWALKER SHOES",
+    "product": [
+      {
+        "name": "Liwari Shoes",
+        "value": 30
+      },
+      {
+        "name": "Tarkin Slippers",
+        "value": 70
+      },
+      {
+        "name": "Ubese Boots",
+        "value": 240
+      }
+    ],
+    "type": 3,
+    "uid": "floor069",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 72,
+    "level": 1,
+    "localFloorFilename": "floor72_bgStatic_0.png",
+    "name": "GALACTIC MUSIC",
+    "product": [
+      {
+        "name": "Bawoonka",
+        "value": 10
+      },
+      {
+        "name": "Floonorp",
+        "value": 45
+      },
+      {
+        "name": "Nalargon",
+        "value": 110
+      }
+    ],
+    "type": 3,
+    "uid": "floor072",
+    "unlockTier": 33
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 73,
+    "level": 1,
+    "localFloorFilename": "floor73_bgStatic_0.png",
+    "name": "SWOOP SHOP",
+    "product": [
+      {
+        "name": "Nebulon",
+        "value": 30
+      },
+      {
+        "name": "Zephyr",
+        "value": 60
+      },
+      {
+        "name": "Skybird",
+        "value": 230
+      }
+    ],
+    "type": 3,
+    "uid": "floor073",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 74,
+    "level": 1,
+    "localFloorFilename": "floor74_bgStatic_0.png",
+    "name": "HOLOCOMIC SHOP",
+    "product": [
+      {
+        "name": "Back Issue",
+        "value": 15
+      },
+      {
+        "name": "Graphic Holonovel",
+        "value": 60
+      },
+      {
+        "name": "Limited Series",
+        "value": 180
+      }
+    ],
+    "type": 3,
+    "uid": "floor074",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 77,
+    "level": 1,
+    "localFloorFilename": "floor77_bgStatic_0.png",
+    "name": "CLOTH FABRICATOR",
+    "product": [
+      {
+        "name": "Work Clothes Pattern",
+        "value": 10
+      },
+      {
+        "name": "Enlisted Man Pattern",
+        "value": 45
+      },
+      {
+        "name": "Officer Pattern",
+        "value": 160
+      }
+    ],
+    "type": 3,
+    "uid": "floor077",
+    "unlockTier": 35
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 80,
+    "level": 1,
+    "localFloorFilename": "floor80_bgStatic_0.png",
+    "name": "WATTO'S WARES",
+    "product": [
+      {
+        "name": "Chance Cubes",
+        "value": 20
+      },
+      {
+        "name": "Podracer",
+        "value": 30
+      },
+      {
+        "name": "Hyperdrive",
+        "value": 80
+      }
+    ],
+    "type": 3,
+    "uid": "floor080",
+    "unlockTier": 1
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "forcePerBitizen": 0,
+    "index": 81,
+    "level": 1,
+    "localFloorFilename": "floor81_bgStatic_0.png",
+    "name": "HOLOGAMES",
+    "product": [
+      {
+        "name": "Wampa Whacker",
+        "value": 30
+      },
+      {
+        "name": "Hutt Ball",
+        "value": 60
+      },
+      {
+        "name": "Sith Fighter II",
+        "value": 100
+      }
+    ],
+    "type": 3,
+    "uid": "floor081",
+    "unlockTier": 25
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "craftingPair": 89,
+    "forcePerBitizen": 10,
+    "index": 82,
+    "level": 1,
+    "localFloorFilename": "floor82_bgStatic_0.png",
+    "name": "DETENTION LEVEL",
+    "product": [
+      {
+        "name": "Internal Forcefield",
+        "value": 65
+      },
+      {
+        "name": "Blaster Pistol",
+        "value": 85
+      },
+      {
+        "name": "Recon Droids",
+        "value": 105
+      }
+    ],
+    "type": 4,
+    "uid": "floor082",
+    "unlockTier": 23
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "craftingPair": 164,
+    "forcePerBitizen": 8,
+    "index": 84,
+    "level": 1,
+    "localFloorFilename": "floor84_bgStatic_0.png",
+    "name": "SUPERLASER RAY",
+    "product": [
+      {
+        "name": "Cooling Coil",
+        "value": 90
+      },
+      {
+        "name": "Blaster Rifle",
+        "value": 110
+      },
+      {
+        "name": "Test Firings",
+        "value": 130
+      }
+    ],
+    "type": 4,
+    "uid": "floor084",
+    "unlockTier": 40
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "craftingPair": 182,
+    "forcePerBitizen": 7,
+    "index": 85,
+    "level": 1,
+    "localFloorFilename": "floor85_bgStatic_0.png",
+    "name": "TRACTOR BEAM",
+    "product": [
+      {
+        "name": "Power Coupling",
+        "value": 35
+      },
+      {
+        "name": "Hull Armor",
+        "value": 55
+      },
+      {
+        "name": "Salvage",
+        "value": 75
+      }
+    ],
+    "type": 4,
+    "uid": "floor085",
+    "unlockTier": 11
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "craftingPair": 94,
+    "forcePerBitizen": 3,
+    "index": 86,
+    "level": 1,
+    "localFloorFilename": "floor86_bgStatic_0.png",
+    "name": "IMPERIAL MEETING",
+    "product": [
+      {
+        "name": "Battle Plan",
+        "value": 65
+      },
+      {
+        "name": "Assault Trooper",
+        "value": 85
+      },
+      {
+        "name": "Battle Plans",
+        "value": 105
+      }
+    ],
+    "type": 4,
+    "uid": "floor086",
+    "unlockTier": 23
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "craftingPair": 90,
+    "forcePerBitizen": 1,
+    "index": 87,
+    "level": 1,
+    "localFloorFilename": "floor87_bgStatic_0.png",
+    "name": "INTERROGATION",
+    "product": [
+      {
+        "name": "Recon Droid",
+        "value": 10
+      },
+      {
+        "name": "Armor Upgrade",
+        "value": 30
+      },
+      {
+        "name": "Rebel Secrets",
+        "value": 50
+      }
+    ],
+    "type": 4,
+    "uid": "floor087",
+    "unlockTier": 6
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "craftingPair": 82,
+    "forcePerBitizen": 9,
+    "index": 89,
+    "level": 1,
+    "localFloorFilename": "floor89_bgStatic_0.png",
+    "name": "EXTENDING BRIDGE",
+    "product": [
+      {
+        "name": "Control Panel",
+        "value": 55
+      },
+      {
+        "name": "Security Force",
+        "value": 75
+      },
+      {
+        "name": "Control Panels",
+        "value": 95
+      }
+    ],
+    "type": 4,
+    "uid": "floor089",
+    "unlockTier": 17
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "craftingPair": 87,
+    "forcePerBitizen": 2,
+    "index": 90,
+    "level": 1,
+    "localFloorFilename": "floor90_bgStatic_0.png",
+    "name": "COMMUNICATIONS",
+    "product": [
+      {
+        "name": "Comlink",
+        "value": 65
+      },
+      {
+        "name": "Imperial Scout",
+        "value": 85
+      },
+      {
+        "name": "Battle Tactics",
+        "value": 105
+      }
+    ],
+    "type": 4,
+    "uid": "floor090",
+    "unlockTier": 23
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "craftingPair": 142,
+    "forcePerBitizen": 1,
+    "index": 91,
+    "level": 1,
+    "localFloorFilename": "floor91_bgStatic_0.png",
+    "name": "DROID WORKS",
+    "product": [
+      {
+        "name": "Repair Droid",
+        "value": 80
+      },
+      {
+        "name": "Medical Droid",
+        "value": 100
+      },
+      {
+        "name": "Astromech Droids",
+        "value": 120
+      }
+    ],
+    "type": 4,
+    "uid": "floor091",
+    "unlockTier": 31
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "craftingPair": 188,
+    "forcePerBitizen": 13,
+    "index": 93,
+    "level": 1,
+    "localFloorFilename": "floor93_bgStatic_0.png",
+    "name": "SITH MEDITATION",
+    "product": [
+      {
+        "name": "Sith Droid",
+        "value": 90
+      },
+      {
+        "name": "Sith Warrior",
+        "value": 110
+      },
+      {
+        "name": "Mind Tricks",
+        "value": 130
+      }
+    ],
+    "type": 4,
+    "uid": "floor093",
+    "unlockTier": 40
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "craftingPair": 86,
+    "forcePerBitizen": 3,
+    "index": 94,
+    "level": 1,
+    "localFloorFilename": "floor94_bgStatic_0.png",
+    "name": "MAP ROOM",
+    "product": [
+      {
+        "name": "System Scan",
+        "value": 35
+      },
+      {
+        "name": "Probe Droid",
+        "value": 55
+      },
+      {
+        "name": "Star Maps",
+        "value": 75
+      }
+    ],
+    "type": 4,
+    "uid": "floor094",
+    "unlockTier": 11
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "craftingPair": 203,
+    "forcePerBitizen": 0,
+    "index": 95,
+    "level": 1,
+    "localFloorFilename": "floor95_bgStatic_0.png",
+    "name": "SHUTTLE BAY",
+    "product": [
+      {
+        "name": "Diplomatic Envoy",
+        "value": 30
+      },
+      {
+        "name": "Life Support System",
+        "value": 50
+      },
+      {
+        "name": "Not Used",
+        "value": 70
+      }
+    ],
+    "type": 4,
+    "uid": "floor095",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "craftingPair": 158,
+    "forcePerBitizen": 0,
+    "index": 96,
+    "level": 1,
+    "localFloorFilename": "floor96_bgStatic_0.png",
+    "name": "BLASTER REPAIR",
+    "product": [
+      {
+        "name": "Barrel Replacement",
+        "value": 110
+      },
+      {
+        "name": "Blaster Scope",
+        "value": 130
+      },
+      {
+        "name": "Not Used",
+        "value": 150
+      }
+    ],
+    "type": 4,
+    "uid": "floor096",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 99,
+    "level": 4500,
+    "localFloorFilename": "floor99_bgStatic_0.png",
+    "name": "RYLOTH APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor099",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 100,
+    "level": 3000,
+    "localFloorFilename": "floor100_bgStatic_0.png",
+    "name": "SERENNO APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor100",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 101,
+    "level": 1750,
+    "localFloorFilename": "floor101_bgStatic_0.png",
+    "name": "UTAPAU APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor101",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 102,
+    "level": 6000,
+    "localFloorFilename": "floor102_bgStatic_0.png",
+    "name": "ALDERAAN APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor102",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 103,
+    "level": 9500,
+    "localFloorFilename": "floor103_bgStatic_0.png",
+    "name": "CARLAC APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor103",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 104,
+    "level": 6000,
+    "localFloorFilename": "floor104_bgStatic_0.png",
+    "name": "DATHOMIR APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor104",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 105,
+    "level": 10000,
+    "localFloorFilename": "floor105_bgStatic_0.png",
+    "name": "FELUCIA APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor105",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 106,
+    "level": 7500,
+    "localFloorFilename": "floor106_bgStatic_0.png",
+    "name": "FLORRUM APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor106",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 108,
+    "level": 100,
+    "localFloorFilename": "floor108_bgStatic_0.png",
+    "name": "KADAVO APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor108",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 109,
+    "level": 8000,
+    "localFloorFilename": "floor109_bgStatic_0.png",
+    "name": "KIROS APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor109",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 110,
+    "level": 1500,
+    "localFloorFilename": "floor110_bgStatic_0.png",
+    "name": "LOTHO MINOR APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor110",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 111,
+    "level": 2750,
+    "localFloorFilename": "floor111_bgStatic_0.png",
+    "name": "ONDERON APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor111",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 112,
+    "level": 3500,
+    "localFloorFilename": "floor112_bgStatic_0.png",
+    "name": "QUARZITE APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor112",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 113,
+    "level": 8000,
+    "localFloorFilename": "floor113_bgStatic_0.png",
+    "name": "RAYDONIA APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor113",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 114,
+    "level": 3250,
+    "localFloorFilename": "floor114_bgStatic_0.png",
+    "name": "RUGOSA APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor114",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 115,
+    "level": 4500,
+    "localFloorFilename": "floor115_bgStatic_0.png",
+    "name": "SALEUCAMI APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor115",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 116,
+    "level": 10000,
+    "localFloorFilename": "floor116_bgStatic_0.png",
+    "name": "TETH APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor116",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 118,
+    "level": 4000,
+    "localFloorFilename": "floor118_bgStatic_0.png",
+    "name": "ZANBAR APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor118",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 119,
+    "level": 6900,
+    "localFloorFilename": "floor119_bgStatic_0.png",
+    "name": "ZYGERRIA APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor119",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 120,
+    "level": 5500,
+    "localFloorFilename": "floor120_bgStatic_0.png",
+    "name": "ABAFAR APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor120",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 121,
+    "level": 4350,
+    "localFloorFilename": "floor121_bgStatic_0.png",
+    "name": "ALEEN APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor121",
+    "unlockTier": 0
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 122,
+    "level": 1,
+    "localFloorFilename": "floor122_bgStatic_0.png",
+    "name": "BALNAB APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor122",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 123,
+    "level": 4500,
+    "localFloorFilename": "floor123_bgStatic_0.png",
+    "name": "RODIAN APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor123",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 124,
+    "level": 1,
+    "localFloorFilename": "floor124_bgStatic_0.png",
+    "name": "CHISS APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor124",
+    "unlockTier": 30
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 128,
+    "level": 7000,
+    "localFloorFilename": "floor128_bgStatic_0.png",
+    "name": "BOTHAN APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor128",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 129,
+    "level": 4900,
+    "localFloorFilename": "floor129_bgStatic_0.png",
+    "name": "TWILEK APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor129",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 131,
+    "level": 800,
+    "localFloorFilename": "floor131_bgStatic_0.png",
+    "name": "DUROS APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor131",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 132,
+    "level": 1,
+    "localFloorFilename": "floor132_bgStatic_0.png",
+    "name": "SPEEDER DEALER",
+    "product": [
+      {
+        "name": "X-34",
+        "value": 60
+      },
+      {
+        "name": "XP-38",
+        "value": 150
+      },
+      {
+        "name": "V-35",
+        "value": 700
+      }
+    ],
+    "type": 3,
+    "uid": "floor132",
+    "unlockTier": 80
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "forcePerBitizen": 0,
+    "index": 133,
+    "level": 1,
+    "localFloorFilename": "floor133_bgStatic_0.png",
+    "name": "DEWBACK RIBS",
+    "product": [
+      {
+        "name": "Nerf Rinds",
+        "value": 4
+      },
+      {
+        "name": "Krayt Steak",
+        "value": 15
+      },
+      {
+        "name": "Dewback Ribs",
+        "value": 30
+      }
+    ],
+    "type": 0,
+    "uid": "floor133",
+    "unlockTier": 25
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 134,
+    "level": 1,
+    "localFloorFilename": "floor134_bgStatic_0.png",
+    "name": "TRASH COMPACTOR",
+    "product": [
+      {
+        "name": "Magnetic Seal",
+        "value": 30
+      },
+      {
+        "name": "Compression Walls",
+        "value": 180
+      },
+      {
+        "name": "Dianoga",
+        "value": 400
+      }
+    ],
+    "type": 1,
+    "uid": "floor134",
+    "unlockTier": 17
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "craftingPair": 149,
+    "forcePerBitizen": 6,
+    "index": 135,
+    "level": 1,
+    "localFloorFilename": "floor135_bgStatic_0.png",
+    "name": "TURBOLASER",
+    "product": [
+      {
+        "name": "Capacitor Bank",
+        "value": 55
+      },
+      {
+        "name": "Heavy Turret",
+        "value": 75
+      },
+      {
+        "name": "Defense Grids",
+        "value": 95
+      }
+    ],
+    "type": 4,
+    "uid": "floor135",
+    "unlockTier": 17
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 136,
+    "level": 1,
+    "localFloorFilename": "floor136_bgStatic_0.png",
+    "name": "JEDI JUMP UP",
+    "product": [
+      {
+        "name": "Force Bounce",
+        "value": 45
+      },
+      {
+        "name": "Force Jump",
+        "value": 90
+      },
+      {
+        "name": "Force Leap",
+        "value": 135
+      }
+    ],
+    "type": 2,
+    "uid": "floor136",
+    "unlockTier": 17
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 139,
+    "level": 1,
+    "localFloorFilename": "floor139_bgStatic_0.png",
+    "name": "REBO'S KARAOKE",
+    "product": [
+      {
+        "name": "Lapti Nek",
+        "value": 15
+      },
+      {
+        "name": "Jedi Rocks",
+        "value": 30
+      },
+      {
+        "name": "Yub Nub",
+        "value": 400
+      }
+    ],
+    "type": 2,
+    "uid": "floor139",
+    "unlockTier": 1
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "forcePerBitizen": 0,
+    "index": 140,
+    "level": 1,
+    "localFloorFilename": "floor140_bgStatic_0.png",
+    "name": "IMPERIAL GROCER",
+    "product": [
+      {
+        "name": "Foodstuffs",
+        "value": 45
+      },
+      {
+        "name": "Meatlump",
+        "value": 100
+      },
+      {
+        "name": "Nutrient Paste",
+        "value": 300
+      }
+    ],
+    "type": 3,
+    "uid": "floor140",
+    "unlockTier": 25
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 141,
+    "level": 1,
+    "localFloorFilename": "floor141_bgStatic_0.png",
+    "name": "GEONOSIAN GRUB",
+    "product": [
+      {
+        "name": "Acklay Claw",
+        "value": 35
+      },
+      {
+        "name": "Reek Ribs",
+        "value": 120
+      },
+      {
+        "name": "Nexu Chops",
+        "value": 400
+      }
+    ],
+    "type": 0,
+    "uid": "floor141",
+    "unlockTier": 33
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "craftingPair": 91,
+    "forcePerBitizen": 3,
+    "index": 142,
+    "level": 1,
+    "localFloorFilename": "floor142_bgStatic_0.png",
+    "name": "DROID LAB",
+    "product": [
+      {
+        "name": "Battle Droid",
+        "value": 80
+      },
+      {
+        "name": "Research Droid",
+        "value": 100
+      },
+      {
+        "name": "Battle Droids",
+        "value": 120
+      }
+    ],
+    "type": 4,
+    "uid": "floor142",
+    "unlockTier": 31
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 143,
+    "level": 7000,
+    "localFloorFilename": "floor143_bgStatic_0.png",
+    "name": "BESALISK APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor143",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 144,
+    "level": 7000,
+    "localFloorFilename": "floor144_bgStatic_0.png",
+    "name": "BITH APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor144",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 145,
+    "level": 9000,
+    "localFloorFilename": "floor145_bgStatic_0.png",
+    "name": "GAMORREAN APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor145",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 146,
+    "level": 1,
+    "localFloorFilename": "floor146_bgStatic_0.png",
+    "name": "IMPERIAL COURT",
+    "product": [
+      {
+        "name": "Court-martial",
+        "value": 60
+      },
+      {
+        "name": "Treason Accusation",
+        "value": 240
+      },
+      {
+        "name": "Execution",
+        "value": 900
+      }
+    ],
+    "type": 1,
+    "uid": "floor146",
+    "unlockTier": 33
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "forcePerBitizen": 0,
+    "index": 147,
+    "level": 1,
+    "localFloorFilename": "floor147_bgStatic_0.png",
+    "name": "DARK SIDE CAVE",
+    "product": [
+      {
+        "name": "Dark Side Presence",
+        "value": 30
+      },
+      {
+        "name": "Evil Corruption",
+        "value": 60
+      },
+      {
+        "name": "What You Take With You",
+        "value": 120
+      }
+    ],
+    "type": 2,
+    "uid": "floor147",
+    "unlockTier": 25
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 148,
+    "level": 1,
+    "localFloorFilename": "floor148_bgStatic_0.png",
+    "name": "LIGHTSABER CRAFT",
+    "product": [
+      {
+        "name": "Blue Blade Replica",
+        "value": 15
+      },
+      {
+        "name": "Green Blade Replica",
+        "value": 50
+      },
+      {
+        "name": "Red Blade Replica",
+        "value": 190
+      }
+    ],
+    "type": 3,
+    "uid": "floor148",
+    "unlockTier": 9
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "craftingPair": 135,
+    "forcePerBitizen": 5,
+    "index": 149,
+    "level": 1,
+    "localFloorFilename": "floor149_bgStatic_0.png",
+    "name": "FORCEFIELD GEN",
+    "product": [
+      {
+        "name": "Shield Projector",
+        "value": 90
+      },
+      {
+        "name": "Heavy Shield",
+        "value": 110
+      },
+      {
+        "name": "Force Fields",
+        "value": 130
+      }
+    ],
+    "type": 4,
+    "uid": "floor149",
+    "unlockTier": 40
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "forcePerBitizen": 0,
+    "index": 150,
+    "level": 1,
+    "localFloorFilename": "floor150_bgStatic_0.png",
+    "name": "EWOK SWEETS",
+    "product": [
+      {
+        "name": "Rainbow Berry Pie",
+        "value": 5
+      },
+      {
+        "name": "Honey Melon Cookie",
+        "value": 25
+      },
+      {
+        "name": "Danglebarry Shake",
+        "value": 40
+      }
+    ],
+    "type": 0,
+    "uid": "floor150",
+    "unlockTier": 1
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 151,
+    "level": 8000,
+    "localFloorFilename": "floor151_bgStatic_0.png",
+    "name": "GRAN APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor151",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 153,
+    "level": 6000,
+    "localFloorFilename": "floor153_bgStatic_0.png",
+    "name": "NAUTOLAN APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor153",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "forcePerBitizen": 0,
+    "index": 154,
+    "level": 1,
+    "localFloorFilename": "floor154_bgStatic_0.png",
+    "name": "MON CALA SEAFOOD",
+    "product": [
+      {
+        "name": "Hoi-Broth",
+        "value": 30
+      },
+      {
+        "name": "Gumfish",
+        "value": 60
+      },
+      {
+        "name": "Crab-Stuffed Creampuff",
+        "value": 100
+      }
+    ],
+    "type": 0,
+    "uid": "floor154",
+    "unlockTier": 25
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "forcePerBitizen": 0,
+    "index": 156,
+    "level": 1,
+    "localFloorFilename": "floor156_bgStatic_0.png",
+    "name": "TECHNICIAN",
+    "product": [
+      {
+        "name": "Tow Cable Removal",
+        "value": 60
+      },
+      {
+        "name": "Ewok Dent Repair",
+        "value": 120
+      },
+      {
+        "name": "Sweep Wookiee Fur",
+        "value": 180
+      }
+    ],
+    "type": 1,
+    "uid": "floor156",
+    "unlockTier": 25
+  },
+  {
+    "active": true,
+    "baseFloorCost": 35,
+    "craftingPair": 96,
+    "forcePerBitizen": 0,
+    "index": 158,
+    "level": 1,
+    "localFloorFilename": "floor158_bgStatic_0.png",
+    "name": "TROOPER BARRACKS",
+    "product": [
+      {
+        "name": "Plastoid Armor",
+        "value": 100
+      },
+      {
+        "name": "Plastoid Rounds",
+        "value": 120
+      },
+      {
+        "name": "Not Used",
+        "value": 140
+      }
+    ],
+    "type": 4,
+    "uid": "floor158",
+    "unlockTier": 50
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 159,
+    "level": 6000,
+    "localFloorFilename": "floor159_bgStatic_0.png",
+    "name": "SNIVVIAN APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor159",
+    "unlockTier": 10
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 161,
+    "level": 1,
+    "localFloorFilename": "floor161_bgStatic_0.png",
+    "name": "TALZ APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor161",
+    "unlockTier": 30
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 163,
+    "level": 1,
+    "localFloorFilename": "floor163_bgStatic_0.png",
+    "name": "PET EMPORIUM",
+    "product": [
+      {
+        "name": "Womp Rat",
+        "value": 20
+      },
+      {
+        "name": "Mynock",
+        "value": 30
+      },
+      {
+        "name": "Monkey-Lizard",
+        "value": 60
+      }
+    ],
+    "type": 3,
+    "uid": "floor163",
+    "unlockTier": 9
+  },
+  {
+    "active": true,
+    "baseFloorCost": 18,
+    "craftingPair": 84,
+    "forcePerBitizen": 1,
+    "index": 164,
+    "level": 1,
+    "localFloorFilename": "floor164_bgStatic_0.png",
+    "name": "OFFICER'S LOUNGE",
+    "product": [
+      {
+        "name": "Inspections",
+        "value": 80
+      },
+      {
+        "name": "Imperial Gunners",
+        "value": 100
+      },
+      {
+        "name": "Lieutenants",
+        "value": 120
+      }
+    ],
+    "type": 4,
+    "uid": "floor164",
+    "unlockTier": 31
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 166,
+    "level": 1,
+    "localFloorFilename": "floor166_bgStatic_0.png",
+    "name": "BOUNTY HUNTERS",
+    "product": [
+      {
+        "name": "Carbon Freezing",
+        "value": 50
+      },
+      {
+        "name": "Disintegration",
+        "value": 300
+      },
+      {
+        "name": "Price on Head",
+        "value": 750
+      }
+    ],
+    "type": 1,
+    "uid": "floor166",
+    "unlockTier": 33
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 167,
+    "level": 6000,
+    "localFloorFilename": "floor167_bgStatic_0.png",
+    "name": "TOGRUTA APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor167",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 171,
+    "level": 1,
+    "localFloorFilename": "floor171_bgStatic_0.png",
+    "name": "STATUARY PARK",
+    "product": [
+      {
+        "name": "Park Admission",
+        "value": 30
+      },
+      {
+        "name": "Park Birdseed",
+        "value": 120
+      },
+      {
+        "name": "Guided Tour",
+        "value": 400
+      }
+    ],
+    "type": 2,
+    "uid": "floor171",
+    "unlockTier": 33
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 172,
+    "level": 1,
+    "localFloorFilename": "floor172_bgStatic_0.png",
+    "name": "SNOWSPEEDER SHOP",
+    "product": [
+      {
+        "name": "Wampa Seat Covers",
+        "value": 50
+      },
+      {
+        "name": "Speeder De-icer",
+        "value": 230
+      },
+      {
+        "name": "T-47 Speeder",
+        "value": 440
+      }
+    ],
+    "type": 3,
+    "uid": "floor172",
+    "unlockTier": 33
+  },
+  {
+    "active": true,
+    "baseFloorCost": 45,
+    "forcePerBitizen": 0,
+    "index": 176,
+    "level": 10000,
+    "localFloorFilename": "floor176_bgStatic_0.png",
+    "name": "UGNAUGHT APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor176",
+    "unlockTier": 60
+  },
+  {
+    "active": true,
+    "baseFloorCost": 5,
+    "forcePerBitizen": 0,
+    "index": 179,
+    "level": 1,
+    "localFloorFilename": "floor179_bgStatic_0.png",
+    "name": "DUCT REPAIR",
+    "product": [
+      {
+        "name": "Duct Clean",
+        "value": 60
+      },
+      {
+        "name": "Leak Fix",
+        "value": 110
+      },
+      {
+        "name": "New Hoses",
+        "value": 430
+      }
+    ],
+    "type": 1,
+    "uid": "floor179",
+    "unlockTier": 9
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "forcePerBitizen": 0,
+    "index": 180,
+    "level": 1,
+    "localFloorFilename": "floor180_bgStatic_0.png",
+    "name": "RANCOR PIT",
+    "product": [
+      {
+        "name": "Leg Bone",
+        "value": 30
+      },
+      {
+        "name": "Green Snout",
+        "value": 200
+      },
+      {
+        "name": "Chains",
+        "value": 660
+      }
+    ],
+    "type": 2,
+    "uid": "floor180",
+    "unlockTier": 33
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 181,
+    "level": 1,
+    "localFloorFilename": "floor181_bgStatic_0.png",
+    "name": "DROID STORE",
+    "product": [
+      {
+        "name": "Mouse Droid",
+        "value": 15
+      },
+      {
+        "name": "Interrogation Droid",
+        "value": 45
+      },
+      {
+        "name": "Astromech Droid",
+        "value": 60
+      }
+    ],
+    "type": 3,
+    "uid": "floor181",
+    "unlockTier": 17
+  },
+  {
+    "active": true,
+    "baseFloorCost": 1,
+    "craftingPair": 85,
+    "forcePerBitizen": 2,
+    "index": 182,
+    "level": 1,
+    "localFloorFilename": "floor182_bgStatic_0.png",
+    "name": "BLAST DOORS",
+    "product": [
+      {
+        "name": "Security Systems",
+        "value": 15
+      },
+      {
+        "name": "Improved Alloy",
+        "value": 35
+      },
+      {
+        "name": "Security Codes",
+        "value": 55
+      }
+    ],
+    "type": 4,
+    "uid": "floor182",
+    "unlockTier": 7
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "craftingPair": 93,
+    "forcePerBitizen": 25,
+    "index": 188,
+    "level": 1,
+    "localFloorFilename": "floor188_bgStatic_0.png",
+    "name": "EMPEROR'S CHAMBER",
+    "product": [
+      {
+        "name": "Imperial Edict",
+        "value": 85
+      },
+      {
+        "name": "Sith Spy",
+        "value": 105
+      },
+      {
+        "name": "Imperial Edicts",
+        "value": 125
+      }
+    ],
+    "type": 4,
+    "uid": "floor188",
+    "unlockTier": 33
+  },
+  {
+    "active": true,
+    "baseFloorCost": 10,
+    "forcePerBitizen": 0,
+    "index": 195,
+    "level": 1,
+    "localFloorFilename": "floor195_bgStatic_0.png",
+    "name": "LIVESTOCK EXC",
+    "product": [
+      {
+        "name": "Eopie",
+        "value": 30
+      },
+      {
+        "name": "Tauntaun",
+        "value": 60
+      },
+      {
+        "name": "Ysalimir",
+        "value": 100
+      }
+    ],
+    "type": 3,
+    "uid": "floor195",
+    "unlockTier": 17
+  },
+  {
+    "active": true,
+    "baseFloorCost": 28,
+    "craftingPair": 95,
+    "forcePerBitizen": 0,
+    "index": 203,
+    "level": 1,
+    "localFloorFilename": "floor203_bgStatic_0.png",
+    "name": "LIFE SUPPORT",
+    "product": [
+      {
+        "name": "Air Scrubber",
+        "value": 95
+      },
+      {
+        "name": "Water Reserve",
+        "value": 115
+      },
+      {
+        "name": "Not Used",
+        "value": 135
+      }
+    ],
+    "type": 4,
+    "uid": "floor203",
+    "unlockTier": 45
+  },
+  {
+    "active": true,
+    "baseFloorCost": 666,
+    "forcePerBitizen": 0,
+    "index": 71,
+    "level": 1,
+    "limitedEdition": true,
+    "localFloorFilename": "floor71_bgStatic_0.png",
+    "name": "IMPERIAL MARCHES",
+    "product": [
+      {
+        "name": "Imperial March",
+        "value": 25
+      },
+      {
+        "name": "Imperial March Remix",
+        "value": 50
+      },
+      {
+        "name": "Imperial March Dubstep",
+        "value": 150
+      }
+    ],
+    "type": 3,
+    "uid": "floor071",
+    "unlockTier": 99
+  },
+  {
+    "active": true,
+    "baseFloorCost": 666,
+    "forcePerBitizen": 1,
+    "index": 92,
+    "level": 1,
+    "limitedEdition": true,
+    "localFloorFilename": "floor92_bgStatic_0.png",
+    "name": "OVERBRIDGE",
+    "product": [
+      {
+        "name": "Duty Console",
+        "value": 115
+      },
+      {
+        "name": "Holo Display",
+        "value": 135
+      },
+      {
+        "name": "Command Platform",
+        "value": 150
+      }
+    ],
+    "type": 4,
+    "uid": "floor092",
+    "unlockTier": 99
+  },
+  {
+    "active": true,
+    "baseFloorCost": 666,
+    "forcePerBitizen": 0,
+    "index": 216,
+    "level": 1,
+    "limitedEdition": true,
+    "localFloorFilename": "floor216_bgStatic_0.png",
+    "name": "PANNA CITY MEDICINES",
+    "product": [
+      {
+        "name": "Allergy Paste",
+        "value": 12
+      },
+      {
+        "name": "Ice Mushroom",
+        "value": 45
+      },
+      {
+        "name": "Sleep Virus Cure",
+        "value": 200
+      }
+    ],
+    "type": 1,
+    "uid": "floor216",
+    "unlockTier": 99
+  },
+  {
+    "active": true,
+    "baseFloorCost": 666,
+    "forcePerBitizen": 0,
+    "index": 700,
+    "level": 1,
+    "limitedEdition": true,
+    "localFloorFilename": "floor700_bgStatic_0.png",
+    "name": "ENDOR ARMS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor700",
+    "unlockTier": 99
+  },
+  {
+    "active": true,
+    "baseFloorCost": 666,
+    "forcePerBitizen": 0,
+    "index": 701,
+    "level": 1,
+    "limitedEdition": true,
+    "localFloorFilename": "floor701_bgStatic_0.png",
+    "name": "ENDOR ADVENTURE",
+    "product": [
+      {
+        "name": "Helmets",
+        "value": 12
+      },
+      {
+        "name": "Harnesses",
+        "value": 34
+      },
+      {
+        "name": "Cable",
+        "value": 200
+      }
+    ],
+    "type": 2,
+    "uid": "floor701",
+    "unlockTier": 99
+  },
+  {
+    "active": true,
+    "baseFloorCost": 666,
+    "forcePerBitizen": 0,
+    "index": 702,
+    "level": 1,
+    "limitedEdition": true,
+    "localFloorFilename": "floor702_bgStatic_0.png",
+    "name": "CSILLA APTS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor702",
+    "unlockTier": 99
+  },
+  {
+    "active": true,
+    "baseFloorCost": 666,
+    "forcePerBitizen": 0,
+    "index": 703,
+    "level": 1,
+    "limitedEdition": true,
+    "localFloorFilename": "floor703_bgStatic_0.png",
+    "name": "CHISS HSP",
+    "product": [
+      {
+        "name": "Holonet Router",
+        "value": 8
+      },
+      {
+        "name": "Holonet Hub",
+        "value": 24
+      },
+      {
+        "name": "Holonet Comsat",
+        "value": 360
+      }
+    ],
+    "type": 1,
+    "uid": "floor703",
+    "unlockTier": 99
+  },
+  {
+    "active": true,
+    "baseFloorCost": 666,
+    "forcePerBitizen": 0,
+    "index": 704,
+    "level": 1,
+    "limitedEdition": true,
+    "localFloorFilename": "floor704_bgStatic_0.png",
+    "name": "WOOKIE ARMS",
+    "product": [
+      {
+        "name": "2nd Bedroom",
+        "value": 30
+      },
+      {
+        "name": "3rd Bedroom",
+        "value": 60
+      },
+      {
+        "name": "3 Bed",
+        "value": 1000
+      }
+    ],
+    "type": 5,
+    "uid": "floor704",
+    "unlockTier": 99
+  },
+  {
+    "active": true,
+    "baseFloorCost": 666,
+    "forcePerBitizen": 0,
+    "index": 705,
+    "level": 1,
+    "limitedEdition": true,
+    "localFloorFilename": "floor705_bgStatic_0.png",
+    "name": "KASHYYYK SHACK",
+    "product": [
+      {
+        "name": "Heter Valve",
+        "value": 16
+      },
+      {
+        "name": "Galven Coil",
+        "value": 36
+      },
+      {
+        "name": "5i.2 Ion Afterburner",
+        "value": 280
+      }
+    ],
+    "type": 3,
+    "uid": "floor705",
+    "unlockTier": 99
+  }
+]

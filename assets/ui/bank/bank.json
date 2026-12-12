@@ -1,0 +1,28 @@
+{
+ "sizes": {
+  "exchange_buy_bttn": [
+   156,
+   90
+  ],
+  "exchange_coins_1": [
+   162,
+   110
+  ],
+  "exchange_coins_2": [
+   162,
+   110
+  ],
+  "exchange_coins_3": [
+   162,
+   110
+  ],
+  "exchange_coins_4": [
+   162,
+   110
+  ],
+  "exchange_container": [
+   592,
+   150
+  ]
+ }
+}

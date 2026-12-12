@@ -1,0 +1,98 @@
+[
+  {
+    "lowerLevel": 0,
+    "tiernumber": 1,
+    "uid": "tier1",
+    "upperLevel": 5
+  },
+  {
+    "lowerLevel": 81,
+    "tiernumber": 10,
+    "uid": "tier10",
+    "upperLevel": 90
+  },
+  {
+    "lowerLevel": 91,
+    "tiernumber": 11,
+    "uid": "tier11",
+    "upperLevel": 100
+  },
+  {
+    "lowerLevel": 101,
+    "tiernumber": 12,
+    "uid": "tier12",
+    "upperLevel": 110
+  },
+  {
+    "lowerLevel": 111,
+    "tiernumber": 13,
+    "uid": "tier13",
+    "upperLevel": 120
+  },
+  {
+    "lowerLevel": 121,
+    "tiernumber": 14,
+    "uid": "tier14",
+    "upperLevel": 130
+  },
+  {
+    "lowerLevel": 131,
+    "tiernumber": 15,
+    "uid": "tier15",
+    "upperLevel": 140
+  },
+  {
+    "lowerLevel": 141,
+    "tiernumber": 16,
+    "uid": "tier16",
+    "upperLevel": 999
+  },
+  {
+    "lowerLevel": 6,
+    "tiernumber": 2,
+    "uid": "tier2",
+    "upperLevel": 10
+  },
+  {
+    "lowerLevel": 11,
+    "tiernumber": 3,
+    "uid": "tier3",
+    "upperLevel": 20
+  },
+  {
+    "lowerLevel": 21,
+    "tiernumber": 4,
+    "uid": "tier4",
+    "upperLevel": 30
+  },
+  {
+    "lowerLevel": 31,
+    "tiernumber": 5,
+    "uid": "tier5",
+    "upperLevel": 40
+  },
+  {
+    "lowerLevel": 41,
+    "tiernumber": 6,
+    "uid": "tier6",
+    "upperLevel": 50
+  },
+  {
+    "lowerLevel": 51,
+    "tiernumber": 7,
+    "uid": "tier7",
+    "upperLevel": 60
+  },
+  {
+    "lowerLevel": 61,
+    "tiernumber": 8,
+    "uid": "tier8",
+    "upperLevel": 70
+  },
+  {
+    "lowerLevel": 71,
+    "tiernumber": 9,
+    "uid": "tier9",
+    "upperLevel": 80
+  }
+]

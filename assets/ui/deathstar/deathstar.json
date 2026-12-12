@@ -1,0 +1,88 @@
+{
+ "sizes": {
+  "HoloRot_static": [
+   640,
+   149
+  ],
+  "collect_bttn": [
+   301,
+   86
+  ],
+  "container": [
+   490,
+   406
+  ],
+  "skip_bttn": [
+   301,
+   86
+  ],
+  "zoomView_Window": [
+   160,
+   178
+  ],
+  "zoomView_deathStar01": [
+   160,
+   177
+  ],
+  "zoomView_deathStar02": [
+   160,
+   177
+  ],
+  "zoomView_deathStar03": [
+   160,
+   177
+  ],
+  "zoomView_deathStar04": [
+   160,
+   177
+  ],
+  "zoomView_deathStar05": [
+   160,
+   177
+  ],
+  "zoomView_deathStar06": [
+   160,
+   177
+  ],
+  "zoomView_deathStar07": [
+   160,
+   177
+  ],
+  "zoomView_deathStar08": [
+   160,
+   177
+  ],
+  "zoomView_deathStar09": [
+   160,
+   177
+  ],
+  "zoomView_emperor": [
+   160,
+   177
+  ],
+  "zoomView_emperorGlow": [
+   160,
+   177
+  ],
+  "zoomView_green_holo_bg": [
+   160,
+   178
+  ],
+  "zoomView_under_glow": [
+   552,
+   116
+  ],
+  "zoomView_vader": [
+   160,
+   177
+  ],
+  "zoomView_vaderGlow": [
+   160,
+   177
+  ],
+  "zoomView_windowGlow": [
+   160,
+   178
+  ]
+ }
+}

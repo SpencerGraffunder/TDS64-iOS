@@ -1,0 +1,28 @@
+{
+ "sizes": {
+  "fb_menu_button": [
+   141,
+   123
+  ],
+  "imperial_timer": [
+   220,
+   100
+  ],
+  "menu_bar": [
+   640,
+   62
+  ],
+  "menu_button": [
+   143,
+   76
+  ],
+  "top_hearts": [
+   114,
+   56
+  ],
+  "top_pop": [
+   114,
+   56
+  ]
+ }
+}

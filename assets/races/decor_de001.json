@@ -1,0 +1,1 @@
+{"cell":24,"frames":{"arms1":{"cell":0},"arms2":{"cell":1},"body":{"cell":2},"eyes":{"cell":3},"feet0":{"cell":4},"feet1":{"cell":5},"head":{"cell":6},"mouth":{"cell":7}},"parts":{"feet":{"fps":4,"frameSets":[{"frames":["feet0","feet1"]}]},"mouth":{},"head":{},"body":{},"eyes":{},"bodyItem1":{"fps":4,"frameSets":[{"frames":["arms1","arms2"]}]}},"colorGroups":{}}

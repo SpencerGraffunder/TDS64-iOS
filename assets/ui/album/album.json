@@ -1,0 +1,216 @@
+{
+ "sizes": {
+  "album_bitizen_popup": [
+   560,
+   780
+  ],
+  "album_buy_bttn_large": [
+   340,
+   90
+  ],
+  "album_level_black_mask": [
+   566,
+   216
+  ],
+  "album_level_container": [
+   600,
+   300
+  ],
+  "album_level_filter_bttn_0": [
+   100,
+   124
+  ],
+  "album_level_filter_bttn_1": [
+   100,
+   124
+  ],
+  "album_level_filter_bttn_2": [
+   100,
+   124
+  ],
+  "album_level_filter_bttn_3": [
+   100,
+   124
+  ],
+  "album_level_filter_bttn_4": [
+   100,
+   124
+  ],
+  "album_level_filter_bttn_5": [
+   100,
+   124
+  ],
+  "album_level_filter_bttn_locked": [
+   100,
+   96
+  ],
+  "album_level_filter_bttn_normal": [
+   100,
+   96
+  ],
+  "album_level_header_0": [
+   566,
+   56
+  ],
+  "album_level_header_1": [
+   566,
+   56
+  ],
+  "album_level_header_2": [
+   566,
+   58
+  ],
+  "album_level_header_3": [
+   566,
+   56
+  ],
+  "album_level_header_4": [
+   566,
+   56
+  ],
+  "album_level_header_5": [
+   566,
+   56
+  ],
+  "album_level_header_locked": [
+   566,
+   58
+  ],
+  "album_lock": [
+   48,
+   60
+  ],
+  "album_lock_big": [
+   96,
+   118
+  ],
+  "cutscene_icon": [
+   70,
+   70
+  ],
+  "locked_header": [
+   566,
+   58
+  ],
+  "album_bottom_bar": [
+   640,
+   115
+  ],
+  "album_bottom_tab_down": [
+   162,
+   92
+  ],
+  "album_bottom_tab_up": [
+   162,
+   92
+  ],
+  "album_char_container": [
+   190,
+   200
+  ],
+  "album_char_container_locked": [
+   190,
+   200
+  ],
+  "album_play_bttn": [
+   112,
+   160
+  ],
+  "album_qmark": [
+   64,
+   74
+  ],
+  "bit_header": [
+   592,
+   71
+  ],
+  "cs_temp_thumb1": [
+   128,
+   48
+  ],
+  "cs_temp_thumb2": [
+   128,
+   48
+  ],
+  "cs_temp_thumb3": [
+   128,
+   48
+  ],
+  "cutscene_icon__TDSAlbumLayer": [
+   34,
+   28
+  ],
+  "soon_container": [
+   600,
+   300
+  ],
+  "costumes_bttn": [
+   440,
+   94
+  ],
+  "costumes_down_bttn": [
+   440,
+   94
+  ],
+  "ff_dialog_costume": [
+   560,
+   780
+  ],
+  "selection_bttn": [
+   206,
+   152
+  ],
+  "selection_down_bttn": [
+   206,
+   152
+  ],
+  "cs_probe_thumb": [
+   128,
+   48
+  ]
+ },
+ "source": {
+  "album_bitizen_popup": "AlbumShared",
+  "album_buy_bttn_large": "AlbumShared",
+  "album_level_black_mask": "AlbumShared",
+  "album_level_container": "AlbumShared",
+  "album_level_filter_bttn_0": "AlbumShared",
+  "album_level_filter_bttn_1": "AlbumShared",
+  "album_level_filter_bttn_2": "AlbumShared",
+  "album_level_filter_bttn_3": "AlbumShared",
+  "album_level_filter_bttn_4": "AlbumShared",
+  "album_level_filter_bttn_5": "AlbumShared",
+  "album_level_filter_bttn_locked": "AlbumShared",
+  "album_level_filter_bttn_normal": "AlbumShared",
+  "album_level_header_0": "AlbumShared",
+  "album_level_header_1": "AlbumShared",
+  "album_level_header_2": "AlbumShared",
+  "album_level_header_3": "AlbumShared",
+  "album_level_header_4": "AlbumShared",
+  "album_level_header_5": "AlbumShared",
+  "album_level_header_locked": "AlbumShared",
+  "album_lock": "AlbumShared",
+  "album_lock_big": "AlbumShared",
+  "cutscene_icon": "AlbumShared",
+  "locked_header": "AlbumShared",
+  "album_bottom_bar": "TDSAlbumLayer",
+  "album_bottom_tab_down": "TDSAlbumLayer",
+  "album_bottom_tab_up": "TDSAlbumLayer",
+  "album_char_container": "TDSAlbumLayer",
+  "album_char_container_locked": "TDSAlbumLayer",
+  "album_play_bttn": "TDSAlbumLayer",
+  "album_qmark": "TDSAlbumLayer",
+  "bit_header": "TDSAlbumLayer",
+  "cs_temp_thumb1": "TDSAlbumLayer",
+  "cs_temp_thumb2": "TDSAlbumLayer",
+  "cs_temp_thumb3": "TDSAlbumLayer",
+  "cutscene_icon__TDSAlbumLayer": "TDSAlbumLayer",
+  "soon_container": "TDSAlbumLayer",
+  "costumes_bttn": "TTBitDressLayer",
+  "costumes_down_bttn": "TTBitDressLayer",
+  "ff_dialog_costume": "TTBitDressLayer",
+  "selection_bttn": "TTBitDressLayer",
+  "selection_down_bttn": "TTBitDressLayer",
+  "cs_probe_thumb": "(loose file)"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "sizes": {
+  "lobby_box_hire_locked": [
+   494,
+   120
+  ],
+  "lobby_box_hired": [
+   494,
+   120
+  ],
+  "lobby_box_locked": [
+   494,
+   120
+  ],
+  "lobby_purchase_bttn": [
+   324,
+   86
+  ]
+ }
+}
