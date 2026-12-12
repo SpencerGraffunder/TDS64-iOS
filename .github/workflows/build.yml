@@ -99,8 +99,11 @@ jobs:
         run: |
           set -e
           app=$(find build_dev/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app')
-          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${{ steps.ver.outputs.game }}" \
+          # ShortVersion carries the build number so LiveContainer/LCUp can
+          # tell rolling builds apart (Spec: "LCUp only shows 1.6.2, no -").
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${{ steps.ver.outputs.game }}-$GITHUB_RUN_NUMBER" \
             -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" "$app/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Info.plist"
           asset="TDS64-${{ steps.ver.outputs.game }}-${GITHUB_RUN_NUMBER}.ipa"
           rm -rf Payload; mkdir Payload; cp -R "$app" Payload/
           zip -qry "$asset" Payload

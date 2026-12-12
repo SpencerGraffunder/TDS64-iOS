@@ -52,7 +52,12 @@ static func offer_bytes(host: Node, filename: String, bytes: PackedByteArray,
 	dlg.use_native_dialog = true
 	dlg.title = "Save to the TDS64 folder (Files app)"
 	if OS.get_name() == "iOS":
+		# Godot <=4.7.1 has no native iOS file panel; use its own dialog,
+		# parked directly in the app's Documents folder (= "On My iPhone >
+		# TDS64" in the Files app) and nearly fullscreen for fat fingers.
+		dlg.use_native_dialog = false
 		dlg.current_dir = ProjectSettings.globalize_path("user://")
+		dlg.show_recent_files = false
 	host.get_tree().root.add_child(dlg)
 	dlg.file_selected.connect( func(p: String) -> void :
 		var f: = FileAccess.open(p, FileAccess.WRITE)
@@ -61,7 +66,7 @@ static func offer_bytes(host: Node, filename: String, bytes: PackedByteArray,
 			f.close()
 		dlg.queue_free())
 	dlg.canceled.connect( func() -> void : dlg.queue_free())
-	dlg.popup_centered_ratio(0.8)
+	dlg.popup_centered_ratio(0.92 if OS.get_name() == "iOS" else 0.8)
 	return ""
 
 
@@ -170,9 +175,11 @@ static func _desktop_pick(host: Node, then: Callable) -> void :
 	dlg.access = FileDialog.ACCESS_FILESYSTEM
 	dlg.add_filter("*.%s" % SaveGame.FILE_EXT, "Tiny Death Star save")
 	dlg.use_native_dialog = true
-	dlg.title = "Pick a save — tap Browse for the Files app"
+	dlg.title = "Pick a save — this folder is 'On My iPhone > TDS64' in Files"
 	if OS.get_name() == "iOS":
+		dlg.use_native_dialog = false
 		dlg.current_dir = ProjectSettings.globalize_path("user://")
+		dlg.show_recent_files = false
 	host.get_tree().root.add_child(dlg)
 	dlg.file_selected.connect( func(p: String) -> void :
 		var txt: = FileAccess.get_file_as_string(p)
@@ -181,7 +188,7 @@ static func _desktop_pick(host: Node, then: Callable) -> void :
 	dlg.canceled.connect( func() -> void :
 		dlg.queue_free()
 		then.call(""))
-	dlg.popup_centered_ratio(0.8)
+	dlg.popup_centered_ratio(0.92 if OS.get_name() == "iOS" else 0.8)
 
 
 
