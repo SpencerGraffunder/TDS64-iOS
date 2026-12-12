@@ -1,5 +1,8 @@
 {
   "name": "tds64-ci-scripts",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
 }
