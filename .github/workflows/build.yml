@@ -84,6 +84,20 @@ jobs:
             || test -d ios_xcode/TDS64.xcodeproj
           test -f ios_xcode/TDS64.pck
 
+      - name: Enable Files app integration
+        run: |
+          set -e
+          # Godot's generated plist hides the sandbox from the Files app;
+          # these two keys make "On My iPhone > TDS64" exist and openable
+          # in place — without them there is nothing to navigate to.
+          plist=ios_xcode/Info.plist
+          test -f "$plist"
+          for key in UIFileSharingEnabled LSSupportsOpeningDocumentsInPlace; do
+            /usr/libexec/PlistBuddy -c "Set :$key true" "$plist" 2>/dev/null \
+              || /usr/libexec/PlistBuddy -c "Add :$key bool true" "$plist"
+          done
+          /usr/libexec/PlistBuddy -c "Print :UIFileSharingEnabled" "$plist"
+
       - name: Build device .app (unsigned, LiveContainer convention)
         run: |
           set -e
