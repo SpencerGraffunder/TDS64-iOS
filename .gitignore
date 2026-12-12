@@ -11,5 +11,7 @@ recovered/
 *.apk
 Payload/
 gdcache/
+node_modules/
+scripts/package-lock.json
 .DS_Store
 *.tmp
