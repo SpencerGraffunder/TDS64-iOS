@@ -90,8 +90,9 @@ jobs:
           # Godot's generated plist hides the sandbox from the Files app;
           # these two keys make "On My iPhone > TDS64" exist and openable
           # in place — without them there is nothing to navigate to.
-          plist=ios_xcode/Info.plist
-          test -f "$plist"
+          plist=$(find ios_xcode -maxdepth 3 -name '*Info*.plist' | head -1)
+          echo "patching plist at: $plist"
+          test -n "$plist"
           for key in UIFileSharingEnabled LSSupportsOpeningDocumentsInPlace; do
             /usr/libexec/PlistBuddy -c "Set :$key true" "$plist" 2>/dev/null \
               || /usr/libexec/PlistBuddy -c "Add :$key bool true" "$plist"
