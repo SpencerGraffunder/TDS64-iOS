@@ -397,7 +397,7 @@ func notch_on() -> bool:
 
 
 func safe_insets() -> Vector4:
-	if OS.get_name() == "iOS" or notch_on():
+	if notch_on():
 		return SafeArea.insets(get_viewport_rect().size)
 	return Vector4.ZERO
 
@@ -1737,6 +1737,10 @@ func _ready() -> void :
 
 
 
+	var uargs: = OS.get_cmdline_user_args()
+	if uargs.has("notch"):
+		Settings.set_value(Settings.EXP_CAMERA_NOTCH, 1.0)
+	var skip_tut: = uargs.has("notutorial")
 	SafeArea.set_system_bars(notch_on())
 	tips_off = Settings.off(Settings.TIPS)
 	_consume_reset()
@@ -1744,6 +1748,8 @@ func _ready() -> void :
 	_apply_fit()
 	get_viewport().size_changed.connect(_on_viewport_resized)
 	_save = SaveGame.load_or_new()
+	if skip_tut:
+		_save.tutorial_step = Tutorial.DONE
 
 
 	validate_assignments()
