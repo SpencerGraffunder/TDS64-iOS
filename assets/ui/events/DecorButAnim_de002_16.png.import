@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c34wnax64n0q5"
-path="res://.godot/imported/tab_decor_event.png-8e1d9736d3c470933d1b15c8af3aca81.ctex"
+uid="uid://r3hljkox3d4q"
+path="res://.godot/imported/DecorButAnim_de002_16.png-49f431fb223f151ee235c18e29f86141.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/events/tab_decor_event.png"
-dest_files=["res://.godot/imported/tab_decor_event.png-8e1d9736d3c470933d1b15c8af3aca81.ctex"]
+source_file="res://assets/ui/events/DecorButAnim_de002_16.png"
+dest_files=["res://.godot/imported/DecorButAnim_de002_16.png-49f431fb223f151ee235c18e29f86141.ctex"]
 
 [params]
 

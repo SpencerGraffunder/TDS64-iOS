@@ -113,6 +113,27 @@ func play(tower: Node, scene_name: String, hide_hud: = false) -> bool:
 
 
 
+func add_over_scene() -> Node2D:
+	if _scene == null:
+		return null
+	var k: float = _scene.scale.x
+	var clip: = Control.new()
+	clip.clip_contents = true
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.position = _scene.position
+	clip.size = _scene.frame_size() * k
+	add_child(clip)
+	var holder: = Node2D.new()
+	holder.scale = Vector2(k, k)
+	clip.add_child(holder)
+	return holder
+
+
+
+
+
+
+
 
 
 

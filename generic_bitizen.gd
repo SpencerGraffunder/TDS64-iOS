@@ -128,6 +128,9 @@ var walking: = false
 
 var costume: = ""
 
+
+var rolled: Dictionary = {}
+
 var _costume_frames: = {}
 
 
@@ -146,7 +149,15 @@ var _costume_has_feet: = false
 
 
 
-func generate(race_name: String, seed_value: int, female: = false, costume_key: = "") -> bool:
+
+
+
+
+
+
+
+func generate(race_name: String, seed_value: int, female: = false, costume_key: = "", 
+		identity_seed: = 0) -> bool:
 	race = race_name
 
 
@@ -207,9 +218,17 @@ func generate(race_name: String, seed_value: int, female: = false, costume_key: 
 	rng.seed = seed_value
 
 
+
+	var keep: Dictionary = {}
+	if identity_seed != 0 and identity_seed != seed_value:
+		keep = _group_rolls(identity_seed)
+
+
 	var colours: = {}
 	for g in _meta.get("colorGroups", {}):
 		colours[g] = _roll_colour(_meta["colorGroups"][g], rng)
+		if (keep.get("c", {}) as Dictionary).has(g) and _is_permanent(_meta["colorGroups"][g]):
+			colours[g] = keep["c"][g]
 
 
 
@@ -231,7 +250,11 @@ func generate(race_name: String, seed_value: int, female: = false, costume_key: 
 		var fg: = str((spec_g as Dictionary).get("randomFrameGroup", ""))
 		if fg != "" and not frame_groups.has(fg):
 			frame_groups[fg] = rng.randi()
+			if (keep.get("f", {}) as Dictionary).has(fg)\
+			and _is_permanent(_meta.get("frameGroups", {}).get(fg, {})):
+				frame_groups[fg] = keep["f"][fg]
 
+	rolled = {"c": colours.duplicate(), "f": frame_groups.duplicate()}
 	for slot in DRAW_ORDER:
 		var spec: Variant = _meta.get("parts", {}).get(slot)
 		if spec == null:
@@ -316,6 +339,29 @@ func _talk_loop() -> void :
 		if _eyes != null:
 			_eyes.visible = true
 		_talking = false
+
+
+static func _is_permanent(group: Variant) -> bool:
+	return group is Dictionary and bool((group as Dictionary).get("permanent", false))
+
+
+
+
+func _group_rolls(seed_value: int) -> Dictionary:
+	var r: = RandomNumberGenerator.new()
+	r.seed = seed_value
+	var c: = {}
+	for g in _meta.get("colorGroups", {}):
+		c[g] = _roll_colour(_meta["colorGroups"][g], r)
+	var f: = {}
+	for slot in DRAW_ORDER:
+		var spec_g: Variant = _meta.get("parts", {}).get(slot)
+		if spec_g == null:
+			continue
+		var fg: = str((spec_g as Dictionary).get("randomFrameGroup", ""))
+		if fg != "" and not f.has(fg):
+			f[fg] = r.randi()
+	return {"c": c, "f": f}
 
 
 func _roll_colour(group: Dictionary, rng: RandomNumberGenerator) -> Color:

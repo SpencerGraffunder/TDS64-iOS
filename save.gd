@@ -479,6 +479,18 @@ var col_collected: Array = []
 
 
 
+
+var col_event: = ""
+
+
+
+
+
+
+
+
+
+
 var assign_note: = false
 
 
@@ -963,6 +975,7 @@ func _from_dict(d: Dictionary) -> SaveGame:
 		}
 	col_amount = int(d.get("col_amount", 0))
 	col_collected = d.get("col_collected", [])
+	col_event = str(d.get("col_event", ""))
 	crafting = d.get("crafting", {})
 	floors = d.get("floors", {})
 	rider = d.get("rider", {})
@@ -1541,6 +1554,7 @@ func to_payload() -> Dictionary:
 		"event_history": event_history, 
 		"col_amount": col_amount, 
 		"col_collected": col_collected, 
+		"col_event": col_event, 
 		"crafting": crafting, 
 		"floors": floors, 
 		"rider": rider, 

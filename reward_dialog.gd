@@ -305,6 +305,15 @@ func _continue_button() -> void :
 
 
 
+
+
+
+
+func back_cancel() -> bool:
+	_dismiss()
+	return true
+
+
 func _dismiss() -> void :
 	if _closing:
 		return

@@ -316,6 +316,10 @@ const BTN_MARGIN: = 10.0
 
 var _layer: CanvasLayer
 var _btn_car: Button
+
+
+const CAR_TAP_LAYER: = 11
+var _car_tap_layer: CanvasLayer
 var _btn_up: TextureButton
 var _btn_down: TextureButton
 var _controls_open: = false
@@ -1218,7 +1222,7 @@ func rescale(car_scale: float, fh: float, ui_scale: float, bottom_margin: float)
 
 		for n in [_btn_car, _frame, _btn_up, _btn_down, _blink_up, _blink_down]:
 			if n != null and is_instance_valid(n):
-				_layer.remove_child(n)
+				n.get_parent().remove_child(n)
 				n.queue_free()
 		attach_ui(_layer, ui_scale, bottom_margin)
 		open_controls(was_open)
@@ -1262,7 +1266,22 @@ func attach_ui(layer: CanvasLayer, ui_scale: float, bottom_margin: float) -> voi
 		open_controls(want)
 		if dismissed:
 			arm_auto_home())
-	layer.add_child(_btn_car)
+
+
+
+
+
+
+
+
+
+
+
+	if _car_tap_layer == null or not is_instance_valid(_car_tap_layer):
+		_car_tap_layer = CanvasLayer.new()
+		_car_tap_layer.layer = CAR_TAP_LAYER
+		layer.add_child(_car_tap_layer)
+	_car_tap_layer.add_child(_btn_car)
 
 
 
@@ -1676,12 +1695,36 @@ func is_active() -> bool:
 func car_bottom_y() -> float:
 	if _car == null:
 		return 0.0
+	return _car.position.y + _car_foot_offset()
 
 
 
 
 
-	return _car.position.y + (_car_content.position.y + _car_content.size.y) * _car.scale.y
+
+
+
+
+
+
+
+func _car_foot_offset() -> float:
+	return (_car_content.position.y + _car_content.size.y) * _car.scale.y
+
+
+
+
+
+
+
+
+
+
+
+func car_bottom_y_at(row: float) -> float:
+	if _car == null:
+		return 0.0
+	return row * floor_height + _car_offset() + _car_foot_offset()
 
 
 func _process(delta: float) -> void :
@@ -2073,10 +2116,14 @@ func _drive(delta: float) -> void :
 func _place() -> void :
 	if _car == null:
 		return
+	_car.position = Vector2(0, _pos * floor_height + _car_offset())
+
+
+
+func _car_offset() -> float:
 	var level_line: = float(LEVEL_H - LEVEL_STAND_FROM_BOTTOM)
 	var car_line: = float(CAR_H - CAR_STAND_FROM_BOTTOM)
-	var offset: float = (level_line - car_line) * _car.scale.y
-	_car.position = Vector2(0, _pos * floor_height + offset)
+	return (level_line - car_line) * _car.scale.y
 
 
 

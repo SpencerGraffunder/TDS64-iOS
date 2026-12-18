@@ -296,7 +296,10 @@ func hud_right_edge(side: int) -> float:
 
 
 func close_plays_door() -> bool:
-	return _menu_view != null and is_instance_valid(_menu_view) and not split_active()
+
+
+
+	return _live(_menu_view) and not split_active()
 
 
 func close_btn_side() -> int:
@@ -397,9 +400,9 @@ func notch_on() -> bool:
 
 
 func safe_insets() -> Vector4:
-	if notch_on():
-		return SafeArea.insets(get_viewport_rect().size)
-	return Vector4.ZERO
+	if not notch_on():
+		return Vector4.ZERO
+	return SafeArea.insets(get_viewport_rect().size)
 
 
 
@@ -1074,6 +1077,16 @@ const IMP_WANDER_COSTUMES: = ["Storm-trooper", "Swamp-trooper", "Swamp-scout-tro
 
 
 const IMP_WANDER_SEED: = 2147483647
+
+var last_walks_restored: = 0
+
+
+var _kept_where: = {}
+
+
+var _kept_imps: = {}
+
+const LOBBY_VIP_WANDER_SEED: = 1592590336
 const IMP_WANDER_RACE: = "human"
 const IMP_WANDER_MIN: = 2
 const IMP_WANDER_MAX: = 3
@@ -1775,7 +1788,9 @@ func _ready() -> void :
 
 
 
+	_figures_instant = true
 	_build_column(true)
+	_figures_instant = false
 
 
 	Sound.attach(self)
@@ -1950,6 +1965,16 @@ func _ready() -> void :
 
 
 
+
+
+
+
+	if boot_messages and not _welcome_up():
+		try_show_message()
+
+
+
+
 	_end_finished_events()
 
 
@@ -1974,11 +1999,22 @@ func _ready() -> void :
 
 
 
+
+
+
+
 func _stamp_event() -> void :
 	var uid: = active_event()
-	if uid == "" or str(GameEvent.get_event(uid).get("kind", "")) != "decorator":
+	var kind: = str(GameEvent.get_event(uid).get("kind", ""))
+	if uid == "" or (kind != "decorator" and kind != "collection"):
 		return
 	_record_event_history()
+	if kind == "collection":
+		if _save.col_event == uid:
+			return
+		_save.col_event = uid
+		_dirty = true
+		return
 	if _save.decor_event == uid:
 		return
 	_save.decor_event = uid
@@ -2054,12 +2090,83 @@ func _record_event_history() -> void :
 
 
 
-
 func _end_finished_events() -> void :
-	var ended: = str(_save.decor_event)
-	if ended == "" or ended == active_event():
+	var decor_ended: = str(_save.decor_event)
+	if decor_ended == active_event():
+		decor_ended = ""
+	var col_ended: = str(_save.col_event)
+	if col_ended == active_event():
+		col_ended = ""
+	if decor_ended != "":
+		_end_decor_event(decor_ended)
+	if col_ended != "":
+		_end_col_event(col_ended, decor_ended == "")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _end_col_event(uid: String, show_cutscene: bool) -> void :
+
+	var amount: int = _save.col_amount
+	var claimed: Array = (_save.col_collected as Array).duplicate()
+	var paid: = 0
+	while true:
+		var t: Dictionary = GameEvent.next_tier(uid, claimed)
+		var need: int = int(t.get("requirement", 0))
+
+
+		if t.is_empty() or need <= 0 or need > amount:
+			break
+		for r_any in (t.get("reward", []) as Array):
+			_grant_event_reward(r_any as Dictionary)
+			paid += 1
+		amount -= need
+		claimed.append(str(t.get("uid", "")))
+	if paid > 0:
+		print("event: %s ended with %d unclaimed reward row(s) — paid or crated" % [uid, paid])
+	_save.col_amount = 0
+	(_save.col_collected as Array).clear()
+	_save.col_event = ""
+	_dirty = true
+	_refresh_event_button()
+	print("event: %s has ended — medals and claimed tiers reset" % uid)
+	if not show_cutscene or GameEvent.get_event(uid).is_empty():
 		return
-	_end_decor_event(ended)
+	var scene: = "cs_colEvtEnd_" + uid
+	if _welcome_up():
+		_pending_signoff = scene
+		return
+	_play_signoff(scene)
+
+
+
+
+
+
+
 
 
 
@@ -2109,7 +2216,7 @@ func _end_decor_event(uid: String) -> void :
 			continue
 		if progress >= int(t.get("requirement", 0)):
 			for r_any in (t.get("reward", []) as Array):
-				Reward.apply(self, r_any as Dictionary)
+				_grant_event_reward(r_any as Dictionary)
 				paid += 1
 		collected.append(t_uid)
 
@@ -2144,12 +2251,48 @@ func _end_decor_event(uid: String) -> void :
 
 
 
+
+	if _welcome_up():
+		_pending_signoff = "cs_decorEnd_" + uid
+		return
+	_play_signoff("cs_decorEnd_" + uid)
+
+
+
+
+var _pending_signoff: = ""
+
+
+
+
+func _play_pending_signoff(after: Callable) -> bool:
+	if _pending_signoff == "":
+		return false
+	var scene: = _pending_signoff
+	_pending_signoff = ""
+	var lb: = _play_signoff(scene)
+	if lb == null:
+		return false
+	lb.finished.connect(after, CONNECT_ONE_SHOT)
+	return true
+
+
+
+
+
+func _play_signoff(scene: String) -> LetterboxScene:
+
+
+
+
+
 	var lb: = LetterboxScene.new()
-	if not lb.play(self, "cs_decorEnd_" + uid):
+	if not lb.play(self, scene):
+
 
 
 		lb.queue_free()
-		return
+		return null
 
 
 
@@ -2158,9 +2301,10 @@ func _end_decor_event(uid: String) -> void :
 	lb.finished.connect(_child_closed)
 
 
-	if not _save.cutscenes.has("cs_decorEnd_" + uid):
-		_save.cutscenes.append("cs_decorEnd_" + uid)
+	if not _save.cutscenes.has(scene):
+		_save.cutscenes.append(scene)
 	_dirty = true
+	return lb
 
 
 
@@ -2224,6 +2368,20 @@ func _maybe_onboard_event() -> void :
 		return
 	if _event_onboard != null and is_instance_valid(_event_onboard):
 		return
+	if _simple_msg != null and is_instance_valid(_simple_msg):
+		return
+
+
+
+	var intro: = str(EVENT_INTRO_MESSAGE.get(active_event(), ""))
+	if intro != "":
+		var row: = simple_message_row(intro)
+		if not row.is_empty() and _open_message(row):
+			_save.decor_seen_help = true
+			_dirty = true
+
+			_simple_msg.closed.connect(_show_due_reminder, CONNECT_DEFERRED)
+			return
 	var v: = preload("res://decor_event_help.gd").new()
 	_event_onboard = v
 	v.closed.connect( func() -> void :
@@ -2233,6 +2391,108 @@ func _maybe_onboard_event() -> void :
 
 
 var _event_onboard: DecorEventHelpView = null
+
+
+
+
+
+
+
+
+
+
+
+
+
+const EVENT_INTRO_MESSAGE: = {"de002": "splm14009"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const LAST_EVENT_DAY: = -1
+const EVENT_REMINDERS: = {
+	"de002": {"splm14010": 10, "splm14011": 20, "splm14012": LAST_EVENT_DAY}, 
+}
+
+
+
+static func _reminder_owner(uid: String) -> String:
+	for ev in EVENT_REMINDERS:
+		if (EVENT_REMINDERS[ev] as Dictionary).has(uid):
+			return str(ev)
+	return ""
+
+
+
+func _reminder_due(uid: String) -> bool:
+	var ev: = _reminder_owner(uid)
+	if ev == "" or active_event() != ev:
+		return false
+
+
+
+	if _event_intro_pending():
+		return false
+	var now: = GameEvent.now()
+	var day: = GameEvent.days_elapsed(ev, now)
+	if day < 0:
+		return false
+	var want: = int((EVENT_REMINDERS[ev] as Dictionary)[uid])
+	if want == LAST_EVENT_DAY:
+
+
+		var t0: = int(Time.get_unix_time_from_datetime_string(GameEvent.occurrence_start(ev, now)))
+		want = int(floor(float(GameEvent.end_unix(ev, now) - t0) / 86400.0))
+	return day == want
+
+
+
+func _event_intro_pending() -> bool:
+	return not bool(_save.decor_seen_help)\
+	and str(EVENT_INTRO_MESSAGE.get(active_event(), "")) != ""
+
+
+
+
+
+func _show_due_reminder() -> void :
+	if _simple_msg != null and is_instance_valid(_simple_msg):
+		return
+	var rows: Dictionary = EVENT_REMINDERS.get(active_event(), {})
+	for uid in rows:
+		if int((_save.simple_msgs as Dictionary).get(_message_count_key(str(uid)), 0)) > 0:
+			continue
+		if _reminder_due(str(uid)):
+			_open_message(simple_message_row(str(uid)))
+			return
+
+
+
+
+func _message_count_key(uid: String) -> String:
+	var ev: = _reminder_owner(uid)
+	if ev == "":
+		return uid
+	return "%s@%s" % [uid, GameEvent.occurrence_start(ev, GameEvent.now()).substr(0, 10)]
 
 
 
@@ -2961,7 +3221,34 @@ const MIS_BUT_FRAMES: = 5
 
 
 
-const MIS_BUT_EXCLAIM_AT: = Vector2(0, -5)
+const MIS_BUT_EXCLAIM_AT: = Vector2(95, -5)
+
+
+
+
+
+
+
+
+const EVENT_BUT_EXCLAIM_AT: = Vector2(0, -5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const MIS_BUT_GLOW_AT: = Vector2(4, -30)
 
 
 
@@ -3027,6 +3314,18 @@ const EVENT_BUT_FRAMES: = 30
 
 
 const COL_EVT_BUT_FRAMES: = 81
+
+
+const COL_EVT_ANIM_DY: = 5.0
+
+
+
+
+const COL_EVT_DAYS_BOX: = Rect2(18, 152 - 17 - 28, 110, 28)
+const COL_EVT_DAYS_FONT: = 26
+const COL_EVT_DAYS_LINE: = 24.0
+var _event_tab_days: Node2D = null
+var _event_tab_days_key: = ""
 var _event_anim_base: = "DecorButAnim_%02d"
 var _event_anim_frames: = EVENT_BUT_FRAMES
 var _event_anim_built: = ""
@@ -3040,6 +3339,12 @@ var _event_btn: Node2D = null
 var _event_but_glow: Array = []
 var _event_but_exclaim: Sprite2D = null
 var _event_tab_plain: Texture2D = null
+
+
+
+
+
+var _event_tab_flip: = true
 var _event_tab_alert: Texture2D = null
 var _event_tab_sprite: Sprite2D = null
 
@@ -3084,7 +3389,7 @@ func _add_event_button(u: float) -> void :
 
 
 
-	sp.flip_h = true
+	sp.flip_h = _event_tab_flip
 	_event_btn.add_child(sp)
 	_event_tab_sprite = sp
 
@@ -3113,7 +3418,7 @@ func _add_event_button(u: float) -> void :
 		_event_but_exclaim.centered = false
 		_event_but_exclaim.scale = Vector2(u, u)
 		_event_but_exclaim.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		_event_but_exclaim.position = (MIS_BUT_EXCLAIM_AT * u).round()
+		_event_but_exclaim.position = (EVENT_BUT_EXCLAIM_AT * u).round()
 		_event_but_exclaim.visible = false
 		_event_btn.add_child(_event_but_exclaim)
 	var btn: = Button.new()
@@ -3150,6 +3455,29 @@ func _rebuild_event_glow(u: float) -> void :
 		g.scale = Vector2(u, u)
 		g.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		g.position = ((plate.get_size() - tex.get_size()) * 0.5 * u).round()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		if _event_anim_base.begins_with("ColEvtButAnim"):
+			g.position = (Vector2(plate.get_size().x - tex.get_size().x, COL_EVT_ANIM_DY) * u).round()
 		g.visible = false
 		_event_btn.add_child(g)
 		_event_but_glow.append(g)
@@ -3289,9 +3617,53 @@ func _refresh_event_button() -> void :
 
 	if _event_tab_sprite != null and _event_tab_plain != null:
 		_event_tab_sprite.texture = _event_tab_plain
+		_event_tab_sprite.flip_h = _event_tab_flip
 	_rebuild_event_glow(ui_scale / UI_ART_RATIO)
+	_refresh_event_tab_days()
 	_pulse_event_button(on and GameEvent.reward_ready(
 		active_event(), event_progress(), event_collected()))
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _refresh_event_tab_days() -> void :
+	var want: = ""
+	var uid: = active_event()
+	if str(GameEvent.get_event(uid).get("kind", "")) == "collection":
+		var days: = GameEvent.days_left(uid)
+		if days == 0:
+			want = loc("kLessThanOneDayLeftText", "<1 Day")
+		elif days > 0:
+			want = str(loc("kDaysLeftText", "%1$i Days")).replace("%1$i", str(days))
+	var key: = "%s|%.4f" % [want, ui_scale]
+	var alive: = _event_tab_days != null and is_instance_valid(_event_tab_days)
+	if key == _event_tab_days_key and (alive or want == ""):
+		return
+	if alive:
+		_event_tab_days.queue_free()
+	_event_tab_days = null
+	_event_tab_days_key = key
+	if want == "" or _event_btn == null or not is_instance_valid(_event_btn)\
+	or _event_tab_sprite == null:
+		return
+	var u: float = ui_scale / UI_ART_RATIO
+	var bw: float = COL_EVT_DAYS_BOX.size.x * u * TEXT_SCALE / SCALE
+	var px: int = fit_font(want, COL_EVT_DAYS_FONT, bw)
+	var top: float = (COL_EVT_DAYS_BOX.position.y
+		+ (COL_EVT_DAYS_BOX.size.y - COL_EVT_DAYS_LINE) * 0.5) * u
+	_event_tab_days = _text(_event_btn, want, 
+		_event_tab_sprite.position + Vector2(COL_EVT_DAYS_BOX.position.x * u, top), 
+		Color.WHITE, bw, px)
+	_event_tab_days.name = "EventTabDays"
 
 
 
@@ -3324,13 +3696,36 @@ func _event_tab_art() -> void :
 
 
 		_event_tab_plain = load("res://assets/ui/events/colEvt_icon.png")
+		_event_tab_flip = true
 		_event_anim_base = "ColEvtButAnim_%02d"
 		_event_anim_frames = COL_EVT_BUT_FRAMES
 		_event_tab_alert = null
 	else:
-		_event_anim_base = "DecorButAnim_%02d"
-		_event_anim_frames = EVENT_BUT_FRAMES
+
+
+
+
+
+
+
+
+
+		var own: = "DecorButAnim_%s_" % active_event()
+		if ResourceLoader.exists("res://assets/ui/events/" + own + "00.png"):
+			_event_anim_base = own + "%02d"
+
+			var n: = 0
+			while ResourceLoader.exists("res://assets/ui/events/%s%02d.png" % [own, n]):
+				n += 1
+			_event_anim_frames = n
+		else:
+			_event_anim_base = "DecorButAnim_%02d"
+			_event_anim_frames = EVENT_BUT_FRAMES
 		_event_tab_alert = null
+
+
+
+
 
 
 
@@ -3348,8 +3743,10 @@ func _event_tab_art() -> void :
 
 		if active_event() == "de002":
 			_event_tab_plain = load("res://assets/ui/events/tab_decor_event_2.png")
+			_event_tab_flip = false
 		else:
 			_event_tab_plain = load("res://assets/ui/events/decor_icon.png")
+			_event_tab_flip = true
 
 
 func _add_mission_button(u: float) -> void :
@@ -3378,7 +3775,7 @@ func _add_mission_button(u: float) -> void :
 		g.centered = false
 		g.scale = Vector2(u, u)
 		g.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		g.position = ((plate.get_size() - tex.get_size()) * 0.5 * u).round()
+		g.position = (MIS_BUT_GLOW_AT * u).round()
 		g.visible = false
 		_mission_btn.add_child(g)
 		_mis_but_glow.append(g)
@@ -5168,6 +5565,120 @@ func _play_droid_launch() -> void :
 
 
 
+
+
+
+
+
+
+
+
+
+func play_crate_scene(seed_u: int) -> void :
+	var row: = Uniques.by_seed(seed_u)
+	if row.is_empty():
+		return
+	if _cargo_bay != null and is_instance_valid(_cargo_bay):
+		_cargo_bay.close_view()
+	var scene: = "cs_rebCargo" if bool(row.get("rebel", false)) else "cs_impCargo"
+	var lb: = LetterboxScene.new()
+	if not lb.play(self, scene):
+
+
+
+		lb.queue_free()
+		_offer_crate_find(seed_u)
+		return
+	_crate_figure(lb, row, seed_u)
+
+
+
+	_show_close_button(true)
+	lb.finished.connect(_child_closed)
+	lb.finished.connect( func() -> void : _offer_crate_find.call_deferred(seed_u))
+
+	if not _save.cutscenes.has(scene):
+		_save.cutscenes.append(scene)
+	_dirty = true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _crate_figure(lb: LetterboxScene, row: Dictionary, seed_u: int) -> void :
+	var holder: Node2D = lb.add_over_scene()
+	var body: Node2D = make_unique(seed_u)
+	if holder == null or body == null:
+		return
+	var fig: = Node2D.new()
+	fig.position = Vector2(64, FLOOR_H - LEVEL_STAND)
+	fig.visible = false
+	body.position = Vector2( - VISITOR_W * 0.5, - VISITOR_H)
+	fig.add_child(body)
+	holder.add_child(fig)
+
+	var tw: = fig.create_tween()
+	tw.tween_interval(3.2)
+	tw.tween_callback( func() -> void : fig.visible = true)
+	if bool(row.get("rebel", false)):
+		tw.tween_property(fig, "position:y", -2.5, 0.2).as_relative()
+		tw.tween_property(fig, "position:y", 2.5, 0.2).as_relative()
+		tw.tween_interval(0.5)
+		tw.tween_callback( func() -> void : fig.scale.x = - fig.scale.x)
+		tw.tween_property(fig, "position", Vector2(500, 2.5), 4.0).as_relative()
+	else:
+		tw.tween_interval(0.5)
+		tw.tween_callback( func() -> void : fig.scale.x = - fig.scale.x)
+		tw.tween_property(fig, "position", Vector2(300, 2.5), 6.0).as_relative()
+	tw.tween_callback(fig.queue_free)
+
+
+
+
+
+
+
+
+func _offer_crate_find(seed_u: int) -> void :
+	var row: = Uniques.by_seed(seed_u)
+	if row.is_empty() or Uniques.is_owned(row, _save.unlocked, _save.costumes, _save.races):
+		return
+	if not _find.is_empty():
+		_end_hunt(false)
+	_find = {"offer": {"kind": Finder.Kind.UNIQUE, "seed": seed_u, "name": str(row.get("name", "")), 
+		"rebel": bool(row.get("rebel", false)), "prompt": 0, "crate": true}, 
+		"phase": FindPhase.NOTE}
+	_refresh_notes()
+	_show_find_offer()
+
+
+
+
+func _remove_crate_for(seed_u: int) -> void :
+	var queue: Array = _save.cargo
+	for i in queue.size():
+		var r: Dictionary = queue[i]
+		if Reward.kind_of(r) == Reward.Kind.BITIZEN and Reward._id(r) == seed_u:
+			queue.remove_at(i)
+			_dirty = true
+			return
+
+
+
+
+
+
+
+
 func collect_droid(tier: int) -> Array:
 	if not droid_is_out(tier) or droid_left(tier) > 0.0:
 		return []
@@ -5586,7 +6097,7 @@ func _unlock_race(race: String, is_vip: bool) -> void :
 		return
 	var pair: Array = loc("kOk,Album", "OK,ALBUM").split(",")
 	var d: ConfirmDialog = preload("res://confirm_dialog.gd").new()
-	d.confirmed.connect( func() -> void : _open_album())
+	d.confirmed.connect( func() -> void : _open_album_over())
 	d.declined.connect( func() -> void : pass)
 	d.open(self, loc("kRaceUnlockedTitle", "New Species!"), 
 		ConfirmDialog.wrap_body(loc("kRaceUnlocked", "You have unlocked a new Species!"), self), 
@@ -6511,6 +7022,10 @@ func _show_close_button(on: bool) -> void :
 
 
 func _close_all_modals() -> void :
+
+
+	for hid_any in _pushed.duplicate():
+		_pop_pushed(hid_any as Array)
 	for _i in 12:
 		var before: = _modal_open()
 		if not before:
@@ -6528,6 +7043,22 @@ func _modal_open() -> bool:
 	return false
 
 
+
+func hunting() -> bool:
+	return not _find.is_empty() and int(_find.get("phase", FindPhase.NOTE)) == FindPhase.HUNT
+
+
+
+func _anything_over_hunt() -> bool:
+	for scr in _child_screens() + _over_tower_extras():
+		if scr != null and is_instance_valid(scr):
+			return true
+	for c_any in get_children():
+		if c_any is LetterboxScene and is_instance_valid(c_any) and (c_any as CanvasLayer).visible:
+			return true
+	return false
+
+
 func _close_modal() -> void :
 
 
@@ -6538,7 +7069,15 @@ func _close_modal() -> void :
 
 
 
-	if not _find.is_empty() and int(_find.get("phase", FindPhase.NOTE)) == FindPhase.HUNT:
+
+
+
+
+
+
+
+	if not _find.is_empty() and int(_find.get("phase", FindPhase.NOTE)) == FindPhase.HUNT\
+	and not _anything_over_hunt():
 		_give_up_find()
 		return
 
@@ -6569,55 +7108,55 @@ func _close_modal() -> void :
 
 
 
-	if _event_onboard != null and is_instance_valid(_event_onboard):
+	if _live(_event_onboard):
 		_event_onboard.close_view()
 		return
-	if _welcome != null and is_instance_valid(_welcome):
+	if _live(_welcome):
 		_welcome.close_view()
 		return
-	if _col_event != null and is_instance_valid(_col_event):
+	if _live(_col_event):
 		_col_event.close_view()
 		return
-	if _planet != null and is_instance_valid(_planet):
+	if _live(_planet):
 		_planet.close_view()
 		return
-	if _costume_shop != null and is_instance_valid(_costume_shop):
+	if _live(_costume_shop):
 		_costume_shop.close_view()
 		return
-	if _dress != null and is_instance_valid(_dress):
+	if _live(_dress):
 		_dress.close_view()
 		return
 
 
 
-	if _newjob != null and is_instance_valid(_newjob):
+	if _live(_newjob):
 		_newjob.close()
 		return
-	if _focus != null and is_instance_valid(_focus):
+	if _live(_focus):
 		_focus.close()
 		return
-	if _hire != null and is_instance_valid(_hire):
+	if _live(_hire):
 		_hire.close()
 		return
-	if _hire_pick != null and is_instance_valid(_hire_pick):
+	if _live(_hire_pick):
 		_hire_pick.close()
 		return
-	if _stock != null and is_instance_valid(_stock):
+	if _live(_stock):
 		_stock.close()
 		return
-	if _residence != null and is_instance_valid(_residence):
+	if _live(_residence):
 		_residence.close()
 		return
-	if _shop != null and is_instance_valid(_shop):
+	if _live(_shop):
 		_shop.close()
 		return
-	if _vip_lobby != null and is_instance_valid(_vip_lobby):
+	if _live(_vip_lobby):
 		_vip_lobby.close()
 		return
-	if _bank != null and is_instance_valid(_bank):
+	if _live(_bank):
 		_bank.close()
 		return
-	if _inventory != null and is_instance_valid(_inventory):
+	if _live(_inventory):
 		_inventory.close()
 		return
 
@@ -6628,46 +7167,46 @@ func _close_modal() -> void :
 
 
 
-	if _backup != null and is_instance_valid(_backup):
+	if _live(_backup):
 		_backup.close()
 		return
-	if _settings_help != null and is_instance_valid(_settings_help):
+	if _live(_settings_help):
 		_settings_help.close()
 		return
-	if _about != null and is_instance_valid(_about):
+	if _live(_about):
 		_about.close()
 		return
-	if _settings != null and is_instance_valid(_settings):
+	if _live(_settings):
 		_settings.close()
 		return
 
 
-	if _experimental != null and is_instance_valid(_experimental):
+	if _live(_experimental):
 		_experimental.close()
 		return
-	if _move != null and is_instance_valid(_move):
+	if _live(_move):
 		_move.close()
 		return
-	if _missions != null and is_instance_valid(_missions):
+	if _live(_missions):
 		_missions.close()
 		return
 
 
 
-	if _album != null and is_instance_valid(_album):
+	if _live(_album):
 
 
 
 
-		if _album._page_view != null and is_instance_valid(_album._page_view):
+		if _live(_album._page_view):
 			_album._page_view.close()
 			return
 		_album.close_view()
 		return
-	if _holonet_view != null and is_instance_valid(_holonet_view):
+	if _live(_holonet_view):
 		_holonet_view.close_view()
 		return
-	if _store != null and is_instance_valid(_store):
+	if _live(_store):
 		_store.close_view()
 		return
 
@@ -6678,13 +7217,13 @@ func _close_modal() -> void :
 
 
 
-	if _decor_event != null and is_instance_valid(_decor_event):
+	if _live(_decor_event):
 		_decor_event.close_view()
 		return
-	if _cargo_bay != null and is_instance_valid(_cargo_bay):
+	if _live(_cargo_bay):
 		_cargo_bay.close_view()
 		return
-	if _droids != null and is_instance_valid(_droids):
+	if _live(_droids):
 		_droids.close_view()
 		return
 
@@ -6694,25 +7233,25 @@ func _close_modal() -> void :
 
 
 
-	if _menu_view != null and is_instance_valid(_menu_view) and not split_active():
+	if _live(_menu_view) and not split_active():
 		_menu_view.close()
 		return
-	if _assign_view != null and is_instance_valid(_assign_view):
+	if _live(_assign_view):
 		_assign_view.close()
 		return
-	if _people != null and is_instance_valid(_people):
+	if _live(_people):
 		_people.close()
 		return
 
-	if _levels_shop != null and is_instance_valid(_levels_shop):
+	if _live(_levels_shop):
 		_levels_shop.close()
 		return
 
 
-	if _architect != null and is_instance_valid(_architect):
+	if _live(_architect):
 		_architect.close()
 		return
-	if _zone != null and is_instance_valid(_zone):
+	if _live(_zone):
 		_zone.close(true)
 
 
@@ -6795,7 +7334,13 @@ func _child_closed() -> void :
 
 	if _relayout_pending and relayout_on_change:
 		_rebuild_column()
-	_show_close_button(false)
+
+
+
+
+
+	_show_close_button(moving_level() or ( not _find.is_empty()
+		and int(_find.get("phase", FindPhase.NOTE)) == FindPhase.HUNT))
 
 
 
@@ -6902,13 +7447,14 @@ func _build_specific(uid: String) -> bool:
 
 
 	bux += int(_const("newFloorRewardBux", 1.0))
-	Sound.play("startConstruction")
 
 
 
 
-	if type_id == 4:
-		Sound.music_special(Sound.Special.IMPERIAL)
+
+
+
+
 	_write_save()
 	_relayout()
 	return true
@@ -7139,6 +7685,10 @@ func _say_level_completed(lg, name: String) -> void :
 
 
 
+
+const CANTINA_UID: = "floor011"
+
+
 func _finish_build() -> void :
 
 
@@ -7177,7 +7727,14 @@ func _finish_build() -> void :
 
 
 
-			if int((site as Dictionary).get("type", -1)) != 4:
+
+
+
+
+
+
+
+			if str((site as Dictionary).get("uid", "")) == CANTINA_UID:
 				Sound.music_special(Sound.Special.CANTINA)
 
 
@@ -7216,19 +7773,64 @@ func _finish_build() -> void :
 
 
 
-func grant_floor(uid: String) -> bool:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func gift_level(uid: String) -> bool:
 	if uid == "" or not _by_uid.has(uid) or (_save.built as Array).has(uid):
 		return false
-	_save.built.append(uid)
-
-	mission_event("buildLevels", 1, int((_by_uid[uid] as Dictionary).get("type", -1)))
-	holonet_post(Holonet.NEW_PROD_FLOOR, str(_rules.name_of(uid)).to_upper())
+	for site in _save.building:
+		if str((site as Dictionary).get("uid", "")) == uid:
+			return false
+	var type_id: = int((_by_uid[uid] as Dictionary).get("type", -1))
+	_save.building.append(_new_site(uid, type_id))
 	_dirty = true
+	Sound.play("startConstruction")
 	_write_save()
-
-
 	_relayout()
+	for i in _sites.size():
+		if str((_sites[i]["site"] as Dictionary).get("uid", "")) == uid:
+			_scroll_toward(_camera_aim_for(float(_sites[i]["top"])))
+			break
+	Achievements.check_floors(self)
 	return true
+
+
+
+
+
+func _new_site(uid: String, type_id: int) -> Dictionary:
+	var n: = _build_number()
+	return {
+		"uid": uid, 
+		"type": type_id, 
+		"ends_at": Time.get_unix_time_from_system() + _rules.seconds(n) / FloorLogic.TIME_SCALE, 
+
+
+
+
+
+
+
+		"total": _rules.seconds(n) / FloorLogic.TIME_SCALE, 
+	}
 
 
 
@@ -7256,21 +7858,8 @@ func unlock_level(uid: String, cost: int) -> bool:
 		short_bux()
 		return false
 	var type_id: = int((_by_uid[uid] as Dictionary).get("type", -1))
-	var n: = _build_number()
 	bux -= cost
-	_save.building.append({
-		"uid": uid, 
-		"type": type_id, 
-		"ends_at": Time.get_unix_time_from_system() + _rules.seconds(n) / FloorLogic.TIME_SCALE, 
-
-
-
-
-
-
-
-		"total": _rules.seconds(n) / FloorLogic.TIME_SCALE, 
-	})
+	_save.building.append(_new_site(uid, type_id))
 	_dirty = true
 
 
@@ -7284,13 +7873,12 @@ func unlock_level(uid: String, cost: int) -> bool:
 
 
 
+
+
+
+
+
 	Sound.play("startConstruction")
-
-
-
-
-	if type_id == 4:
-		Sound.music_special(Sound.Special.IMPERIAL)
 	_write_save()
 	_relayout()
 	return true
@@ -7329,6 +7917,9 @@ var _welcome_coins: = 0
 var _welcome_birthdays: Array = []
 
 
+var _welcome_birthday_bux: = 1
+
+
 var _welcome: WelcomeView
 
 
@@ -7356,6 +7947,17 @@ func _imperial_floors() -> int:
 	return n
 
 
+
+func simple_message_row(uid: String) -> Dictionary:
+	var rows: Variant = JSON.parse_string(
+		FileAccess.get_file_as_string("res://data/simple_messages.json"))
+	if rows is Array:
+		for r_any in (rows as Array):
+			if str((r_any as Dictionary).get("uid", "")) == uid:
+				return r_any
+	return {}
+
+
 func active_simple_message() -> Dictionary:
 	var rows: Variant = JSON.parse_string(
 		FileAccess.get_file_as_string("res://data/simple_messages.json"))
@@ -7366,7 +7968,14 @@ func active_simple_message() -> Dictionary:
 		var uid: = str(r.get("uid", ""))
 		if uid == "":
 			continue
-		if int((_save.simple_msgs as Dictionary).get(uid, 0)) >= int(r.get("maxShowX", 1)):
+		if int((_save.simple_msgs as Dictionary).get(_message_count_key(uid), 0))\
+		>= int(r.get("maxShowX", 1)):
+			continue
+
+
+		if _reminder_owner(uid) != "":
+			if _reminder_due(uid):
+				return r
 			continue
 		if not message_allowed(r):
 			continue
@@ -7468,14 +8077,23 @@ func try_show_message() -> bool:
 
 	if debug_test_save:
 		return false
+
+
+	if tutorial != null and tutorial.active():
+		return false
 	if _simple_msg != null and is_instance_valid(_simple_msg):
 		return false
 	var row: = active_simple_message()
 	if row.is_empty():
 		return false
-	var uid: = str(row.get("uid", ""))
-	(_save.simple_msgs as Dictionary)[uid] = \
-	int((_save.simple_msgs as Dictionary).get(uid, 0)) + 1
+	return _open_message(row)
+
+
+
+func _open_message(row: Dictionary) -> bool:
+	var key: = _message_count_key(str(row.get("uid", "")))
+	(_save.simple_msgs as Dictionary)[key] = \
+	int((_save.simple_msgs as Dictionary).get(key, 0)) + 1
 	_dirty = true
 	var v: = SimpleMessageView.new()
 	if not v.open(self, row):
@@ -7487,13 +8105,44 @@ func try_show_message() -> bool:
 	v.closed.connect( func() -> void :
 		_simple_msg = null
 		_child_closed())
+
+
+	push_over(v)
 	return true
 
 
 var _simple_msg: SimpleMessageView
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 func _show_welcome_back() -> void :
+	var up: bool = _welcome_up()
+	var born: Array = _welcome_birthdays.duplicate()
+	var listed: bool = born.size() >= 2 and _welcome_coins > 0 and not up
+	if not listed:
+		_welcome_birthdays.clear()
+	if not up:
+		_open_welcome_back()
+	if listed:
+		return
+	for who in born:
+		_notice(loc("kBirthdayRewardTitle", "Happy Birthday!"), 
+			loc("kBirthdayReward", "%1$s has a birthday today! You've earned %2$d Imperial Bux!")
+				.replace("%1$s", str(who)).replace("%2$d", str(_welcome_birthday_bux)))
+
+
+func _open_welcome_back() -> void :
 	if _welcome_coins <= 0:
 		return
 	_welcome = WelcomeView.new()
@@ -7510,6 +8159,17 @@ func _show_welcome_back() -> void :
 	Sound.suppressed = true
 	_welcome.closed.connect( func() -> void :
 		_welcome = null
+
+
+
+
+		if _pending_signoff != "":
+			Sound.suppressed = false
+		if _play_pending_signoff( func() -> void :
+				try_show_message()
+				dialog_closed()):
+			_child_closed()
+			return
 		try_show_message()
 		Sound.suppressed = false
 
@@ -7988,7 +8648,7 @@ func announce_costume(title_key: String, fallback: String) -> void :
 		return
 	var pair: Array = loc("kOk,Album", "OK,ALBUM").split(",")
 	var d: ConfirmDialog = preload("res://confirm_dialog.gd").new()
-	d.confirmed.connect( func() -> void : _open_album())
+	d.confirmed.connect( func() -> void : _open_album_over())
 	d.declined.connect( func() -> void : pass)
 	d.open(self, loc(title_key, fallback), 
 		ConfirmDialog.wrap_body(
@@ -8113,7 +8773,7 @@ func _deliver_rider(rider: Dictionary) -> void :
 	var lg = f["logic"]
 
 
-	_announce_unique(rider)
+	_announce_unique(rider, row)
 
 
 	_play_cutscene_for(row, rider)
@@ -8401,7 +9061,7 @@ func _announce_cutscene() -> void :
 	var key: = "k,Album" if forced else "kOk,Album"
 	var pair: Array = loc(key, ",Album" if forced else "OK,ALBUM").split(",")
 	var d: ConfirmDialog = preload("res://confirm_dialog.gd").new()
-	d.confirmed.connect( func() -> void : _open_album(AlbumView.Tab.SCENES))
+	d.confirmed.connect( func() -> void : _open_album_over(AlbumView.Tab.SCENES))
 	d.declined.connect( func() -> void : pass)
 	if forced:
 		_show_close_button(false)
@@ -8437,6 +9097,7 @@ func play_cutscene_on(row: int, scene: String) -> bool:
 
 	_set_floor_badge(f, "")
 	_light_switch_rave(row, true)
+	_hold_imp_wanderers(f, true)
 
 
 
@@ -8450,6 +9111,7 @@ func play_cutscene_on(row: int, scene: String) -> bool:
 
 
 		f["scene"] = null
+		_hold_imp_wanderers(f, false)
 		cs.queue_free()
 		if was_new and not scene.begins_with("cs_spy"):
 			get_tree().create_timer(CUTSCENE_POPUP_DELAY).timeout.connect(_announce_cutscene))
@@ -8471,6 +9133,22 @@ func play_cutscene_on(row: int, scene: String) -> bool:
 
 
 
+func _hold_imp_wanderers(f: Dictionary, on: bool) -> void :
+	var holder = f.get("holder")
+	if holder == null or not is_instance_valid(holder):
+		return
+	for c in (holder as Node).get_children():
+		if c is Resident and c.has_meta("imp_costume"):
+			(c as Resident).hold = on
+
+
+
+
+
+
+
+
+
 
 
 func _light_switch_rave(row: int, on: bool) -> void :
@@ -8478,7 +9156,9 @@ func _light_switch_rave(row: int, on: bool) -> void :
 		_dim_floor(_floors[row], true)
 
 
-func _announce_unique(rider: Dictionary) -> void :
+
+
+func _announce_unique(rider: Dictionary, dest_row: = -1) -> void :
 	var seed_u: = int(rider.get("unique", 0))
 	if seed_u <= 0:
 		return
@@ -8488,11 +9168,67 @@ func _announce_unique(rider: Dictionary) -> void :
 	var row: = Uniques.by_seed(seed_u)
 	if row.is_empty():
 		return
+	_dirty = true
+
+
+
+
+
+
+
+
+
+	if int(row.get("kind", -1)) != Uniques.Kind.UNIQUE:
+		return
+
+
+
+
+
+	if not Holonet.should_post(self, Holonet.NEW_ROOMMATE):
+		return
+	var poster: = _rider_post_poster(dest_row)
+	if poster == null:
+		return
 
 
 	holonet_post(Holonet.RIDER_REBEL if bool(row.get("rebel", false))
-		else Holonet.RIDER_IMPERIAL, str(row["name"]))
-	_dirty = true
+		else Holonet.RIDER_IMPERIAL, Uniques.post_name(row, self), poster)
+
+
+
+
+
+
+
+
+func _rider_post_poster(dest_row: int) -> BitizenInfo:
+	if dest_row < 0 or dest_row >= _floors.size():
+		return null
+	var lg = _floors[dest_row].get("logic")
+
+
+
+
+	if lg == null or lg.is_imperial():
+		return null
+	var pool: Array = bitizens.for_home_floor(dest_row) if lg.is_residential()\
+	else bitizens.for_work_floor(dest_row)
+	if pool.is_empty():
+		return null
+	return pool[randi() % pool.size()]
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -8515,7 +9251,8 @@ func _announce_unique(rider: Dictionary) -> void :
 
 
 func _say_moved_in(who: BitizenInfo, row: int) -> void :
-	_open_focus(who, self)
+	if not hunting():
+		_open_focus_unasked(who)
 
 
 	_tut_event("MOVED_IN")
@@ -8535,6 +9272,93 @@ func _say_moved_in(who: BitizenInfo, row: int) -> void :
 		loc("kSHasMovedIn", "%1$s has moved into level %2$d!")
 			.replace("%1$s", who.given_name()).replace("%2$d", str(level)), 
 		fig, Vector2(BITIZEN_UNITS, BITIZEN_UNITS) * MOVED_IN_FIGURE)
+
+
+
+func _open_focus_unasked(who: BitizenInfo) -> void :
+	if _focus != null and is_instance_valid(_focus):
+		return
+	_open_focus(who, self)
+	push_over(_focus)
+
+
+
+
+
+func _open_album_over(tab: = -1) -> void :
+	if _album != null and is_instance_valid(_album):
+		return
+	_open_album(tab)
+	push_over(_album)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func push_over(view: Node) -> void :
+	if view == null or not is_instance_valid(view):
+		return
+	var hid: Array = []
+	for scr in _push_candidates():
+		if scr == null or not is_instance_valid(scr) or scr == view:
+			continue
+		if not (scr is CanvasLayer) or not (scr as CanvasLayer).visible:
+			continue
+		if split_active() and side_of_screen(scr) != side_of_screen(view):
+			continue
+		(scr as CanvasLayer).visible = false
+		hid.append(scr)
+	if hid.is_empty():
+		return
+	_pushed.append(hid)
+
+
+	view.closed.connect( func() -> void : _pop_pushed(hid), CONNECT_ONE_SHOT)
+
+
+var _pushed: Array = []
+
+
+func _pop_pushed(hid: Array) -> void :
+	_pushed.erase(hid)
+	var back: = false
+	for scr in hid:
+		if scr != null and is_instance_valid(scr):
+			(scr as CanvasLayer).visible = true
+			back = true
+	if back:
+
+		_show_close_button(true)
+
+
+
+func _push_candidates() -> Array:
+	var out: Array = _child_screens() + [_planet, _simple_msg, _help, _welcome]
+	if not split_active():
+		out.append(_menu_view)
+	if _album != null and is_instance_valid(_album):
+		out.append(_album._page_view)
+	return out
+
+
+
+func _live(scr: Variant) -> bool:
+	if scr == null or not is_instance_valid(scr):
+		return false
+	return not (scr is CanvasLayer) or (scr as CanvasLayer).visible
 
 
 
@@ -8664,7 +9488,14 @@ func _on_customer(row: int) -> void :
 
 
 
-	if _dragging or absf(_fling) > 1.0:
+
+
+
+
+
+
+
+	if _dragging:
 		return
 
 
@@ -8719,6 +9550,7 @@ func _on_customer(row: int) -> void :
 					* SCALE), 
 			TIP_YELLOW, HUD_VALUE_FONT, TIP_RISE * SCALE / UI_ART_RATIO, true, 
 			SCALE / UI_ART_RATIO, TIP_Z))
+
 
 
 
@@ -9069,6 +9901,108 @@ func _replace_hunt_target() -> void :
 			_give_up_find()
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _snapshot_walks() -> Dictionary:
+	var out: = {}
+	for hp in _walk_holders():
+		for p in _walk_keys(str(hp[0]), hp[1]):
+			var st: Dictionary = (p[1] as Resident).walk_state()
+
+
+
+			st["order"] = (p[1] as Node).get_index()
+			out[p[0]] = st
+	return out
+
+
+
+func _walk_holders() -> Array:
+	var out: Array = []
+	for i in _floors.size():
+		if _floor_holders.has(i) and is_instance_valid(_floor_holders[i]):
+			out.append([str(_floors[i]["uid"]), _floor_holders[i]])
+	for st in _sites:
+
+
+
+		var h = (st as Dictionary).get("holder")
+		if h != null and is_instance_valid(h):
+			out.append(["site:" + str(((st as Dictionary)["site"] as Dictionary).get("uid", "")), h])
+	return out
+
+
+func _walk_keys(uid: String, holder: Node) -> Array:
+
+
+
+
+	var pairs: Array = []
+	var seen: = {}
+	for c in holder.get_children():
+		if not (c is Resident) or c.is_queued_for_deletion():
+			continue
+		var kind: = ""
+		var id: = ""
+		if c.has_meta("hidden_find"):
+			kind = "find"
+			id = str(c.get_meta("hidden_find"))
+		elif c.has_meta("site_worker"):
+			kind = "crew"
+		elif c.has_meta("staff") and c.has_meta("bit_seed"):
+			kind = "bit"
+			id = str(c.get_meta("bit_seed"))
+		elif c.has_meta("staff"):
+			kind = "imp"
+		else:
+			continue
+		var base: = "%s|%s|%s" % [uid, kind, id]
+		var n: int = int(seen.get(base, 0))
+		seen[base] = n + 1
+		pairs.append(["%s|%d" % [base, n], c])
+	return pairs
+
+
+
+
+
+func _restore_walks(walks: Dictionary) -> int:
+	if walks.is_empty():
+		return 0
+	var n: = 0
+	for hp in _walk_holders():
+		var placed: Array = []
+		for p in _walk_keys(str(hp[0]), hp[1]):
+			if walks.has(p[0]):
+				(p[1] as Resident).restore_walk(walks[p[0]])
+				placed.append([int((walks[p[0]] as Dictionary).get("order", 0)), p[1]])
+				n += 1
+
+
+		var slots: Array = []
+		for q in placed:
+			slots.append((q[1] as Node).get_index())
+		slots.sort()
+		placed.sort_custom( func(x, y): return int(x[0]) < int(y[0]))
+		for k in placed.size():
+			(hp[1] as Node).move_child(placed[k][1], slots[k])
+	return n
+
+
 func _rebuild_column() -> void :
 	_relayout_pending = false
 	var was_arrivals: int = _arrivals_row()
@@ -9076,6 +10010,26 @@ func _rebuild_column() -> void :
 
 	_write_save()
 
+	var walks: = _snapshot_walks()
+
+
+	var leavers: = _snapshot_leavers()
+
+
+	_kept_imps = {}
+	for i_k in _floors.size():
+		if _floor_holders.has(i_k) and is_instance_valid(_floor_holders[i_k]):
+			var outfits_k: Array = []
+			for c_k in (_floor_holders[i_k] as Node).get_children():
+				if c_k.has_meta("imp_costume") and not c_k.is_queued_for_deletion():
+					outfits_k.append(str(c_k.get_meta("imp_costume")))
+			if not outfits_k.is_empty():
+				_kept_imps[str(_floors[i_k]["uid"])] = outfits_k
+	_kept_where = {}
+	for b_k in _where:
+		var uid_k: = _row_to_uid(int(_where[b_k]))
+		if uid_k != "":
+			_kept_where[(b_k as BitizenInfo).seed_value] = uid_k
 
 
 
@@ -9133,6 +10087,8 @@ func _rebuild_column() -> void :
 
 
 
+
+	_tearing_down = true
 	for c_lg in get_children():
 		if c_lg is FloorLogic:
 			c_lg.set_process(false)
@@ -9143,6 +10099,7 @@ func _rebuild_column() -> void :
 			continue
 		$World.remove_child(c)
 		c.queue_free()
+	_tearing_down = false
 	_floors.clear()
 	_sites.clear()
 	_specials.clear()
@@ -9152,7 +10109,20 @@ func _rebuild_column() -> void :
 	_where.clear()
 	_top = null
 
+
+
+
+
+
+	for e_l in leavers:
+		_leaving_seeds[int(e_l[1])] = true
+	for q_any in _arrivals.values():
+		for e_any in q_any:
+			e_any["at_door"] = false
+	_figures_instant = true
 	_build_column(false)
+	_figures_instant = false
+	_restore_leavers(leavers)
 
 	var shift: int = _arrivals_row() - was_arrivals
 
@@ -9191,6 +10161,9 @@ func _rebuild_column() -> void :
 
 
 	_replace_hunt_target()
+
+	last_walks_restored = _restore_walks(walks)
+	_kept_imps = {}
 	if _lift != null and is_instance_valid(_lift):
 		_lift.resize_column(_rows(), _arrivals_row(), shift)
 
@@ -9521,6 +10494,20 @@ func _staff_floor(logic, holder: Node2D, idx: int) -> void :
 
 
 
+
+
+
+func _apply_kept_placements() -> void :
+	if _kept_where.is_empty():
+		return
+	for b_any in bitizens.all:
+		var b: BitizenInfo = b_any
+		var row: = _uid_to_row(str(_kept_where.get(b.seed_value, "")))
+		if row != BitizenInfo.NONE and (row == b.home_floor or row == b.work_floor):
+			_where[b] = row
+	_kept_where = {}
+
+
 func _roll_placements() -> void :
 	_where.clear()
 	for b_any in bitizens.all:
@@ -9534,6 +10521,19 @@ func _roll_placements() -> void :
 		elif work != BitizenInfo.NONE:
 			_where[b] = work
 	_dirty = true
+
+
+
+const HIRE_STAND_MAX: = 2
+
+
+
+func _standing_elsewhere_count(row: int, who: BitizenInfo) -> int:
+	var n: = 0
+	for b in _standing_on(row):
+		if b != who:
+			n += 1
+	return n
 
 
 
@@ -9578,9 +10578,18 @@ func staff_of(row: int) -> Array:
 
 
 func _populate(logic, holder: Node2D, row: int) -> void :
-	for c in holder.get_children():
-		if c.has_meta("staff"):
-			c.queue_free()
+
+
+
+	_staff_data(logic, row)
+	_draw_standing(logic, holder, row)
+
+
+
+
+
+
+func _staff_data(logic, row: int) -> void :
 	if logic != null and not logic.is_residential():
 		logic.workers.clear()
 		logic.num_dreamers = 0
@@ -9602,11 +10611,6 @@ func _populate(logic, holder: Node2D, row: int) -> void :
 
 
 		logic.migrate_clock()
-	var here: = _standing_on(row)
-	for k in here.size():
-		_place_wanderer(holder, here[k], 26 + k * 26)
-	if logic != null and logic.is_imperial():
-		_add_imp_wanderers(holder)
 
 
 
@@ -9617,40 +10621,393 @@ func _populate(logic, holder: Node2D, row: int) -> void :
 
 
 
+
+
+func _draw_standing(logic, holder: Node2D, row: int) -> void :
+	var wo: Array = _want_on(logic, row)
+	var want: Dictionary = wo[0]
+	var order: Array = wo[1]
+
+
+
+
+	var uid: = str(logic.floor_uid) if logic != null else ""
+	var instant: = _figures_instant or not animate_figures
+	var held: = not instant and hunting()
+	if not instant:
+		_prune_arrivals(uid, want)
+	var have: = {}
+	var seen_h: = {}
+	var imps: = 0
+	for c in holder.get_children():
+		if not (c is Resident) or not c.has_meta("staff") or c.is_queued_for_deletion()\
+		or c.has_meta("leaving"):
+			continue
+		if c.has_meta("imp_costume"):
+			imps += 1
+			continue
+		if not c.has_meta("bit_seed"):
+			continue
+		have[_figure_key("vip" if c.has_meta("vip") else "bit", int(c.get_meta("bit_seed")), 
+			seen_h)] = c
+	for k_h in have:
+		if not want.has(k_h):
+
+
+			if instant or (have[k_h] as Node).has_meta("vip"):
+				_remove_figure(have[k_h])
+			elif not held:
+				_start_leave(have[k_h])
+	for k_o in order:
+		var w: Array = want[k_o]
+		var who: BitizenInfo = w[0]
+		if have.has(k_o):
+			var fig: Resident = have[k_o]
+			var look: = str(who.to_worker())
+			if str(fig.get_meta("look", "")) != look:
+				fig.set_body(_make_worker(who.to_worker()))
+				fig.set_meta("look", look)
+				fig.set_meta("worker", who.to_worker())
+			continue
+
+		if not bool(w[2]) and _is_leaving(who.seed_value):
+			continue
+		if _arrival_pending(uid, k_o):
+			continue
+		if instant:
+			_place_wanderer(holder, who, _random_spot(), int(w[1]), bool(w[2]))
+		elif not held:
+
+
+
+			if not bool(w[2]) and _start_leave_elsewhere(who.seed_value, holder):
+				continue
+			_queue_arrival(uid, k_o)
+	if logic != null and logic.is_imperial() and imps == 0:
+		_add_imp_wanderers(holder, _kept_imps.get(str(logic.floor_uid), []))
+
+
+		if row >= 0 and row < _floors.size() and _floors[row].get("holder") == holder:
+			var sc = _floors[row].get("scene")
+			if sc != null and is_instance_valid(sc):
+				_hold_imp_wanderers(_floors[row], true)
+
+
+
+func _figure_key(kind: String, id: int, seen: Dictionary) -> String:
+	var base: = "%s|%d" % [kind, id]
+	var n: = int(seen.get(base, 0))
+	seen[base] = n + 1
+	return "%s|%d" % [base, n]
+
+
+
+
+
+
+func _want_on(logic, row: int) -> Array:
+	var want: = {}
+	var order: Array = []
+	var seen_w: = {}
+	for b_any in _standing_on(row):
+		var b: BitizenInfo = b_any
+		var k: = _figure_key("bit", b.seed_value, seen_w)
+		want[k] = [b, -1, false]
+		order.append(k)
 	if logic != null and str(logic.floor_uid) == str(LOBBY["uid"]):
-		var banked: Array = _save.vips
-		for v in banked.size():
-			var kind: = int(banked[v])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		for v_any in (_save.vips as Array):
+			var kind: = int(v_any)
 			var guest: = BitizenInfo.new()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 			guest.seed_value = kind
-
-
-
-
 			var sheet: = Vip.race_for(kind, active_event())
 			guest.race = sheet if sheet != "" else RaceTable.FALLBACK
-			_place_wanderer(holder, guest, 26 + (here.size() + v) * 26)
+			var k_v: = _figure_key("vip", kind, seen_w)
+
+			var occ: = int(seen_w["vip|%d" % kind]) - 1
+			want[k_v] = [guest, LOBBY_VIP_WANDER_SEED + occ * 7919 + kind, true]
+			order.append(k_v)
+	return [want, order]
+
+
+
+
+func _remove_figure(fig: Node) -> void :
+	if fig != null and is_instance_valid(fig):
+		fig.queue_free()
+
+
+
+
+
+var _spot_rng: = RandomNumberGenerator.new()
+func _random_spot() -> float:
+	return _spot_rng.randf_range(Resident.LEFT_X, Resident.RIGHT_X)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const ARRIVAL_GAP: = 2.0
+
+
+
+var animate_figures: = true
+
+var _figures_instant: = false
+
+var _leaving_seeds: = {}
+
+var _arrivals: = {}
+var _arrival_wait: = {}
+var _arrival_next_id: = 0
+var _was_hunting: = false
+
+
+var _tearing_down: = false
+
+
+func _is_leaving(seed_v: int) -> bool:
+	if not _leaving_seeds.has(seed_v):
+		return false
+	var f = _leaving_seeds[seed_v]
+	if typeof(f) == TYPE_BOOL:
+		return true
+	if f == null or not is_instance_valid(f) or (f as Node).is_queued_for_deletion():
+
+		_leaving_seeds.erase(seed_v)
+		return false
+	return true
+
+
+
+
+func _start_leave(fig: Node) -> void :
+	if fig == null or not is_instance_valid(fig) or not (fig is Resident)\
+	or fig.has_meta("leaving"):
+		return
+	var seed_v: = int(fig.get_meta("bit_seed", 0))
+	if fig.has_meta("staff"):
+		fig.remove_meta("staff")
+	fig.set_meta("leaving", true)
+	_leaving_seeds[seed_v] = fig
+	fig.tree_exiting.connect(_on_leaver_gone.bind(seed_v, fig))
+	(fig as Resident).leave(FLOOR_W + VISITOR_W)
+
+
+
+func _start_leave_elsewhere(seed_v: int, except: Node) -> bool:
+	for h in _floor_holders.values():
+		if h == null or not is_instance_valid(h) or h == except:
+			continue
+		for c in (h as Node).get_children():
+			if c is Resident and c.has_meta("staff") and not c.has_meta("vip")\
+			and not c.is_queued_for_deletion() and c.has_meta("bit_seed")\
+			and int(c.get_meta("bit_seed")) == seed_v:
+				_start_leave(c)
+				return true
+	return false
+
+
+func _on_leaver_gone(seed_v: int, fig: Node) -> void :
+	if _tearing_down:
+		return
+
+
+	if not _leaving_seeds.has(seed_v) or typeof(_leaving_seeds[seed_v]) == TYPE_BOOL\
+	or not is_same(_leaving_seeds[seed_v], fig):
+		return
+	_leaving_seeds.erase(seed_v)
+	_after_leave.call_deferred(seed_v)
+
+
+
+func _after_leave(seed_v: int) -> void :
+	if not is_inside_tree() or _is_leaving(seed_v):
+		return
+	for b_any in bitizens.all:
+		var b: BitizenInfo = b_any
+		if b.seed_value == seed_v:
+			var row: = int(_where.get(b, BitizenInfo.NONE))
+			if row != BitizenInfo.NONE:
+				_restaff(row)
+			return
+
+
+func _arrival_pending(uid: String, key: String) -> bool:
+	for e in _arrivals.get(uid, []):
+		if str(e["key"]) == key:
+			return true
+	return false
+
+
+func _queue_arrival(uid: String, key: String) -> void :
+	if uid == "":
+		return
+	_arrival_next_id += 1
+	if not _arrivals.has(uid):
+		_arrivals[uid] = []
+	(_arrivals[uid] as Array).append({"id": _arrival_next_id, "key": key, "at_door": false})
+
+
+
+func _prune_arrivals(uid: String, want: Dictionary) -> void :
+	if not _arrivals.has(uid):
+		return
+	var q: Array = _arrivals[uid]
+	for i in range(q.size() - 1, -1, -1):
+		if not bool(q[i]["at_door"]) and not want.has(str(q[i]["key"])):
+			q.remove_at(i)
+
+
+
+func _tick_arrivals(dt: float) -> void :
+	var h: = hunting()
+	if _was_hunting and not h:
+
+		for i in _floors.size():
+			_restaff(i)
+	_was_hunting = h
+	if _arrivals.is_empty() or h:
+		return
+	for uid in _arrivals.keys():
+		var q: Array = _arrivals[uid]
+		if q.is_empty():
+			_arrivals.erase(uid)
+			_arrival_wait.erase(uid)
+			continue
+		_arrival_wait[uid] = float(_arrival_wait.get(uid, 0.0)) - dt
+		if bool(q[0]["at_door"]) or float(_arrival_wait[uid]) > 0.0:
+			continue
+		var row: = _uid_to_row(str(uid))
+		if row == BitizenInfo.NONE:
+			_arrivals.erase(uid)
+			_arrival_wait.erase(uid)
+			continue
+		q[0]["at_door"] = true
+		var id: = int(q[0]["id"])
+		var u: = str(uid)
+
+
+		_enter_floor(_floors[row], func() -> void : _admit_arrival(u, id))
+
+
+func _admit_arrival(uid: String, id: int) -> void :
+	var q: Array = _arrivals.get(uid, [])
+	var e: = {}
+	for i in q.size():
+		if int(q[i]["id"]) == id:
+			e = q[i]
+			q.remove_at(i)
+			break
+	if e.is_empty():
+		return
+	_arrival_wait[uid] = ARRIVAL_GAP
+	var row: = _uid_to_row(uid)
+	if row == BitizenInfo.NONE or not _floor_holders.has(row):
+		return
+	var holder: Node2D = _floor_holders[row]
+	if not is_instance_valid(holder):
+		return
+
+	var w: Array = (_want_on(_floors[row]["logic"], row)[0] as Dictionary).get(str(e["key"]), [])
+	if w.is_empty():
+		return
+	var who: BitizenInfo = w[0]
+	var is_vip: = bool(w[2])
+	if not is_vip:
+		if _is_leaving(who.seed_value) or _start_leave_elsewhere(who.seed_value, holder):
+			return
+		if _figure_of(row, who.seed_value) != null:
+			return
+	var r: Resident = _place_wanderer(holder, who, VISITOR_ENTER_X, int(w[1]), is_vip)
+	if r != null:
+		r.enter_to(_random_spot())
+
+
+
+func _snapshot_leavers() -> Array:
+	var out: Array = []
+	for hp in _walk_holders():
+		for c in (hp[1] as Node).get_children():
+			if c is Resident and c.has_meta("leaving") and not c.is_queued_for_deletion():
+				out.append([str(hp[0]), int(c.get_meta("bit_seed", 0)), c.get_meta("worker", {}), 
+					(c as Resident).walk_state()])
+	return out
+
+
+func _restore_leavers(list: Array) -> void :
+	for e in list:
+		var seed_v: = int(e[1])
+		var holder: Node = null
+		for hp in _walk_holders():
+			if str(hp[0]) == str(e[0]):
+				holder = hp[1]
+		var g: Node2D = _make_worker(e[2]) if holder != null and not (e[2] as Dictionary).is_empty()\
+		else null
+		if g == null:
+
+			_leaving_seeds.erase(seed_v)
+			_after_leave.call_deferred(seed_v)
+			continue
+		var r: Resident = preload("res://resident.gd").new()
+		r.set_meta("bit_seed", seed_v)
+		r.set_meta("worker", e[2])
+		holder.add_child(r)
+		r.start(g, float((e[3] as Dictionary).get("x", 0.0)), FLOOR_H - 2 - 24, seed_v)
+		_start_leave(r)
+		r.restore_walk(e[3])
 
 
 
@@ -9693,7 +11050,7 @@ func _populate(logic, holder: Node2D, row: int) -> void :
 
 
 
-func _add_imp_wanderers(holder: Node2D) -> void :
+func _add_imp_wanderers(holder: Node2D, kept: Array = []) -> void :
 	var wearable: Array = []
 	for key_any in IMP_WANDER_COSTUMES:
 		if not Costumes.by_key(str(key_any)).is_empty():
@@ -9701,13 +11058,22 @@ func _add_imp_wanderers(holder: Node2D) -> void :
 	if wearable.is_empty():
 		return
 	var n: int = randi_range(IMP_WANDER_MIN, IMP_WANDER_MAX)
-	for i in n:
+	var outfits: Array = []
+	for _i in n:
+		outfits.append(str(wearable[randi() % wearable.size()]))
+
+
+
+
+	if not kept.is_empty():
+		outfits = kept
+	for i in outfits.size():
 		var g: Node2D = preload("res://generic_bitizen.gd").new()
-		if not g.generate(IMP_WANDER_RACE, IMP_WANDER_SEED, false, 
-				str(wearable[randi() % wearable.size()])):
+		if not g.generate(IMP_WANDER_RACE, IMP_WANDER_SEED, false, str(outfits[i])):
 			g.free()
 			continue
 		var w: Resident = preload("res://resident.gd").new()
+		w.set_meta("imp_costume", str(outfits[i]))
 
 
 		w.set_meta("staff", true)
@@ -9716,19 +11082,33 @@ func _add_imp_wanderers(holder: Node2D) -> void :
 			FLOOR_H - LEVEL_STAND - IMP_WANDER_H, IMP_WANDER_SEED + i * 7919)
 
 
-func _place_wanderer(holder: Node2D, b: BitizenInfo, at_x: float) -> void :
+
+
+
+
+
+func _place_wanderer(holder: Node2D, b: BitizenInfo, at_x: float, wander_seed: = -1, 
+		is_vip: = false) -> Resident:
 	var g: Node2D = _make_worker(b.to_worker())
 	if g == null:
-		return
+		return null
 	var r: Resident = preload("res://resident.gd").new()
 	r.set_meta("staff", true)
+
+	r.set_meta("look", str(b.to_worker()))
+
+
+	r.set_meta("worker", b.to_worker())
+	if is_vip:
+		r.set_meta("vip", true)
 
 
 
 
 	r.set_meta("bit_seed", b.seed_value)
 	holder.add_child(r)
-	r.start(g, at_x, FLOOR_H - 2 - 24, b.seed_value)
+	r.start(g, at_x, FLOOR_H - 2 - 24, b.seed_value if wander_seed < 0 else wander_seed)
+	return r
 
 
 func _house_into(holder: Node2D, row: int) -> void :
@@ -9757,9 +11137,19 @@ func unassign(who: BitizenInfo) -> bool:
 		return false
 	_dream_leave(who, was)
 	bitizens.set_work(who, BitizenInfo.NONE)
-	_where.erase(who)
+
+
+
+
+
+	if who.home_floor != BitizenInfo.NONE:
+		_where[who] = who.home_floor
+	else:
+		_where.erase(who)
 	if was < _floors.size():
 		_restaff(was)
+	if who.home_floor != BitizenInfo.NONE:
+		_rehouse(who.home_floor)
 	_dirty = true
 	return true
 
@@ -9806,14 +11196,33 @@ func hire(row: int, who: BitizenInfo) -> bool:
 	if lg.is_residential() or lg.is_imperial() or lg.products.is_empty():
 		return false
 	var was: = who.work_floor
+
+
+
+
+	var stood: = int(_where.get(who, BitizenInfo.NONE))
 	_dream_leave(who, was)
 	bitizens.set_work(who, row)
 
 
 	_where[who] = row
+
+
+
+
+
+
+
+	if who.home_floor != BitizenInfo.NONE and _standing_elsewhere_count(row, who) >= HIRE_STAND_MAX:
+		_where[who] = who.home_floor
+	var now_on: = int(_where[who])
 	if was != BitizenInfo.NONE and was != row:
 		_restaff(was)
+	if stood != BitizenInfo.NONE and stood != row and stood != was and stood < _floors.size():
+		_restaff(stood)
 	_restaff(row)
+	if now_on != row and now_on != stood and now_on != was:
+		_restaff(now_on)
 
 
 
@@ -9915,6 +11324,7 @@ func hire(row: int, who: BitizenInfo) -> bool:
 
 
 
+
 func active_event() -> String:
 	if debug_event != "":
 		return debug_event
@@ -9937,6 +11347,12 @@ func active_event() -> String:
 
 
 var calendar_events: = true
+
+
+
+
+
+var boot_messages: = true
 
 
 
@@ -10097,17 +11513,17 @@ func _earn_medals(logic, slot: int) -> void :
 
 
 
-
-
-
-
-
-
-
-
 	_float_medals(n)
-	if GameEvent.reward_ready(active_event(), _save.col_amount, event_collected()):
-		collect_event_reward()
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -10425,14 +11841,8 @@ func fire(who: BitizenInfo) -> bool:
 		return false
 	if staff_change_refusal(was) != "":
 		return false
-	_dream_leave(who, was)
-	bitizens.set_work(who, BitizenInfo.NONE)
 
-	_where[who] = who.home_floor
-	_restaff(was)
-	_rehouse(who.home_floor)
-	_dirty = true
-	return true
+	return unassign(who)
 
 
 func _restaff(row: int) -> void :
@@ -10561,7 +11971,8 @@ func make_rider_figure(rider: Dictionary) -> Node2D:
 
 	if g.generate(str(rider.get("race", RaceTable.FALLBACK)), 
 			int(rider.get("vseed", rider.get("seed", 0))), 
-			bool(rider.get("female", false)), str(rider.get("costume", ""))):
+			bool(rider.get("female", false)), str(rider.get("costume", "")), 
+			int(rider.get("seed", 0))):
 		return g
 	return null
 
@@ -10579,7 +11990,8 @@ func _make_worker(worker: Dictionary) -> Node2D:
 
 	if g.generate(str(worker.get("race", "human")), 
 			int(worker.get("vseed", worker.get("seed", 0))), 
-			bool(worker.get("female", false)), str(worker.get("costume", ""))):
+			bool(worker.get("female", false)), str(worker.get("costume", "")), 
+			int(worker.get("seed", 0))):
 		return g
 
 	var path: = "res://assets/bitizens/%s.tscn" % str(worker.get("name", ""))
@@ -10742,6 +12154,8 @@ var debug_hunt_pin: = -1
 var _debug_pin_warned: = false
 
 var _debug_hero_i: = 0
+
+
 
 
 
@@ -11473,8 +12887,6 @@ func _seed_test_event(sv, built: Array) -> void :
 
 
 
-
-
 func _seed_test_medals(sv, uid: String, tiers: Array) -> void :
 	var total: = 0
 	for t_any in tiers:
@@ -11482,8 +12894,8 @@ func _seed_test_medals(sv, uid: String, tiers: Array) -> void :
 	sv.col_amount = total
 	sv.col_collected = []
 	print(("event: %d Service Medals banked and 0 tiers claimed — every tier of %s is ready, and "
-		+ "the SUM is the number because claiming spends it. Collect an Imperial resource to "
-		+ "claim the next one; there is no button.") % [total, uid])
+		+ "the SUM is the number because claiming spends it. Press COLLECT on the "
+		+ "event screen to claim the next one.") % [total, uid])
 
 
 
@@ -11535,8 +12947,11 @@ func _populate_test_save() -> void :
 
 
 	_roll_placements()
+
+	_figures_instant = true
 	for row in _floors.size():
 		_restaff(row)
+	_figures_instant = false
 
 
 
@@ -11962,9 +13377,15 @@ const NOTE_SCROLL_SNAP: = 2.0
 var _note_scroll_to: = INF
 
 
+
+
+var _note_scroll_past: = false
+
+
 func _run_note_scroll(dt: float) -> void :
 	if _dragging:
 		_note_scroll_to = INF
+		_note_scroll_past = false
 		return
 
 
@@ -11978,10 +13399,61 @@ func _run_note_scroll(dt: float) -> void :
 	var k: float = 1.0 - pow(1.0 - FOLLOW_EASE_PER_FRAME, ELEVATOR_SCRIPT.ORIGINAL_FPS * dt)
 	_scroll = lerpf(_scroll, _note_scroll_to, k)
 	_place_world()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	if _note_scroll_past and (_scroll < _scroll_min() or _scroll > _scroll_max()):
+		var lim: float = _scroll_max() if _scroll > _scroll_max() else _scroll_min()
+		_scroll = lim + FOLLOW_EASE_PER_FRAME * (_note_scroll_to - lim)
+		_place_world()
+		_note_scroll_to = INF
+		_note_scroll_past = false
+		return
 	if absf(_scroll - _note_scroll_to) < NOTE_SCROLL_SNAP:
 		_scroll = _note_scroll_to
 		_place_world()
 		_note_scroll_to = INF
+		_note_scroll_past = false
 
 
 
@@ -12023,7 +13495,27 @@ func _camera_aim_for(world_top: float) -> float:
 
 func _scroll_toward(target: float) -> void :
 	_fling = 0.0
+	_note_scroll_past = false
 	_note_scroll_to = clampf(target, _scroll_min(), _scroll_max())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _scroll_past(target: float) -> void :
+	_fling = 0.0
+	_note_scroll_past = true
+	_note_scroll_to = target
 
 
 func _note_goto_stock(row: int) -> void :
@@ -12616,9 +14108,20 @@ func _found_them(found_row: int = -1) -> void :
 	mission_event("waldo")
 	if int(offer["kind"]) == Finder.Kind.UNIQUE:
 		var seed_u: = int(offer["seed"])
-		if not (_save.unlocked as Array).has(seed_u):
+
+
+
+		var urow: = Uniques.by_seed(seed_u)
+		var granted: bool = Uniques.grant(urow, _save.unlocked, _save.costumes, _save.races)\
+		if not urow.is_empty() else false
+		if urow.is_empty() and not (_save.unlocked as Array).has(seed_u):
 			(_save.unlocked as Array).append(seed_u)
+			granted = true
+		if granted:
 			mission_event("unlockUnique")
+
+		if bool(offer.get("crate", false)):
+			_remove_crate_for(seed_u)
 		_dirty = true
 	_dirty = true
 
@@ -12689,7 +14192,8 @@ func _take_spy_escape(row: int, offer: Dictionary) -> Node2D:
 
 	var seed_u: = int(offer.get("seed", 0))
 	for c in holder.get_children():
-		if c is Resident and int(c.get_meta("bit_seed", 0)) == seed_u:
+		if c is Resident and int(c.get_meta("bit_seed", 0)) == seed_u\
+		and not c.has_meta("leaving"):
 			return c as Node2D
 	return null
 
@@ -12879,6 +14383,23 @@ func _dialogs_showing() -> Array:
 
 
 			out.append(c)
+		elif c is RewardDialog and (c as CanvasLayer).visible:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			if not (c as RewardDialog).is_waiting():
+				out.append(c)
 		elif c is WelcomeView and (c as CanvasLayer).visible:
 
 
@@ -13128,6 +14649,8 @@ func _process(dt: float) -> void :
 	if tutorial != null:
 		tutorial.tick(dt)
 
+	_tick_arrivals(dt)
+
 
 
 
@@ -13246,6 +14769,7 @@ func _process(dt: float) -> void :
 
 
 		_note_scroll_to = INF
+		_note_scroll_past = false
 		_follow_lift(dt)
 	elif _note_scroll_to != INF:
 		_run_note_scroll(dt)
@@ -14130,7 +15654,304 @@ func _lifecycle_log(msg: String) -> void :
 		print("lifecycle: ", msg)
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const BACK_TOAST_SECS: = 2.0
+
+const BACK_TOAST_FADE: = 0.18
+
+const BACK_TOAST_GAP: = 14.0
+
+var _back_armed_ms: = -1
+var _toast: Node2D = null
+
+
+
+
+
+var back_quit_hook: Callable = Callable()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _on_back_requested() -> void :
+	if not is_inside_tree():
+		return
+	_lifecycle_log("GO_BACK")
+
+	if _back_cancel_dialog():
+		return
+
+
+
+
+
+	if _close_btn != null and is_instance_valid(_close_btn) and _close_btn.visible:
+		_close_btn.pressed.emit()
+		return
+
+
+
+	if _back_screen_open():
+		return
+
+	_back_quit_step()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _back_screen_open() -> bool:
+	return _screen_over_tower()\
+	or (_menu_view != null and is_instance_valid(_menu_view))
+
+
+
+
+
+
+
+
+
+
+
+func _back_cancel_dialog() -> bool:
+	var up: Array = _dialogs_showing()
+	if up.is_empty():
+		return false
+	var top: Variant = up[up.size() - 1]
+	if top is TutorialView and up.size() >= 2:
+		if _back_cancel_one(up[up.size() - 2]):
+			return true
+	return _back_cancel_one(top)
+
+
+
+
+
+
+
+
+
+
+func _back_cancel_one(d: Variant) -> bool:
+
+
+
+
+
+	if d == null or not is_instance_valid(d):
+		return false
+	if d is LetterboxScene:
+		(d as LetterboxScene).skip()
+		return true
+	if (d as Object).has_method("back_cancel"):
+		return bool((d as Object).call("back_cancel"))
+	return false
+
+
+
+
+
+
+
+func _back_quit_step() -> bool:
+	var now: int = Time.get_ticks_msec()
+	if _back_armed_ms > 0 and now <= _back_armed_ms:
+		_back_armed_ms = -1
+		_back_quit()
+		return true
+	_back_armed_ms = now + int(BACK_TOAST_SECS * 1000.0)
+
+
+
+
+
+
+
+
+
+
+
+
+	show_toast("Press back again to close the game")
+	return false
+
+
+
+
+
+
+func _back_quit() -> void :
+	_lifecycle_log("GO_BACK — second press, quitting")
+	_write_save()
+	Sound.app_background()
+	if back_quit_hook.is_valid():
+		back_quit_hook.call()
+		return
+	get_tree().quit()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func show_toast(text: String) -> void :
+	if _toast != null and is_instance_valid(_toast):
+		_toast.queue_free()
+		_toast = null
+	var tex: Texture2D = load("res://assets/ui/hud/top_bar.png")
+	if tex == null:
+		return
+	var u: float = SCALE / UI_ART_RATIO
+	var vp: Vector2 = game_box()
+	var bk: float = vp.x / tex.get_size().x
+	var h: float = tex.get_size().y * bk
+	var root: = Node2D.new()
+
+
+	root.z_index = 50
+	root.position = Vector2(0.0, 
+		roundf(vp.y - HUD_BAR_H * u - BACK_TOAST_GAP * u - h))
+	$Hud.add_child(root)
+	_toast = root
+	var sp: = Sprite2D.new()
+	sp.texture = tex
+	sp.centered = false
+	sp.scale = Vector2(bk, bk)
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	root.add_child(sp)
+
+
+
+
+
+	var u_art: float = ui_u()
+	var px: int = font_at(TITLE_BAR_FONT, u_art)
+	var budget: float = (tex.get_size().x - 32.0) * u_art * TEXT_SCALE / SCALE
+	var fit: int = fit_font(text, px, budget)
+	_text(root, text, 
+		Vector2(0.0, h * 0.5 - float(fit) * TITLE_BAR_INK * 0.5), 
+		Color.WHITE, vp.x * TEXT_SCALE / SCALE, fit)
+	root.modulate.a = 0.0
+	var t: = root.create_tween()
+	t.tween_property(root, "modulate:a", 1.0, BACK_TOAST_FADE)
+	t.tween_interval(maxf(0.0, BACK_TOAST_SECS - BACK_TOAST_FADE * 2.0))
+	t.tween_property(root, "modulate:a", 0.0, BACK_TOAST_FADE)
+
+
+
+	t.tween_callback( func() -> void :
+		if _toast == root:
+			_toast = null
+		root.queue_free())
+
+
 func _notification(what: int) -> void :
+
+
+
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_on_back_requested.call_deferred()
+		return
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_lifecycle_log("PAUSED/CLOSE — writing save, backgrounding audio")
 		_write_save()
@@ -14182,8 +16003,9 @@ func _resume_foreground() -> void :
 	_resume_from_time_away()
 	_lifecycle_log("RESUMED — away %.1fs, earned %d coins, suppressed=%s, pool=%d"
 		%[away_secs, _welcome_coins, Sound.suppressed, (Sound._pool as Array).size()])
-	if not _welcome_up():
-		_show_welcome_back()
+
+
+	_show_welcome_back()
 
 
 	_lifecycle_log("welcome=%s in_tree=%s suppressed=%s"
@@ -14806,9 +16628,29 @@ func redraw_bitizen(who: BitizenInfo) -> void :
 	if _residence != null and is_instance_valid(_residence):
 		_residence.refresh()
 	var row: = int(_where.get(who, BitizenInfo.NONE))
-	if row == BitizenInfo.NONE:
+	if row == BitizenInfo.NONE or row >= _floors.size():
 		return
-	_rehouse(row)
+
+
+
+
+	_staff_data(_floors[row]["logic"], row)
+	var fig: = _figure_of(row, who.seed_value)
+	if fig != null:
+		fig.set_body(_make_worker(who.to_worker()))
+		fig.set_meta("look", str(who.to_worker()))
+
+
+
+
+func _figure_of(row: int, seed_v: int) -> Resident:
+	if not _floor_holders.has(row) or not is_instance_valid(_floor_holders[row]):
+		return null
+	for c in (_floor_holders[row] as Node).get_children():
+		if c is Resident and c.has_meta("staff") and not c.is_queued_for_deletion()\
+		and int(c.get_meta("bit_seed", -1)) == seed_v:
+			return c
+	return null
 
 
 
@@ -15227,7 +17069,8 @@ func _reorder_floors() -> void :
 	var was: Array = []
 	for b_any in bitizens.all:
 		var b: BitizenInfo = b_any
-		was.append([b, _row_to_uid(b.home_floor), _row_to_uid(b.work_floor)])
+		was.append([b, _row_to_uid(b.home_floor), _row_to_uid(b.work_floor), 
+			_row_to_uid(int(_where.get(b, BitizenInfo.NONE)))])
 
 
 
@@ -15314,6 +17157,15 @@ func _reorder_floors() -> void :
 		var who: BitizenInfo = rec[0]
 		who.home_floor = _uid_to_row(str(rec[1]))
 		who.work_floor = _uid_to_row(str(rec[2]))
+
+
+
+
+		var stand_row: = _uid_to_row(str(rec[3]))
+		if stand_row != BitizenInfo.NONE:
+			_where[who] = stand_row
+		else:
+			_where.erase(who)
 	bitizens.rebuild()
 
 
@@ -15597,7 +17449,7 @@ func hire_vip_cost() -> int:
 
 
 
-func buy_vip(kind: int, cost: int) -> bool:
+func buy_vip(kind: int, cost: int, wheel: = true) -> bool:
 	if bux < cost or (_save.vips as Array).size() >= VIP_LOBBY_MAX:
 		return false
 	var got: = kind if kind > 0 else Vip.random_kind()
@@ -15609,9 +17461,52 @@ func buy_vip(kind: int, cost: int) -> bool:
 
 
 
-	if kind <= 0:
+	if kind <= 0 and wheel:
 		show_vip_roulette(got)
 	return true
+
+
+
+
+
+
+
+
+
+
+
+
+
+func store_vip_bought(kind: int) -> void :
+	_close_all_modals()
+	_hub_stack.clear()
+	_open_vip_lobby()
+	if kind <= 0 and not (_save.vips as Array).is_empty():
+		show_vip_roulette(int((_save.vips as Array).back()))
+
+
+
+
+
+
+
+
+
+
+
+
+
+func store_character_arrives(seed_u: int) -> void :
+	if seed_u > 0 and _lift != null and is_instance_valid(_lift):
+		var wants: Array = []
+		for r in _rows():
+			if level_of_row(r) >= 2:
+				wants.append(r)
+		if not wants.is_empty():
+			_lift.arrive(wants[randi() % wants.size()], true, 0, seed_u)
+	var a: = _arrivals_floor_row()
+	if a >= 0:
+		_scroll_toward(_camera_aim_for(float(_floors[a]["top"])))
 
 
 
@@ -16431,8 +18326,22 @@ func _settle_scroll(delta: float) -> void :
 func _follow_target() -> float:
 	if _lift == null:
 		return _scroll_min()
-	return game_h() - LIFT_BOTTOM_MARGIN * SCALE\
-	- (_lift.position.y + _lift.car_bottom_y())
+	return _frame_car_foot(_lift.position.y + _lift.car_bottom_y())
+
+
+
+
+func _follow_target_at(row: float) -> float:
+	if _lift == null:
+		return _scroll_min()
+	return _frame_car_foot(_lift.position.y + _lift.car_bottom_y_at(row))
+
+
+
+
+
+func _frame_car_foot(car_foot: float) -> float:
+	return game_h() - LIFT_BOTTOM_MARGIN * SCALE - car_foot
 
 
 func _follow_lift(delta: float) -> void :
@@ -16525,6 +18434,24 @@ func _gui_input(e: InputEvent) -> void :
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			if e is InputEventMouseButton and e.device == InputEvent.DEVICE_ID_EMULATION:
+				return
 			var now_ms: = Time.get_ticks_msec()
 			if now_ms - _last_tap_ms < TAP_DEDUP_MS\
 			and e.position.distance_to(_last_tap_at) < TAP_SLOP:
@@ -16553,6 +18480,298 @@ func _collect_ready(lg, row: int) -> bool:
 				Sound.play("collectCraftedItem" if lg.is_imperial() else "floorStocked")
 				return true
 	return false
+
+
+
+
+
+
+
+
+
+
+
+const JUMP_AT_END_SLOP: = NOTE_SCROLL_SNAP
+
+
+
+
+func jump_mode() -> float:
+	return Settings.experimental(Settings.EXP_JUMP_TO)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const JUMP_STRIP_H: = 112.0
+
+
+
+const JUMP_STRIP_RECOVERED_H: = 40.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func jump_strip() -> Rect2:
+	if _save != null and _save.read_only:
+		return Rect2()
+	return Rect2(world_x, world_y, stage_width(), JUMP_STRIP_H * ui_u())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func jump_anchors() -> Array:
+	return dedupe_anchors(_scroll_min(), _follow_target_at(float(_arrivals_row())), _scroll_max())
+
+
+
+
+
+
+
+
+
+
+static func dedupe_anchors(bottom: float, arrivals: float, top: float) -> Array:
+	var out: Array = [bottom]
+	for v: float in [clampf(arrivals, bottom, top), top]:
+		if absf(v - float(out[out.size() - 1])) > JUMP_AT_END_SLOP:
+			out.append(v)
+	return out
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func row_world_top(row: float) -> float:
+	return 120.0 + row * (FLOOR_H + GAP) * SCALE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func jump_overshoot(anchor: float) -> float:
+	if is_equal_approx(anchor, _scroll_max()):
+		return _camera_aim_for(row_world_top(-1.0))
+	if is_equal_approx(anchor, _scroll_min()):
+		return _camera_aim_for(row_world_top(float(_scrollable_rows())))
+	return anchor
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _tap_jump(pos: Vector2) -> bool:
+	var strip: Rect2 = jump_strip()
+	if not strip.has_point(pos):
+		return false
+
+
+
+
+	if is_equal_approx(jump_mode(), Settings.JUMP_LEGACY):
+		_scroll_past(jump_overshoot(_scroll_max()))
+		return true
+
+
+
+
+
+
+
+
+
+
+
+	var up: bool = pos.x >= strip.position.x + strip.size.x * 0.5
+	var anchors: Array = jump_anchors()
+	var want: = INF
+	if up:
+		for a: float in anchors:
+			if a > _scroll + JUMP_AT_END_SLOP:
+				want = a
+				break
+	else:
+		for i in range(anchors.size() - 1, -1, -1):
+			var a: float = float(anchors[i])
+			if a < _scroll - JUMP_AT_END_SLOP:
+				want = a
+				break
+
+
+
+
+
+	if want == INF:
+		return true
+	_scroll_past(jump_overshoot(want))
+	return true
 
 
 
@@ -16590,6 +18809,12 @@ func _tap(pos: Vector2) -> void :
 
 
 	if pos.x < world_x or pos.x > world_x + stage_width():
+		return
+
+
+
+
+	if _tap_jump(pos):
 		return
 
 
@@ -16735,6 +18960,11 @@ func _tap(pos: Vector2) -> void :
 func _check_birthdays(on: Dictionary = {}) -> void :
 	var now: Dictionary = on if not on.is_empty() else Time.get_datetime_dict_from_system()
 	var stamp: = Rand48.date_stamp(now)
+
+
+
+
+	_welcome_birthdays.clear()
 	if stamp <= int(_save.last_bday_check):
 		return
 	_save.last_bday_check = stamp
@@ -16742,6 +18972,7 @@ func _check_birthdays(on: Dictionary = {}) -> void :
 	var reward: = int(_const("bitizenBirthdayBuxReward", 1.0))
 	var paid: = 0
 	_welcome_birthdays.clear()
+	_welcome_birthday_bux = reward
 	for who_any in bitizens.all:
 		var who: BitizenInfo = who_any
 		if who.home_floor == BitizenInfo.NONE:
@@ -16925,6 +19156,11 @@ func _build_column(resume: bool) -> void :
 		_dirty = true
 	_validate_placements()
 	_roll_placements()
+
+
+
+
+	_apply_kept_placements()
 
 
 

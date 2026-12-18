@@ -712,6 +712,32 @@ func skip_typing() -> void :
 	skip_animation()
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func back_cancel() -> bool:
+	if _typing:
+		return false
+	if _button_hit == null or not is_instance_valid(_button_hit) or not _button_hit.visible:
+		return false
+	_on_continue()
+	return true
+
+
 func _on_continue() -> void :
 	continued.emit()
 

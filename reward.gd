@@ -248,6 +248,22 @@ static func make_icon(tower: Node, r: Dictionary) -> Node2D:
 
 
 
+
+
+
+
+
+
+
+
+static func make_prize_icon(tower: Node, r: Dictionary) -> Node2D:
+	if kind_of(r) == Kind.COSTUME_RANDOM:
+		var shirt: = _loose("res://assets/ui/events/reward_random_costume.png")
+		if shirt != null:
+			return shirt
+	return make_icon(tower, r)
+
+
 static func _loose(path: String) -> Node2D:
 	if not ResourceLoader.exists(path):
 		return null
@@ -309,6 +325,7 @@ static func apply(tower: Node, r: Dictionary) -> String:
 		Kind.FLOOR, Kind.FLOOR_ALT:
 			return _give_floor(tower, _id(r))
 		Kind.VIP:
+
 
 
 
@@ -415,13 +432,12 @@ static func _give_floor(tower: Node, fid: int) -> String:
 	var name: String = str(tower.floor_name_of(uid))
 	if name == "":
 		return ""
-	if (tower._save.built as Array).has(uid):
-		var paid: int = int(tower._const("levelConsolationBux", 15.0))
-		tower.bux += paid
-		tower._dirty = true
-		return "%d bux for a duplicate %s" % [paid, name]
 
 
 
-	tower.grant_floor(uid)
-	return ""
+	if tower.gift_level(uid):
+		return ""
+	var paid: int = int(tower._const("levelConsolationBux", 15.0))
+	tower.bux += paid
+	tower._dirty = true
+	return "%d bux for a duplicate %s" % [paid, name]

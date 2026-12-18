@@ -412,8 +412,13 @@ static func ambience_duck(down: bool) -> void :
 
 
 
+
+
+
+
+
 static func cutscene_bgm(event: String) -> bool:
-	if not enabled or _cutscene == null or not is_instance_valid(_cutscene):
+	if not enabled or not sfx_enabled or _cutscene == null or not is_instance_valid(_cutscene):
 		return false
 	var s: = stream(event)
 	if s == null:
@@ -1057,9 +1062,18 @@ static func _pick(n: int) -> int:
 
 
 
+
+
+
+
+
+
+
+
 const CUTSCENE_RESTORED: = {
 	"cs_decorEnd_de002": "cutscenes_download/TDS_SFX_CS_DecorateEnd_1a.wav", 
 	"cs_decorateFloor_de002": "cutscenes_download/TDS_SFX_CS_DecorateFloor_1a.wav", 
+	"cs_colEvtEnd_cevt002": "cutscenes_download/TDS_SFX_CS_ImperialEnd_1a.wav", 
 }
 
 

@@ -398,6 +398,40 @@ func _grant(idx: int) -> void :
 		_fill()
 		return
 	var reward: Dictionary = queue[idx]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	if Reward.kind_of(reward) == Reward.Kind.VIP\
+	and (_tower._save.vips as Array).size() >= _tower.VIP_LOBBY_MAX:
+		if _is_salvage(reward):
+			reward.erase("crate")
+			_tower._dirty = true
+		_fill()
+		var pair: Array = str(_tower.loc("k,continue", ",CONTINUE")).split(",")
+		var full: ConfirmDialog = preload("res://confirm_dialog.gd").new()
+		full.open(_tower, Vip.lobby_full_title(_tower), Vip.lobby_full_lines(_tower), 
+			str(pair[1]) if pair.size() > 1 else "CONTINUE", "")
+		return
+	if Reward.kind_of(reward) == Reward.Kind.BITIZEN:
+		var row: = Uniques.by_seed(Reward._id(reward))
+		if not row.is_empty() and Uniques.can_own(row) and not Uniques.is_owned(row, 
+				_tower._save.unlocked, _tower._save.costumes, _tower._save.races):
+			_tower.play_crate_scene(Reward._id(reward))
+			return
 	var said: = Reward.apply(_tower, reward)
 	queue.remove_at(idx)
 	_tower._dirty = true

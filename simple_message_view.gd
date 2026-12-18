@@ -34,15 +34,28 @@ const PANEL: = Vector2(616, 910)
 const GLOW: = Vector2(640, 960)
 const HEADER_BOX: = Rect2(40, 830, 520, 36)
 const BODY_BOX: = Rect2(40, 265, 520, 200)
-const HEADER_FONT: = 30
+
+
+
+
+
+
+const HEADER_SCALE: = 5.0
+const BODY_SCALE: = 3.0
+
+
 const BODY_FONT: = 22
 const IMAGE_Y: = 617.0
+
+
+
+
+const IMAGE_FIT: = Vector2(532, 292)
 const BUTTON_ART: = Vector2(363, 75)
 
 const BUTTON_TOP_Y: = 200.0
 const BUTTON_LOW_Y: = 100.0
 const BUTTON_INK: = 0.72
-const LINE_H: = 1.28
 
 var _tower: Node
 var _root: Control
@@ -89,8 +102,8 @@ func open(tower: Node, row: Dictionary) -> bool:
 	_root.add_child(_panel)
 	_sprite(_panel, "simple_dialog", Vector2.ZERO)
 
-	_boxed(HEADER_BOX, str(row.get("headerStr", "")), HEADER_FONT)
-	_boxed(BODY_BOX, str(row.get("bodyStr", "")), BODY_FONT)
+	_boxed(HEADER_BOX, str(row.get("headerStr", "")), HEADER_SCALE)
+	_boxed(BODY_BOX, str(row.get("bodyStr", "")), BODY_SCALE)
 	_picture()
 	_buttons()
 	if not bool(row.get("showX", false)):
@@ -107,14 +120,20 @@ func _picture() -> void :
 	var tex: Texture2D = load("res://assets/ui/simplemsg/%s.png" % name)
 	if tex == null:
 		return
-	var size: Vector2 = tex.get_size()
+	var size: Vector2 = tex.get_size() * image_fit(tex.get_size())
 	var sp: = Sprite2D.new()
 	sp.texture = tex
 	sp.centered = false
-	sp.scale = Vector2(_k, _k)
+	sp.scale = Vector2.ONE * _k * image_fit(tex.get_size())
 	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sp.position = Vector2((PANEL.x - size.x) * 0.5, _up(IMAGE_Y) - size.y * 0.5) * _k
+	sp.name = "Picture"
 	_panel.add_child(sp)
+
+
+
+static func image_fit(art: Vector2) -> float:
+	return minf(IMAGE_FIT.x / art.x, IMAGE_FIT.y / art.y)
 
 
 func _buttons() -> void :
@@ -206,24 +225,7 @@ func _up(y: float) -> float:
 
 
 
-func _boxed(box: Rect2, text: String, base: int) -> void :
-	if text == "":
-		return
 
 
-
-
-
-	var span: float = box.size.x * _k * _tower.TEXT_SCALE / _tower.SCALE
-	var px: int = maxi(1, int(roundf(float(base) * _k)))
-	var lines: PackedStringArray = _tower.wrap_lines(text, px, span)
-	var room: float = box.size.y * _k
-	while float(lines.size()) * float(px) * LINE_H > room and px > 8:
-		px = maxi(8, int(roundf(float(px) * _tower.TEXT_FIT_STEP)))
-		lines = _tower.wrap_lines(text, px, span)
-	var line_h: float = float(px) * LINE_H
-	var top: float = (_up(box.position.y + box.size.y)) * _k\
-	+ (box.size.y * _k - float(lines.size()) * line_h) * 0.5
-	for i in lines.size():
-		_tower._text(_panel, str(lines[i]), Vector2(box.position.x * _k, top + float(i) * line_h), 
-			Color.WHITE, span, px)
+func _boxed(box: Rect2, text: String, sc: float) -> void :
+	TextBox.boxed(_tower, _panel, box, text, Color.WHITE, sc, _k, PANEL.y)

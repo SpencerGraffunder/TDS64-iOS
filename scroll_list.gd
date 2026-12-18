@@ -217,6 +217,39 @@ func over() -> float:
 
 
 
+
+func scroll_to(px: float) -> void :
+	_pos = clampf(px, 0.0, _max_scroll())
+	_vel = 0.0
+	_apply()
+
+
+
+
+
+
+
+
+
+func offset_to_show(top: float, bottom: float) -> float:
+	var at: = _pos
+	if bottom > at + size.y:
+		at = bottom - size.y
+	if top < at:
+		at = top
+	return clampf(at, 0.0, _max_scroll())
+
+
+
+
+
+
+
+
+
+
+
+
 func _apply() -> void :
 	var lim: = _max_scroll()
 	scroll_vertical = 0 if lim <= 0.0 else int(roundf(clampf(_pos, 0.0, lim)))

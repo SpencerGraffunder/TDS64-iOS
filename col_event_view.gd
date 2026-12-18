@@ -111,6 +111,15 @@ const NEXT_SC: = 2.0
 const NEXT_PLATE: = Vector2(106, 84)
 const INFO: = Vector2(78, 76)
 
+
+
+
+
+
+const COLLECT_BOX: = Rect2(437, 330, 170, 35)
+const COLLECT_SC: = 3.0
+const COLLECT_INK: = Color8(254, 247, 23)
+
 const INFO_AT: = Vector2(POPUP.x - 34.0, 515.0)
 
 var _tower: Node = null
@@ -266,11 +275,29 @@ func _build_popup(pnode: Node2D, ev: Dictionary) -> void :
 	if icon != null:
 		_put(pnode, icon, Vector2(BAR_AT.x + ICON_OFF.x, 
 			bar_top - ICON_OFF.y - (icon.get_size().y - BAR.y)), _k)
+	var met: bool = GameEvent.reward_ready(_uid, progress, done)
 	var plate: = _frame("progress_bar_reward")
 	if plate != null:
 		var pl: = _put(pnode, plate, 
 			Vector2(BAR_AT.x + BAR.x + REWARD_OFF.x, bar_top + REWARD_OFF.y), _k)
-		_prize(pl, tier, REWARD * 0.5, Color(0, 0, 0), REWARD)
+
+
+
+
+		var g: float = 1.0 if met else floorf(
+			clampf(float(progress) / float(maxi(1, need)), 0.0, 1.0) * 255.0) / 255.0
+		_prize(pl, tier, REWARD * 0.5, Color(g, g, g), REWARD)
+		if met:
+			var cbtn: = Button.new()
+			cbtn.flat = true
+			cbtn.name = "CollectButton"
+			cbtn.size = REWARD * _k
+			cbtn.position = pl.position
+			cbtn.pressed.connect(_collect)
+			pnode.add_child(cbtn)
+	if met:
+		TextBox.boxed(_tower, pnode, COLLECT_BOX, _tower.loc("kCollect", "COLLECT"), 
+			COLLECT_INK, COLLECT_SC, _k, POPUP.y)
 
 	var after: Dictionary = GameEvent.next_tier(_uid, done + [str(tier.get("uid", ""))])
 	if not after.is_empty():
@@ -291,11 +318,20 @@ func _build_popup(pnode: Node2D, ev: Dictionary) -> void :
 
 
 
+func _collect() -> void :
+	if _tower.collect_event_reward() > 0:
+		_refresh()
+
+
+
+
 func _prize(parent: Node2D, tier: Dictionary, at: Vector2, tint: Color, box: Vector2) -> void :
 	var rows: Array = tier.get("reward", []) as Array
 	if rows.is_empty():
 		return
-	var icon: Node2D = Reward.make_icon(_tower, rows[0] as Dictionary)
+
+
+	var icon: Node2D = Reward.make_prize_icon(_tower, rows[0] as Dictionary)
 	if icon == null:
 		return
 	icon.modulate = tint
@@ -338,6 +374,7 @@ func _menu_bar_height() -> float:
 
 
 
+
 func _days_left() -> int:
 
 
@@ -346,12 +383,8 @@ func _days_left() -> int:
 
 
 
-	var now: = GameEvent.now()
-	var t: int = GameEvent.end_unix(_uid, now)
-	if t <= 0:
-		return -1
-	var days: int = int(ceil(float(t - GameEvent.now_unix()) / 86400.0))
-	return days if days >= 0 else -1
+
+	return GameEvent.days_left(_uid)
 
 
 func _refresh() -> void :

@@ -364,6 +364,10 @@ func _present(tower: Node, title: String, lines: Array, yes: = "YES", no: = "NO"
 
 
 	var solo: = no == ""
+
+
+
+	_has_no = not solo
 	if not solo:
 		var no_btn: = _plate(_panel_node, "dialog_accept_button", BUTTON, 
 			Vector2(BUTTON_X, _button_y()))
@@ -514,6 +518,42 @@ static func wrap_to(text: String, budget: float, font_px: int, tower: Node) -> A
 
 
 var yes_now: Callable = Callable()
+
+
+
+
+var _has_no: = false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func back_cancel() -> bool:
+	if _closing:
+
+
+		return true
+	_dismiss(_has_no == false)
+	return true
 
 
 func _dismiss(accepted: bool) -> void :

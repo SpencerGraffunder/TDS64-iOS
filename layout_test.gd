@@ -63,6 +63,10 @@ const NOTICE_MAX_LINES: = 5
 
 
 
+const TAP_SLOW_FIRST_MS: = 90
+
+
+
 
 
 
@@ -167,9 +171,15 @@ func _run() -> void :
 
 	tower.calendar_events = false
 
+	tower.boot_messages = false
+
 
 
 	tower.refit_on_resize = false
+
+
+
+	tower.animate_figures = false
 	root.add_child(tower)
 	await process_frame
 	await process_frame
@@ -919,6 +929,20 @@ func _run() -> void :
 		if not ck(lift_layer.layer > tower._find_layer.layer, 
 			"the lift controls (layer %d) must draw above the notes (layer %d)"
 			%[lift_layer.layer, tower._find_layer.layer]): return
+
+
+
+
+
+
+		var car_cl: CanvasLayer = lift._btn_car.get_canvas_layer_node()
+		if not ck(car_cl != null and car_cl.layer < tower._find_layer.layer, 
+			"the car's tap target is on layer %s, not under the notes (layer %d) — a note over the car opens the lift"
+			%[str(car_cl.layer if car_cl != null else "none"), tower._find_layer.layer]): return
+		var arrow_cl: CanvasLayer = lift._btn_up.get_canvas_layer_node()
+		if not ck(arrow_cl != null and arrow_cl.layer > tower._find_layer.layer, 
+			"the lift arrows moved under the notes (layer %s)"
+			%str(arrow_cl.layer if arrow_cl != null else "none")): return
 
 
 	lift._btn_up.button_down.emit()
@@ -3964,7 +3988,10 @@ func _run() -> void :
 
 
 
-	tower._tap(Vector2(540.0, tower._floors[apt_row]["top"] + tower._scroll + 8.0))
+
+
+
+	tower._tap(Vector2(540.0, tap_band(tower, apt_row, 8.0)))
 	await process_frame
 	var view: ResidenceView = tower._residence
 	if not ck(view != null, "tapping an apartment did not open its screen"): return
@@ -4784,6 +4811,8 @@ func _run() -> void :
 	if not await _check_limited_edition(tower): return
 	_drop_dialogs(tower)
 	if not await _check_people_store(tower): return
+	if not await _check_store_purchase_endings(tower): return
+	if not _check_permanent_groups(): return
 	_drop_dialogs(tower)
 	if not await _check_dialog_manners(tower): return
 	_drop_dialogs(tower)
@@ -4810,6 +4839,7 @@ func _run() -> void :
 	if not await _check_move_keeps_identities(tower): return
 	_drop_dialogs(tower)
 	if not await _check_hunt_targets(tower): return
+	if not await _check_move_in_over_hub(tower): return
 	_drop_dialogs(tower)
 	if not _check_time_scale(tower): return
 	_drop_dialogs(tower)
@@ -4887,6 +4917,13 @@ func _run() -> void :
 	if not await _check_site_moves(tower): return
 	if not await _check_site_move_keeps_identities(tower): return
 	if not await _check_logic_not_leaked(tower): return
+	if not await _check_walks_survive_rebuild(tower): return
+	if not await _check_redraw_in_place(tower): return
+	if not await _check_stock_shows_new_look(tower): return
+	if not await _check_figures_survive_moves(tower): return
+	if not await _check_one_change_one_figure(tower): return
+	if not await _check_door_walks(tower): return
+	if not await _check_hire_stays_home(tower): return
 	if not await _check_boarding_commitment(tower): return
 	if not _check_clock_migration(tower): return
 	if not await _check_building_save_migration(tower): return
@@ -4944,6 +4981,10 @@ func _run() -> void :
 
 	if not await _check_safe_area(tower): return
 	if not await _check_power_saver(tower): return
+
+
+
+	if not await _check_back_button(tower): return
 	if not await _check_event_history(tower): return
 	if not await _check_split_ships_off(tower): return
 	if not await _check_split_geometry(tower): return
@@ -5021,6 +5062,10 @@ func _run() -> void :
 	if not await _check_site_level_order(tower): return
 	if not await _check_hunt_guess_feedback(tower): return
 	if not await _check_hunt_survives_rebuild(tower): return
+	if not await _check_crate_cutscene(tower): return
+	if not await _check_won_level_is_built(tower): return
+	if not await _check_vip_crate_full_lobby(tower): return
+	if not await _check_finish_cue(tower): return
 	if not await _check_tutorial_savepoints(tower): return
 	if not await _check_assignment_exclusions(tower): return
 	if not await _check_clock_back(tower): return
@@ -5195,6 +5240,334 @@ func _check_site_level_order(tower) -> bool:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+func _check_finish_cue(tower) -> bool:
+
+	Sound.attach(tower)
+	if not ck(Sound._pool.size() > 0, "the board has no voices, so nothing below measures"):
+		return false
+	var built_snap: Array = (tower._save.built as Array).duplicate()
+	var building_snap: Array = tower._save.building
+	var relay: bool = tower.relayout_on_change
+	tower.relayout_on_change = false
+	var ok: = true
+
+	var cases: = {"floor011": 2, "floor012": -1, "floor001": -1}
+	var imp: = ""
+	for u in tower._by_uid:
+		if int((tower._by_uid[u] as Dictionary).get("type", -1)) == 4\
+		and not tower._owned_uids().has(str(u)):
+			imp = str(u)
+			break
+	if imp != "":
+		cases[imp] = -1
+	for uid in cases:
+		(tower._save.built as Array).erase(uid)
+		tower._save.building = [{"uid": uid, 
+			"type": int((tower._by_uid[uid] as Dictionary).get("type", -1)), 
+			"ends_at": Time.get_unix_time_from_system() - 1.0, "total": 60.0}]
+		Sound.music_stop()
+		Sound._special = -1
+		Sound.last_event = ""
+		tower._finish_build()
+		var got: int = Sound._special
+		var sfx: String = Sound.last_event
+		Sound.music_stop()
+		await process_frame
+		var dlg = _open_confirm(tower)
+		while dlg != null:
+			dlg.free()
+			await process_frame
+			dlg = _open_confirm(tower)
+		if not ck((tower._save.built as Array).has(uid), 
+			"%s: the fixture site did not finish, so this measured nothing" % uid):
+			ok = false
+		if not ck(got == int(cases[uid]), 
+			"%s finishing left special cue %d, expected %d — only THE CANTINA plays it"
+			%[uid, got, int(cases[uid])]): ok = false
+		if not ck(sfx != "", 
+			"%s finishing played no sound at all (pool=%d)" % [uid, Sound._pool.size()]):
+			ok = false
+	tower._save.built = built_snap.duplicate()
+	tower._save.building = building_snap
+	tower._rebuild_column()
+	tower.relayout_on_change = relay
+	await process_frame
+	return ok
+
+
+func _check_vip_crate_full_lobby(tower) -> bool:
+	var cargo_was: Array = (tower._save.cargo as Array).duplicate(true)
+	var vips_was: Array = (tower._save.vips as Array).duplicate()
+	var close_dialogs: = func() -> void :
+		for c in tower.get_children():
+			if c is ConfirmDialog or c is RewardDialog:
+				c.queue_free()
+		tower._confirm = null
+	var restore: = func() -> void :
+		close_dialogs.call()
+		if tower._cargo_bay != null and is_instance_valid(tower._cargo_bay):
+			tower._cargo_bay.close_view()
+		tower._save.cargo = cargo_was
+		tower._save.vips = vips_was
+	close_dialogs.call()
+	var kind: int = Vip.NAMES.keys()[0]
+	var full: Array = []
+	for i in 5:
+		full.append(kind)
+	tower._save.vips = full.duplicate()
+	tower._save.cargo = [{"type": 5, "data": {"id": kind}, "crate": "salvage01"}]
+	tower._open_cargo_bay()
+	await process_frame
+	var bay = tower._cargo_bay
+	if not ck(bay != null and is_instance_valid(bay), "the cargo bay did not open"):
+		restore.call();return false
+	bay._grant(0)
+	await process_frame
+	var shown: = false
+	for c in tower.get_children():
+		if c is ConfirmDialog and not c.is_queued_for_deletion():
+			shown = true
+	if not ck((tower._save.cargo as Array).size() == 1 and (tower._save.vips as Array).size() == 5, 
+			"a VIP crate opened with a full lobby should stay in the bay with the lobby unchanged; "
+			+ "cargo %d, lobby %d" % [(tower._save.cargo as Array).size(), (tower._save.vips as Array).size()]):
+		restore.call();return false
+	if not ck(shown, "a full lobby should say so (kYourLobbyCantHoldMoreVIPs)"):
+		restore.call();return false
+	if not ck( not (tower._save.cargo[0] as Dictionary).has("crate"), 
+			"a salvage VIP crate refused for a full lobby should lose its salvage mark"):
+		restore.call();return false
+	close_dialogs.call()
+
+	tower._save.vips = full.slice(0, 4)
+	bay._grant(0)
+	await process_frame
+	if not ck((tower._save.cargo as Array).is_empty() and (tower._save.vips as Array).size() == 5, 
+			"with room in the lobby the VIP crate should open and bank its VIP; cargo %d, lobby %d"
+			%[(tower._save.cargo as Array).size(), (tower._save.vips as Array).size()]):
+		restore.call();return false
+	restore.call()
+	await process_frame
+	return true
+
+
+
+
+
+
+func _check_won_level_is_built(tower) -> bool:
+	var built_was: Array = (tower._save.built as Array).duplicate()
+	var building_was: Array = (tower._save.building as Array).duplicate(true)
+	var bux_was: int = tower.bux
+	var restore: = func() -> void :
+		tower._save.built = built_was
+		tower._save.building = building_was
+		tower.bux = bux_was
+		tower._relayout()
+	var uid: = ""
+	for f_any in tower._by_uid.values():
+		var f: Dictionary = f_any
+		var u: = str(f.get("uid", ""))
+		if int(f.get("type", -1)) in [0, 1, 2, 3] and not (tower._save.built as Array).has(u)\
+		and str(tower.floor_name_of(u)) != ""\
+		and (tower._save.building as Array).all( func(x) -> bool: return str(x.get("uid", "")) != u):
+			uid = u
+			break
+	if not ck(uid != "", "no unowned commercial level to award"):
+		return false
+	var fid: = BuildRules.fid_of(uid)
+	var sites_before: int = (tower._save.building as Array).size()
+	Reward.apply(tower, {"type": 4, "data": {"id": fid}})
+	await process_frame
+	var site: = {}
+	for x in tower._save.building:
+		if str(x.get("uid", "")) == uid:
+			site = x
+	if not ck( not (tower._save.built as Array).has(uid), 
+			"a won level was added finished; giveFloor puts up a site (changeFid(59))"):
+		restore.call();return false
+	if not ck( not site.is_empty() and float(site.get("ends_at", 0)) > Time.get_unix_time_from_system()
+			and (tower._save.building as Array).size() == sites_before + 1, 
+			"a won level should be one new construction site with time left; got %s" % str(site)):
+		restore.call();return false
+	if not ck(tower.bux == bux_was, "a won level should cost nothing (%d -> %d bux)" % [bux_was, tower.bux]):
+		restore.call();return false
+
+	Reward.apply(tower, {"type": 4, "data": {"id": fid}})
+	await process_frame
+	if not ck((tower._save.building as Array).size() == sites_before + 1
+			and tower.bux == bux_was + int(tower._const("levelConsolationBux", 15.0)), 
+			"a level already going up should pay the consolation, not start a second site; "
+			+ "sites %d, bux %+d" % [(tower._save.building as Array).size() - sites_before, 
+			tower.bux - bux_was]):
+		restore.call();return false
+	restore.call()
+	await process_frame
+	return true
+
+
+
+
+
+
+func _check_crate_cutscene(tower) -> bool:
+	var cargo_was: Array = (tower._save.cargo as Array).duplicate(true)
+	var unlocked_was: Array = (tower._save.unlocked as Array).duplicate()
+	var find_was: Dictionary = (tower._find as Dictionary).duplicate(true)
+	var bux_was: int = tower.bux
+	var restore: = func() -> void :
+		for c in tower.get_children():
+			if c is LetterboxScene:
+				c.queue_free()
+		if tower._confirm != null and is_instance_valid(tower._confirm):
+			tower._confirm.queue_free()
+		tower._confirm = null
+		tower._end_hunt(false)
+		tower._save.cargo = cargo_was
+		tower._save.unlocked = unlocked_was
+		tower._find = find_was
+		tower.bux = bux_was
+		tower._refresh_notes()
+
+	var imp: = {}
+	var reb: = {}
+	for r_any in Uniques.all():
+		var r: Dictionary = r_any
+		if int(r.get("kind", -1)) != 0 or not Uniques.can_own(r)\
+		or Uniques.is_owned(r, tower._save.unlocked, tower._save.costumes, tower._save.races):
+			continue
+		if bool(r.get("rebel", false)):
+			if reb.is_empty(): reb = r
+		elif imp.is_empty():
+			imp = r
+	if not ck( not imp.is_empty() and not reb.is_empty(), 
+			"the fixture owns every plain Imperial or Rebel character; nothing to crate"):
+		return false
+	if tower._confirm != null and is_instance_valid(tower._confirm):
+		tower._confirm.queue_free()
+		tower._confirm = null
+	tower._find = {}
+
+
+	var seed_i: = int(imp["seed"])
+	var cutscenes_was: Array = (tower._save.cutscenes as Array).duplicate()
+	var had_reb: bool = cutscenes_was.has("cs_rebCargo")
+	(tower._save.cutscenes as Array).erase("cs_impCargo")
+	tower._save.cargo = [{"type": 3, "data": {"id": seed_i}}]
+	tower._open_cargo_bay()
+	await process_frame
+	var bay = tower._cargo_bay
+	if not ck(bay != null and is_instance_valid(bay), "the cargo bay did not open"):
+		restore.call();return false
+	bay._grant(0)
+	await process_frame
+	var lb: LetterboxScene = null
+	for c in tower.get_children():
+		if c is LetterboxScene and not c.is_queued_for_deletion():
+			lb = c
+	if not ck(lb != null, "opening a character crate played no letterbox scene"):
+		restore.call();return false
+	if not ck(lb._scene != null and lb._scene._layers.size() == 3, 
+			"the crate scene did not load"):
+		restore.call();return false
+	if not ck(tower._save.cutscenes.has("cs_impCargo")
+			and tower._save.cutscenes.has("cs_rebCargo") == had_reb, 
+			"an Imperial character's crate should play cs_impCargo, and only that"):
+		restore.call();return false
+	if not ck(tower._cargo_bay == null or not is_instance_valid(tower._cargo_bay)
+			or tower._cargo_bay.is_queued_for_deletion(), 
+			"the cargo bay should close for the scene (popMenuLayer)"):
+		restore.call();return false
+	if not ck((tower._save.cargo as Array).size() == 1, 
+			"the crate left the bay on opening; it stays until the character is found"):
+		restore.call();return false
+	if not ck( not (tower._save.unlocked as Array).has(seed_i), 
+			"the character was granted on opening; the find is what unlocks them"):
+		restore.call();return false
+
+	var fig: Node2D = null
+	for clip in lb.get_children():
+		if clip is Control and (clip as Control).clip_contents:
+			for h in clip.get_children():
+				for f in h.get_children():
+					fig = f
+	if not ck(fig != null and not fig.visible and fig.position == Vector2(64, 46), 
+			"the character should wait hidden at (64, 46) in scene px, clipped over the scene; got %s"
+			%(str(fig.position) if fig != null else "no figure")):
+		restore.call();return false
+	lb.skip()
+	await process_frame
+	await process_frame
+	var offer: Dictionary = tower._find.get("offer", {})
+	if not ck(bool(offer.get("crate", false)) and int(offer.get("seed", 0)) == seed_i
+			and int(offer.get("kind", -1)) == Finder.Kind.UNIQUE, 
+			"the scene's end should offer a find for the crate's character; _find=%s" % str(tower._find)):
+		restore.call();return false
+	if not ck(tower._confirm != null and is_instance_valid(tower._confirm), 
+			"the find offer (ShowFindDialog) was not raised"):
+		restore.call();return false
+	var dlg = tower._confirm
+	dlg.confirmed.emit()
+	dlg.queue_free()
+	await process_frame
+	var row: = int(tower._find.get("row", -1))
+	if not ck(row >= 0, "accepting the crate's find did not start a hunt"):
+		restore.call();return false
+	tower._found_them(row)
+	await process_frame
+	if not ck((tower._save.unlocked as Array).has(seed_i), 
+			"finding the crate's character did not unlock them"):
+		restore.call();return false
+	if not ck((tower._save.cargo as Array).is_empty(), 
+			"finding the crate's character did not remove the crate (RemoveFormRewards)"):
+		restore.call();return false
+	tower._notice_queue([])
+	for c in tower.get_children():
+		if c is ConfirmDialog:
+			c.queue_free()
+	tower._confirm = null
+	await process_frame
+
+
+	var seed_r: = int(reb["seed"])
+	(tower._save.cutscenes as Array).erase("cs_rebCargo")
+	tower._save.cargo = [{"type": 3, "data": {"id": seed_r}}]
+	tower.play_crate_scene(seed_r)
+	await process_frame
+	if not ck(tower._save.cutscenes.has("cs_rebCargo"), 
+			"a Rebel character's crate should play cs_rebCargo"):
+		restore.call();return false
+	for c in tower.get_children():
+		if c is LetterboxScene and not c.is_queued_for_deletion():
+			c.skip()
+	await process_frame
+	await process_frame
+	if not ck(tower._confirm != null and is_instance_valid(tower._confirm), 
+			"the Rebel crate's find offer was not raised"):
+		restore.call();return false
+	dlg = tower._confirm
+	dlg.declined.emit()
+	dlg.queue_free()
+	await process_frame
+	if not ck(tower._find.is_empty() and (tower._save.cargo as Array).size() == 1
+			and not (tower._save.unlocked as Array).has(seed_r), 
+			"declining the crate's find should leave the crate in the bay, unopened; cargo=%d find=%s"
+			%[(tower._save.cargo as Array).size(), str(tower._find)]):
+		restore.call();return false
+	tower._save.cutscenes = cutscenes_was
+	restore.call()
+	await process_frame
+	return true
 
 
 func _check_hunt_survives_rebuild(tower) -> bool:
@@ -5738,6 +6111,16 @@ func _check_missions(tower) -> bool:
 
 
 	if not ck(lit == 1, "%d glow frames are showing at once, not 1" % lit): return false
+
+
+
+
+	var mu: float = float(tower._mis_but_glow[0].scale.x)
+	for g_at in tower._mis_but_glow:
+		var want_at: = (Vector2(4.0, -30.0) * mu).round()
+		if not ck((g_at as Sprite2D).position.distance_to(want_at) < 0.6, 
+			"the mission button's lightning sits at %s, not %s — (4, -30) art px from the plate"
+			%[str((g_at as Sprite2D).position), str(want_at)]): return false
 	if not ck(tower._mis_but_exclaim != null and tower._mis_but_exclaim.visible, 
 		"the badge is not showing while the mission can be handed in"): return false
 
@@ -5749,10 +6132,12 @@ func _check_missions(tower) -> bool:
 
 
 
+
+
 	var u_ex: float = tower._mis_but_exclaim.scale.x
 	var ex_art: Vector2 = (tower._mis_but_exclaim.position as Vector2) / u_ex
-	if not ck(absf(ex_art.x - 0.0) < 0.6 and absf(ex_art.y - (-5.0)) < 0.6, 
-		"the exclaim badge draws at art (%.1f, %.1f), not the recovered (0, -5)"
+	if not ck(absf(ex_art.x - 95.0) < 0.6 and absf(ex_art.y - (-5.0)) < 0.6, 
+		"the exclaim badge draws at art (%.1f, %.1f), not the recovered (95, -5)"
 		%[ex_art.x, ex_art.y]): return false
 
 	var was_frame: int = tower._mis_but_frame
@@ -6969,6 +7354,36 @@ func _check_offscreen_floor(tower) -> bool:
 
 
 
+	for si_c in (lg.slots as Array).size():
+		lg.slots[si_c]["state"] = FloorLogic.State.SELLING
+		lg.slots[si_c]["units"] = 500
+	for gesture in [["coast", false, 400.0, 1], ["drag", true, 0.0, 0]]:
+		for c_any in holder.get_children():
+			if c_any is Visitor:
+				(c_any as Visitor).queue_free()
+		await process_frame
+		tower._dragging = bool(gesture[1])
+		tower._fling = float(gesture[2])
+		tower._on_customer(row)
+		tower._dragging = false
+		tower._fling = 0.0
+		var walkers: = 0
+		for _f in 120:
+			await process_frame
+			walkers = 0
+			for c_any in holder.get_children():
+				if c_any is Visitor and not (c_any as Visitor).is_queued_for_deletion():
+					walkers += 1
+			if walkers > 0:
+				break
+		ok = ck(walkers == int(gesture[3]), 
+			"a customer spawned during a %s drew %d walker(s), expected %d — the original hides"
+				%[str(gesture[0]), walkers, int(gesture[3])]
+			+ " customers while a finger is on the tower, not while it coasts") and ok
+
+
+
+
 
 	for c_any in holder.get_children():
 		if c_any is Visitor:
@@ -7721,6 +8136,28 @@ func _check_cutscenes(tower) -> bool:
 				%ilit): return false
 			if not ck(absf(iscn - 1.0) < 0.01, 
 				"the Imperial scene should draw undimmed at 1.00, not %.2f" % iscn): return false
+
+
+			var imps_here: Array = (impf["holder"] as Node).get_children().filter(
+				func(c) -> bool: return c is Resident and c.has_meta("imp_costume"))
+			if not ck( not imps_here.is_empty(), 
+				"the Imperial level has no troopers, so the scene hold cannot be measured"):
+				return false
+			for wd in imps_here:
+				if not ck((wd as Resident).hold, 
+					"a trooper kept choosing destinations through a scene on its level"):
+					return false
+
+			var w0: Resident = imps_here[0]
+			var keep_ws: Dictionary = w0.walk_state()
+			w0._mode = Resident.Mode.WANDER
+			w0._target = w0._x
+			w0._pause = 0.01
+			w0._process(0.05)
+			var picked: bool = w0._target != w0._x or w0._pause <= 0.0
+			w0.restore_walk(keep_ws)
+			if not ck( not picked, 
+				"a held trooper picked a new destination when its pause ran out"): return false
 			var isc = impf["scene"]
 			if isc != null and is_instance_valid(isc):
 				isc._t = Cutscene.FRAME_SECS * 200.0
@@ -7728,6 +8165,10 @@ func _check_cutscenes(tower) -> bool:
 				await process_frame
 			tower._process(0.0)
 			var iback: float = (impf["holder"] as Node2D).modulate.r
+			for wd in imps_here:
+				if is_instance_valid(wd) and not ck( not (wd as Resident).hold, 
+					"a trooper was still standing still after the scene on its level ended"):
+					return false
 			print("imperial: %.2f dim -> 1.00 under a scene -> %.2f after" % [dim_was.r, iback])
 			if not ck(absf(iback - dim_was.r) < 0.01, 
 				"the Imperial bench was %.2f before its scene and %.2f after — the darkness has to"
@@ -8444,6 +8885,7 @@ func _check_sound_voices(tower) -> bool:
 
 
 
+
 func _check_cutscene_restored(tower) -> bool:
 
 
@@ -8457,6 +8899,8 @@ func _check_cutscene_restored(tower) -> bool:
 	const RESTORED: = [
 		["cs_decorEnd_de002", 113, "TDS_SFX_CS_DecorateEnd_1a"], 
 		["cs_decorateFloor_de002", 60, "TDS_SFX_CS_DecorateFloor_1a"], 
+
+		["cs_colEvtEnd_cevt002", 210, "TDS_SFX_CS_ImperialEnd_1a"], 
 	]
 	for row in RESTORED:
 		var scene: = str(row[0])
@@ -8978,6 +9422,25 @@ func _check_sound(tower) -> bool:
 
 
 	if not ck(Sound.has("cs_mosespa"), "the one shipped cutscene sound is not bound"): return false
+	AudioServer.set_bus_volume_db(mbus, 0.0)
+	AudioServer.set_bus_volume_db(sbus, 0.0)
+	Sound.ambience_duck(false)
+	await process_frame
+
+
+
+	var cs_sfx_was: = Sound.sfx_enabled
+	var cs_music_was: = Sound.music_enabled
+	Sound.sfx_enabled = false
+	var cs_with_sfx_off: = Sound.cutscene_bgm("cs_mosespa")
+	Sound.sfx_enabled = cs_sfx_was
+	if not ck( not cs_with_sfx_off, "a cutscene played its audio with SFX turned off"): return false
+	Sound.music_enabled = false
+	var cs_with_music_off: = Sound.cutscene_bgm("cs_mosespa")
+	Sound.music_enabled = cs_music_was
+	if not ck(cs_with_music_off, "a cutscene was silenced by the MUSIC checkbox; the original "
+		+ "tests only SFX (this[0x162])"): return false
+	Sound.cutscene_end()
 	AudioServer.set_bus_volume_db(mbus, 0.0)
 	AudioServer.set_bus_volume_db(sbus, 0.0)
 	Sound.ambience_duck(false)
@@ -9549,6 +10012,34 @@ func _check_deathstar(tower) -> bool:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func tap_band(tower: Control, row: int, dy: float) -> float:
+	var band: float = float(tower._floors[row]["top"]) + float(tower.get_node("World").position.y) + dy
+	var strip: Rect2 = tower.jump_strip()
+	if strip.size.y > 0.0 and band >= strip.position.y and band < strip.position.y + strip.size.y:
+		tower._scroll += strip.size.y + 8.0
+		tower._place_world()
+		band = float(tower._floors[row]["top"]) + float(tower.get_node("World").position.y) + dy
+	return band
+
 func _check_owner_corrections(tower) -> bool:
 	var row: = -1
 	for r in tower._floors.size():
@@ -9595,7 +10086,17 @@ func _check_owner_corrections(tower) -> bool:
 
 
 
-	var band_y: float = float(tower._floors[row]["top"]) + tower._scroll + 4.0
+
+
+
+
+
+
+
+	var band_y: float = tap_band(tower, row, 4.0)
+	if not ck( not tower.jump_strip().has_point(Vector2(2.0, band_y)), 
+		"the shaft band %.1f is inside the Jump To strip %s, so this check cannot see the shaft at all"\
+		%[band_y, str(tower.jump_strip())]): return false
 	tower._shop = null
 	tower._stock = null
 	tower._tap(Vector2(2.0, band_y))
@@ -9671,7 +10172,15 @@ func _check_owner_corrections(tower) -> bool:
 		lg_t.slots[i_t]["units"] = 0
 	lg_t.slots[0]["state"] = lg_t.State.READY
 	tower._stock = null
-	var band: float = float(tower._floors[0]["top"]) + tower._scroll + 4.0
+	var scroll_t: float = tower._scroll
+
+
+
+
+	var band: float = tap_band(tower, 0, 4.0)
+	if not ck( not tower.jump_strip().has_point(Vector2(300.0, band)), 
+		"the tap band %.1f is inside the Jump To strip %s, so _tap_jump eats it and this check measures the camera"\
+		%[band, str(tower.jump_strip())]): return false
 
 
 
@@ -9697,11 +10206,19 @@ func _check_owner_corrections(tower) -> bool:
 		var twin: = InputEventMouseButton.new()
 		twin.pressed = false
 		twin.position = Vector2(300.0, band)
+
+
+		twin.device = InputEvent.DEVICE_ID_EMULATION
+
+
+
 		if twin_first:
 			tower._gui_input(twin)
+			OS.delay_msec(TAP_SLOW_FIRST_MS)
 			tower._gui_input(touch_up)
 		else:
 			tower._gui_input(touch_up)
+			OS.delay_msec(TAP_SLOW_FIRST_MS)
 			tower._gui_input(twin)
 		await process_frame
 		var opened: bool = tower._stock != null and is_instance_valid(tower._stock)
@@ -9717,6 +10234,10 @@ func _check_owner_corrections(tower) -> bool:
 			tower._stock.close()
 			await process_frame
 	lg_t.from_state(saved_t)
+
+
+	tower._scroll = scroll_t
+	tower._place_world()
 
 
 
@@ -10828,6 +11349,152 @@ func _check_collectable_frenzy(tower) -> bool:
 
 
 
+
+
+
+
+
+
+
+
+func _check_move_in_over_hub(tower) -> bool:
+	var ok: = true
+	var tenant: BitizenInfo = null
+	var home: = -1
+	for i_t in tower._floors.size():
+		var homes: Array = tower.bitizens.for_home_floor(i_t)
+		if not homes.is_empty():
+			tenant = homes[0]
+			home = i_t
+			break
+	if not ck(tenant != null, "the fixture should house somebody to move in"):
+		return false
+	var msg_row: Dictionary = {}
+	for r_any in (JSON.parse_string(FileAccess.get_file_as_string(
+			"res://data/simple_messages.json")) as Array):
+		if not bool((r_any as Dictionary).get("showX", false)):
+			msg_row = r_any
+			break
+	var stack_was: Array = (tower._hub_stack as Array).duplicate()
+	var msgs_was: Dictionary = (tower._save.simple_msgs as Dictionary).duplicate()
+	tower._hub_stack.clear()
+	var unders: = [
+		{"name": "MENU", "open": "_open_menu", "field": "_menu_view"}, 
+		{"name": "the Store", "open": "_open_store", "field": "_store"}, 
+		{"name": "the Album", "open": "_open_album", "field": "_album"}, 
+		{"name": "the Cargo Bay", "open": "_open_cargo_bay", "field": "_cargo_bay"}, 
+	]
+	var items: = [
+		{"name": "a move-in's page", "field": "_focus", "pages": ["MENU", "the Store", 
+			"the Album", "the Cargo Bay"]}, 
+		{"name": "a message", "field": "_simple_msg", "pages": ["MENU", "the Cargo Bay"]}, 
+		{"name": "the Album from a dialog", "field": "_album", "pages": ["MENU", 
+			"the Cargo Bay"]}, 
+	]
+	for it_any in items:
+		var it: Dictionary = it_any
+		for u_any in unders:
+			var u: Dictionary = u_any
+			if not (it["pages"] as Array).has(u["name"]):
+				continue
+			var label: = "%s over %s" % [str(it["name"]), str(u["name"])]
+			tower.call(str(u["open"]))
+			await process_frame
+			_drop_dialogs(tower)
+			var under: Node = tower.get(str(u["field"]))
+			var under_up: bool = under != null and is_instance_valid(under)
+			match str(it["field"]):
+				"_focus":
+					tower._say_moved_in(tenant, home)
+				"_simple_msg":
+					tower._open_message(msg_row)
+				"_album":
+					tower._open_album_over()
+			await process_frame
+			_drop_dialogs(tower)
+			var item: Node = tower.get(str(it["field"]))
+			var item_up: bool = item != null and is_instance_valid(item)
+			var hidden: bool = under_up and is_instance_valid(under)\
+			and not (under as CanvasLayer).visible
+
+			if str(it["field"]) == "_simple_msg":
+				if item_up:
+					item.close_view()
+			else:
+				tower._close_btn.pressed.emit()
+			await process_frame
+			var item_gone: bool = tower.get(str(it["field"])) == null\
+			or not is_instance_valid(tower.get(str(it["field"])))\
+			or tower.get(str(it["field"])) == under
+			var back: bool = under != null and is_instance_valid(under)\
+			and (under as CanvasLayer).visible
+			var x_back: bool = tower._close_btn.visible
+
+			tower._close_btn.pressed.emit()
+			var closed: = false
+			for _w in 240:
+				await process_frame
+				closed = under == null or not is_instance_valid(under)\
+				or under.is_queued_for_deletion()
+				if closed:
+					break
+			ok = ck(under_up and item_up and hidden and item_gone and back and x_back and closed, 
+				"%s should draw on top with the screen underneath hidden, and give it back with "
+					%label + "its X (under=%s item=%s hidden=%s item_gone=%s back=%s x=%s "
+					%[str(under_up), str(item_up), str(hidden), str(item_gone), str(back), 
+						str(x_back)] + "closed_by_x=%s)" % str(closed)) and ok
+			tower._close_all_modals()
+			_drop_dialogs(tower)
+			await process_frame
+
+
+
+	tower._open_album()
+	await process_frame
+	var first: Node = tower._album
+
+	var count_albums: = func() -> int:
+		var n: = 0
+		for ch in tower.get_children():
+			if ch is AlbumView and is_instance_valid(ch):
+				n += 1
+		return n
+	var before: int = count_albums.call()
+	tower._open_album_over()
+	await process_frame
+	var albums: int = count_albums.call() - before + 1
+	ok = ck(albums == 1 and tower._album == first, 
+		"ALBUM from a dialog with the Album open should not open a second (albums=%d)" % albums)\
+		and ok
+	tower._close_all_modals()
+	await process_frame
+
+
+
+
+	tower._open_cargo_bay()
+	await process_frame
+	tower._open_message(msg_row)
+	await process_frame
+	var bay: Node = tower._cargo_bay
+	var bay_hidden: bool = bay != null and is_instance_valid(bay)\
+	and not (bay as CanvasLayer).visible
+	tower._close_all_modals()
+	await process_frame
+	var bay_left: bool = bay != null and is_instance_valid(bay) and not bay.is_queued_for_deletion()
+	ok = ck(bay_hidden and not bay_left and (tower._pushed as Array).is_empty(), 
+		"closing everything should reach a screen push_over hid (hidden=%s left=%s pushed=%d)"
+			%[str(bay_hidden), str(bay_left), (tower._pushed as Array).size()]) and ok
+	if tower._simple_msg != null and is_instance_valid(tower._simple_msg):
+		tower._simple_msg.close_view()
+		await process_frame
+
+	_drop_dialogs(tower)
+	tower._hub_stack = stack_was
+	tower._save.simple_msgs = msgs_was
+	return ok
+
+
 func _check_hunt_targets(tower) -> bool:
 	var ok: = true
 	var imp_row: = -1
@@ -10916,6 +11583,47 @@ func _check_hunt_targets(tower) -> bool:
 		ok = ck(missed.is_empty(), 
 			"120 hunts never reached %s, which `hunt_can_target()` allows — `_begin_hunt` is not"
 			%str(missed) + " picking from the eligible set") and ok
+
+
+
+
+
+
+	if not heroes.is_empty():
+		var tenant: BitizenInfo = null
+		for i_t in tower._floors.size():
+			var homes: Array = tower.bitizens.for_home_floor(i_t)
+			if not homes.is_empty():
+				tenant = homes[0]
+				break
+		tower._find = {"phase": tower.FindPhase.NOTE, 
+			"offer": {"kind": Finder.Kind.UNIQUE, "seed": int(heroes[0]["seed"]), 
+				"name": str(heroes[0].get("name", "?")), "spy": true}}
+		tower._begin_hunt()
+		var hunting0: bool = int(tower._find.get("phase", -1)) == tower.FindPhase.HUNT
+		if tenant != null:
+			tower._open_focus(tenant, null)
+		await process_frame
+		var page_up: bool = tower._focus != null and is_instance_valid(tower._focus)
+		tower._close_btn.pressed.emit()
+		await process_frame
+		var page_after: bool = tower._focus != null and is_instance_valid(tower._focus)
+		var hunting1: bool = not tower._find.is_empty()\
+		and int(tower._find.get("phase", -1)) == tower.FindPhase.HUNT
+		var x_kept: bool = tower._close_btn.visible
+		tower._close_btn.pressed.emit()
+		await process_frame
+		var hunting2: bool = not tower._find.is_empty()
+		_drop_dialogs(tower)
+		if hunting2:
+			tower._give_up_find()
+			await process_frame
+		ok = ck(tenant != null and hunting0 and page_up and not page_after and hunting1
+				and x_kept and not hunting2, 
+			"the red X over a hunt should close the bitizen page first and the hunt second "
+				+ "(tenant=%s hunt=%s page=%s page_after=%s still_hunting=%s x=%s after_2nd=%s)"
+				%[str(tenant != null), str(hunting0), str(page_up), str(page_after), 
+					str(hunting1), str(x_kept), str(hunting2)]) and ok
 	tower._find = find_was
 	return ok
 
@@ -11423,17 +12131,54 @@ func _check_events(tower) -> bool:
 				"RUNNING" if want else "off", "RUNNING" if got else "off"]): ok = false
 
 
+
+
+	for probe in [[2026, 3, 1, true], [2026, 3, 15, true], [2026, 3, 31, true], 
+			[2027, 3, 21, true], [2026, 2, 28, false], [2026, 4, 1, false], 
+			[2026, 12, 15, false], [2031, 3, 10, true]]:
+		var want2: bool = bool(probe[3])
+		var at2: Dictionary = when .call(int(probe[0]), int(probe[1]), int(probe[2]))
+		var got2: bool = GameEvent.in_window("de002", at2)
+		if not ck(got2 == want2, 
+			"de002 on %04d-%02d-%02d should be %s and is %s"
+			%[int(probe[0]), int(probe[1]), int(probe[2]), 
+				"RUNNING" if want2 else "off", "RUNNING" if got2 else "off"]): ok = false
+
+
+
+
+	for probe in [[2026, 7, 1, true], [2026, 7, 16, true], [2026, 7, 31, true], 
+			[2031, 7, 4, true], [2026, 6, 30, false], [2026, 8, 1, false], 
+			[2026, 2, 17, false], [2026, 12, 15, false], [2026, 3, 25, false]]:
+		var want3: bool = bool(probe[3])
+		var at3: Dictionary = when .call(int(probe[0]), int(probe[1]), int(probe[2]))
+		var got3: bool = GameEvent.in_window("cevt002", at3)
+		if not ck(got3 == want3, 
+			"cevt002 on %04d-%02d-%02d should be %s and is %s"
+			%[int(probe[0]), int(probe[1]), int(probe[2]), 
+				"RUNNING" if want3 else "off", "RUNNING" if got3 else "off"]): ok = false
 	var mid_dec: Dictionary = when .call(2026, 12, 15)
 	var mid_mar: Dictionary = when .call(2026, 3, 25)
 	var mid_jun: Dictionary = when .call(2026, 6, 15)
-	for other in ["de002", "cevt002"]:
-		if not ck( not GameEvent.in_window(other, mid_dec), 
-			"%s is not annual and must not run in December" % other): ok = false
-		if not ck( not GameEvent.in_window(other, mid_mar), 
-			"%s's shipped window is in the past and must not run" % other): ok = false
+	var mid_jul: Dictionary = when .call(2026, 7, 20)
+	if not ck(GameEvent.active_at(mid_jul) == "cevt002", 
+		"July should select cevt002, and selects '%s'" % GameEvent.active_at(mid_jul)): ok = false
+	var ends3: int = GameEvent.end_unix("cevt002", mid_jul)
+	if not ck(ends3 == int(Time.get_unix_time_from_datetime_string("2026-07-31T23:59:59")), 
+		"cevt002's end in July 2026 should be 2026-07-31 23:59:59, and is %s"
+		%Time.get_datetime_string_from_unix_time(ends3)): ok = false
 	if not ck(GameEvent.active_at(mid_dec) == "de001", 
 		"December should select de001, and selects '%s'"
 		%GameEvent.active_at(mid_dec)): ok = false
+	if not ck(GameEvent.active_at(mid_mar) == "de002", 
+		"March should select de002, and selects '%s'"
+		%GameEvent.active_at(mid_mar)): ok = false
+
+
+	var ends2: int = GameEvent.end_unix("de002", mid_mar)
+	if not ck(ends2 == int(Time.get_unix_time_from_datetime_string("2026-03-31T23:59:59")), 
+		"de002's end in March 2026 should be 2026-03-31 23:59:59, and is %s"
+		%Time.get_datetime_string_from_unix_time(ends2)): ok = false
 	if not ck(GameEvent.active_at(mid_jun) == "", 
 		"June should select no event, and selects '%s'"
 		%GameEvent.active_at(mid_jun)): ok = false
@@ -11462,22 +12207,25 @@ func _check_events(tower) -> bool:
 
 
 
-	if not ck(int(ev2.get("summon_cost", 0)) == 5, 
-		"de002's summon should be 5 bux and is %d" % int(ev2.get("summon_cost", 0))): ok = false
+	if not ck(int(ev2.get("summon_cost", 0)) == 4, 
+		"de002's summon should be 4 bux, de001's price, and is %d" % int(ev2.get("summon_cost", 0))): ok = false
 	var reqs2: Array = []
 	for t in GameEvent.tiers("de002"):
 		reqs2.append(int((t as Dictionary).get("requirement", 0)))
-	if not ck(reqs2 == [10, 30, 60], 
-		"de002's tiers should be [10, 30, 60], and are %s" % str(reqs2)): ok = false
+
+
+	if not ck(reqs2 == [10, 15, 20], 
+		"de002's tiers should be [10, 15, 20] (de001's), and are %s" % str(reqs2)): ok = false
 
 
 
 
-
-	if not ck( not (GameEvent.bonus_reward("de001") as Array).is_empty(), 
-		"de001 should have a bonus row — the pairing below is vacuous without it"): ok = false
-	if not ck((GameEvent.bonus_reward("de002") as Array).is_empty(), 
-		"de002 has no bonus row — the article says no further rewards are offered"): ok = false
+	var b1: Array = GameEvent.bonus_reward("de001")
+	var b2: Array = GameEvent.bonus_reward("de002")
+	if not ck( not b2.is_empty() and JSON.stringify(b2) == JSON.stringify(b1)
+			and (GameEvent.bonus_reward("cevt002") as Array).is_empty(), 
+		"de002's bonus should be de001's (%s) and is %s; cevt002's must stay empty"
+			%[JSON.stringify(b1), JSON.stringify(b2)]): ok = false
 
 	var kinds2: Array = []
 	for t in GameEvent.tiers("de002"):
@@ -11508,9 +12256,33 @@ func _check_events(tower) -> bool:
 	tower._event_tab_art()
 	var art2: String = str(tower._event_tab_plain.resource_path) if tower._event_tab_plain else ""
 	var alert2: String = str(tower._event_tab_alert.resource_path) if tower._event_tab_alert else ""
+	var anim2: String = str(tower._event_anim_base)
+	var anim2_n: int = int(tower._event_anim_frames)
+	var flip2: bool = bool(tower._event_tab_flip)
+	tower.debug_event = "de001"
+	tower._event_tab_art()
+	var anim1: String = str(tower._event_anim_base)
+	var anim1_n: int = int(tower._event_anim_frames)
+	var flip1: bool = bool(tower._event_tab_flip)
 	tower.debug_event = was_ev
 	tower._event_tab_art()
 
+
+
+
+
+	if not ck(anim2 == "DecorButAnim_de002_%02d" and anim2_n == 69, 
+		"de002's tab should animate DecorButAnim_de002 x69, and animates '%s' x%d" % [anim2, anim2_n]):
+		ok = false
+	if not ck(anim1 == "DecorButAnim_%02d" and anim1_n == 30, 
+		"de001's tab should animate the default DecorButAnim x30, and animates '%s' x%d" % [anim1, anim1_n]):
+		ok = false
+
+
+
+	if not ck(flip1 and not flip2, 
+		"de001's shipped plate should be mirrored and de002's restored one not (de001=%s, de002=%s)"
+		%[str(flip1), str(flip2)]): ok = false
 
 
 
@@ -11592,6 +12364,66 @@ func _check_events(tower) -> bool:
 				"%d of %d animation frames are behind the plate; the original puts them in front"
 				%[behind, tower._event_but_glow.size()]): ok = false
 	if not ck(art1 != art2, "the two decoration events must not share a tab plate"): ok = false
+
+
+
+
+
+
+	if tower._event_btn != null and is_instance_valid(tower._event_btn):
+		tower.debug_event = "cevt002"
+
+
+
+
+
+		var was_now: Dictionary = GameEvent._now.duplicate()
+		GameEvent.set_now(GameEvent.parse_date("2026-07-20"))
+		tower._refresh_event_button()
+		var dnode: Node2D = tower._event_tab_days
+		var dtext: = ""
+		var drow: = -1.0
+		if dnode != null and is_instance_valid(dnode):
+			for lc in dnode.get_children():
+				if lc is Label: dtext += (lc as Label).text
+			var uu0: float = tower.ui_scale / tower.UI_ART_RATIO
+			drow = (dnode.position.y - tower._event_tab_sprite.position.y) / uu0
+		if not ck(dtext == "11 Days" and drow >= 107.0 and drow <= 134.0, 
+			"the collection tab should write '11 Days' in its countdown strip (rows 107-134) on 20 "
+				+ "July, and writes '%s' at row %.1f" % [dtext, drow]): ok = false
+
+		GameEvent.set_now(GameEvent.parse_date("2026-08-02"))
+		tower._refresh_event_button()
+		var gone: bool = tower._event_tab_days == null or not is_instance_valid(tower._event_tab_days)
+		if not ck(gone, "the collection tab's countdown should be blank out of season"): ok = false
+		if was_now.is_empty():
+			GameEvent.clear_now()
+		else:
+			GameEvent.set_now(was_now)
+		tower._refresh_event_button()
+		var uu: float = tower.ui_scale / tower.UI_ART_RATIO
+		var plate_sp: Sprite2D = tower._event_tab_sprite
+		var bad: = 0
+		for g_any4 in tower._event_but_glow:
+			var g4: = g_any4 as Sprite2D
+			var top: float = (g4.position.y - plate_sp.position.y) / uu
+			var right: float = (g4.position.x + g4.texture.get_size().x * uu
+				- plate_sp.position.x - plate_sp.texture.get_size().x * uu) / uu
+
+
+			if absf(top - 5.0) > 0.6 or absf(right) > 0.6\
+			or absf(top + g4.texture.get_size().y - 107.0) > 0.6:
+				bad += 1
+		var n4: int = tower._event_but_glow.size()
+		var first_top: float = -1.0
+		if n4 > 0:
+			first_top = ((tower._event_but_glow[0] as Sprite2D).position.y - plate_sp.position.y) / uu
+		tower.debug_event = was_ev
+		tower._refresh_event_button()
+		if not ck(n4 == 81 and bad == 0, 
+			"the collection tab's 81 animation frames should sit right-aligned 5 art px down the plate, "
+				+ "ending where its countdown strip begins (frames=%d, misplaced=%d, first frame %.1f art px down)"
+				%[n4, bad, first_top]): ok = false
 
 
 
@@ -11800,6 +12632,7 @@ func _check_event_end(tower) -> bool:
 	var was_unlocked: Array = (tower._save.unlocked as Array).duplicate()
 	var was_cuts: Array = (tower._save.cutscenes as Array).duplicate()
 	var was_cargo: int = (tower._save.cargo as Array).size()
+	var was_cargo_rows: Array = (tower._save.cargo as Array).duplicate(true)
 
 
 	tower.debug_event = ""
@@ -11828,13 +12661,18 @@ func _check_event_end(tower) -> bool:
 
 
 
+
 	if not ck(tower.coins == coins_before + 5000, 
 		"tier 0's 5,000 coins should be paid at the end, and coins moved by %d"
 		%(tower.coins - coins_before)): ok = false
-	if not ck((tower._save.unlocked as Array).has(113), 
-		"tier 1 was earned and unclaimed, so ending should grant Boba Fett outright"): ok = false
-	if not ck((tower._save.cargo as Array).size() == was_cargo, 
-		"giveEndRewards pays directly; nothing should land in the Cargo Bay"): ok = false
+	if not ck( not (tower._save.unlocked as Array).has(113), 
+		"tier 1's Boba Fett should be crated at the end, not granted outright"): ok = false
+	var crated: Array = (tower._save.cargo as Array).slice(was_cargo)
+	var crate_113: = crated.size() == 1\
+	and int(((crated[0] as Dictionary).get("data", {}) as Dictionary).get("id", -1)) == 113
+	if not ck(crate_113, 
+		"exactly one crate, Boba Fett's, should land in the Cargo Bay (got %s)" % str(crated)):
+		ok = false
 
 
 
@@ -11886,6 +12724,118 @@ func _check_event_end(tower) -> bool:
 	if not ck((tower._save.decor_floors as Array).size() == 1, 
 		"a running event must not be ended"): ok = false
 
+
+
+
+
+
+	tower.debug_event = ""
+	tower._save.decor_event = "de001"
+	tower._save.decor_floors = ["z0"]
+	tower._welcome_coins = 100
+	tower._show_welcome_back()
+	var welcome_ok: bool = tower._welcome_up()
+	tower._end_finished_events()
+	await process_frame
+	var lb_behind: = false
+	for ch in tower.get_children():
+		if ch is LetterboxScene and not ch.is_queued_for_deletion():
+			lb_behind = true
+	var ended_now: bool = str(tower._save.decor_event) == ""
+	if tower._welcome_up():
+		tower._welcome.close_view()
+	await process_frame
+	var lb_after: LetterboxScene = null
+	for ch in tower.get_children():
+		if ch is LetterboxScene and not ch.is_queued_for_deletion():
+			lb_after = ch
+
+
+	var played_after: bool = lb_after != null
+	if lb_after != null:
+		lb_after.skip()
+		await process_frame
+	tower._welcome_coins = 0
+	if not ck(welcome_ok and not lb_behind and ended_now and played_after, 
+		"an event ended behind the welcome receipt should be ended at once and its sign-off "
+			+ "played when the receipt closes (receipt=%s, behind=%s, ended=%s, after=%s)"
+			%[str(welcome_ok), str(lb_behind), str(ended_now), str(played_after)]):
+		ok = false
+
+
+
+
+
+
+	var was_col_amount: int = tower._save.col_amount
+	var was_col_coll: Array = (tower._save.col_collected as Array).duplicate()
+	var was_col_ev: String = str(tower._save.col_event)
+	var was_cargo_c: Array = (tower._save.cargo as Array).duplicate(true)
+	tower._save.decor_event = ""
+	tower._save.col_event = ""
+	tower.debug_event = "cevt002"
+	tower._stamp_event()
+	var stamped: String = str(tower._save.col_event)
+	if not ck(stamped == "cevt002", 
+		"opening the tower during cevt002 should stamp col_event, and it reads '%s'" % stamped):
+		ok = false
+
+	tower._save.col_amount = 340
+	tower._save.col_collected = ["rt005"]
+	tower.debug_event = ""
+	var coins_c: int = tower.coins
+	var cargo_c: int = (tower._save.cargo as Array).size()
+	tower._save.cutscenes = []
+	tower._end_finished_events()
+	await process_frame
+	var lb_c: LetterboxScene = null
+	for ch in tower.get_children():
+		if ch is LetterboxScene and not ch.is_queued_for_deletion():
+			lb_c = ch
+	var played_c: bool = lb_c != null
+	if lb_c != null:
+		lb_c.skip()
+		await process_frame
+	if not ck(tower._save.col_amount == 0 and (tower._save.col_collected as Array).is_empty()
+			and str(tower._save.col_event) == "", 
+		"cevt002's end should reset medals, claimed tiers and the stamp (amount=%d, claimed=%s, stamp='%s')"
+			%[tower._save.col_amount, str(tower._save.col_collected), str(tower._save.col_event)]):
+		ok = false
+	if not ck(played_c and (tower._save.cutscenes as Array).has("cs_colEvtEnd_cevt002"), 
+		"cevt002's end should play cs_colEvtEnd_cevt002 (played=%s, recorded=%s)"
+			%[str(played_c), str(tower._save.cutscenes)]): ok = false
+
+
+
+	if not ck(tower.coins == coins_c and (tower._save.cargo as Array).size() == cargo_c + 1, 
+		"cevt002's end should crate its one met, unclaimed tier and nothing else "
+			+ "(coins moved %d, crates moved %d)"
+			%[tower.coins - coins_c, (tower._save.cargo as Array).size() - cargo_c]): ok = false
+
+
+
+	tower._save.decor_event = "de001"
+	tower._save.decor_floors = []
+	tower._save.col_event = "cevt002"
+	tower._save.col_amount = 12
+	tower._save.cutscenes = []
+	tower._end_finished_events()
+	await process_frame
+	var scenes_both: Array = (tower._save.cutscenes as Array).duplicate()
+	for ch in tower.get_children():
+		if ch is LetterboxScene:
+			ch.skip()
+	await process_frame
+	if not ck(scenes_both == ["cs_decorEnd_de001"] and tower._save.col_amount == 0
+			and str(tower._save.col_event) == "", 
+		"with both events ended on one load only the decorator's sign-off should play and both "
+			+ "should reset (scenes=%s, medals=%d)" % [str(scenes_both), tower._save.col_amount]):
+		ok = false
+	tower._save.col_amount = was_col_amount
+	tower._save.col_collected = was_col_coll
+	tower._save.col_event = was_col_ev
+	tower._save.cargo = was_cargo_c
+
 	tower.debug_event = was_ev
 	tower._save.decor_floors = was_floors
 	tower._save.decor_collected = was_coll
@@ -11893,6 +12843,7 @@ func _check_event_end(tower) -> bool:
 	tower._save.decor_event = was_stamp
 	tower._save.unlocked = was_unlocked
 	tower._save.cutscenes = was_cuts
+	tower._save.cargo = was_cargo_rows
 	for ch in tower.get_children():
 		if ch is LetterboxScene:
 			ch.skip()
@@ -13373,6 +14324,31 @@ func _check_dialog_art(tower) -> bool:
 	if tower._focus != null and is_instance_valid(tower._focus):
 		tower._focus.close()
 		await process_frame
+
+
+
+
+	var mv_res: = {}
+	var find_was: Dictionary = tower._find
+	for hunt_on in [false, true]:
+		_drain_dialogs(tower)
+		tower._find = {"phase": tower.FindPhase.HUNT} if hunt_on else {}
+		var b2: = BitizenInfo.new()
+		b2.seed_value = 12345
+		tower._say_moved_in(b2, 2)
+		await process_frame
+		await process_frame
+		mv_res[hunt_on] = [tower._focus != null and is_instance_valid(tower._focus), 
+			_open_confirm(tower) != null]
+		tower._find = find_was
+		_drain_dialogs(tower)
+		if tower._focus != null and is_instance_valid(tower._focus):
+			tower._focus.close()
+		await process_frame
+	if not ck(mv_res[false] == [true, true] and mv_res[true] == [false, true], 
+		"a move-in should open the page and the dialog, and only the dialog during a hunt "
+			+ "([page, dialog] outside=%s, hunting=%s)" % [str(mv_res[false]), str(mv_res[true])]):
+		ok = false
 	return ok
 
 
@@ -14301,6 +15277,28 @@ func _check_rider_races(tower) -> bool:
 	print("rider races: weights at 140 levels sum to %d of 100" % sum_w)
 	if not ck(sum_w < 100, 
 		"the pool sums to %d, so nothing would ever fall through to human" % sum_w): ok = false
+
+
+
+
+
+
+
+	var tier_sums: = []
+	for _i in 16: tier_sums.append(0)
+	var aqualish_t14: = -1.0
+	for r_any in RaceTable.all():
+		var tiers: Array = (r_any as Dictionary).get("tiers", [])
+		for i in mini(16, tiers.size()):
+			tier_sums[i] += int(float(tiers[i]))
+		if str((r_any as Dictionary).get("uid", "")) == "Race001":
+			aqualish_t14 = float(tiers[13])
+	var expect_141: = [0, 24, 28, 27, 24, 28, 34, 42, 25, 26, 28, 29, 30, 32, 64, 64]
+	if not ck(tier_sums == expect_141, 
+		"race weights are not 1.4.1's (D6 declined): truncated tier sums %s, want %s; 1.4.2's would read tier5 36 and tier14 62"
+			%[str(tier_sums), str(expect_141)]): ok = false
+	if not ck(is_equal_approx(aqualish_t14, 1.97), 
+		"Aqualish tier14 is %s, want 1.4.1's 1.97 (1.4.2 has 2.0; D6 declined)" % str(aqualish_t14)): ok = false
 
 
 
@@ -15618,6 +16616,837 @@ func _check_site_move_keeps_identities(tower) -> bool:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func _check_one_change_one_figure(tower) -> bool:
+	_drop_dialogs(tower)
+	var shop: = -1
+	var who: BitizenInfo = null
+	for i in tower._floors.size():
+		var lg = tower._floors[i]["logic"]
+		if lg != null and not lg.is_residential() and not lg.is_imperial()\
+		and (tower.staff_of(i) as Array).size() >= 2 and tower.staff_change_refusal(i) == "":
+			shop = i
+			who = tower.staff_of(i)[0]
+			break
+	var apt: = -1
+	for i in tower._floors.size():
+		var lg2 = tower._floors[i]["logic"]
+		if lg2 != null and lg2.is_residential() and not (tower._standing_on(i) as Array).is_empty():
+			apt = i
+			break
+	if not ck(shop >= 0 and apt >= 0, "need a shop with two workers and a lived-in apartment (shop %d apt %d)"
+		%[shop, apt]): return false
+	var home_was: int = who.home_floor
+	who.home_floor = apt
+	tower.bitizens.rebuild()
+	tower._where[who] = shop
+	tower._restaff(shop)
+	tower._restaff(apt)
+	await process_frame
+	var figs: = func(row: int) -> Dictionary:
+		var out: = {}
+		for c in (tower._floor_holders[row] as Node).get_children():
+			if c is Resident and c.has_meta("staff") and c.has_meta("bit_seed")\
+			and not c.is_queued_for_deletion():
+				out[int(c.get_meta("bit_seed"))] = c
+		return out
+	for row in [shop, apt]:
+		for f in (figs.call(row) as Dictionary).values():
+			for _s in 80:
+				(f as Resident)._process(0.1)
+	var snap: = func(row: int) -> Dictionary:
+		var out: = {}
+		var d: Dictionary = figs.call(row)
+		for sd in d:
+			out[sd] = [d[sd], (d[sd] as Resident)._x]
+		return out
+	var check: = func(step: String, before: Dictionary, row: int, gone: int, came: int) -> bool:
+		var now: Dictionary = figs.call(row)
+		var bad: Array = []
+		for sd in before:
+			if sd == gone:
+				if now.has(sd):
+					bad.append("%d still drawn" % sd)
+				continue
+			if not now.has(sd):
+				bad.append("%d lost" % sd)
+			elif now[sd] != before[sd][0]:
+				bad.append("%d redrawn as a new figure" % sd)
+			elif absf((now[sd] as Resident)._x - float(before[sd][1])) > 3.0:
+				bad.append("%d moved %.1f -> %.1f" % [sd, before[sd][1], (now[sd] as Resident)._x])
+		if came >= 0 and not now.has(came):
+			bad.append("%d did not arrive" % came)
+		return ck(bad.is_empty(), "%s, level %s: %s" % [step, tower._floors[row]["uid"], str(bad)])
+	var shop_was: Dictionary = snap.call(shop)
+	var apt_was: Dictionary = snap.call(apt)
+	var ok: = true
+	if not ck(tower.unassign(who), "unassign refused a worker"): ok = false
+	await process_frame
+	if ok and not ck(int(tower._where.get(who, -1)) == apt, 
+		"taking a job away left the bitizen standing on row %d, not at home (%d) — they vanish"
+			%[int(tower._where.get(who, -1)), apt]): ok = false
+	if ok and not check.call("taking a job away", shop_was, shop, who.seed_value, -1): ok = false
+	if ok and not check.call("taking a job away", apt_was, apt, -1, who.seed_value): ok = false
+	if ok:
+		shop_was = snap.call(shop)
+		apt_was = snap.call(apt)
+		tower._where[who] = apt
+		if not ck(tower.hire(shop, who), "hire refused the worker back"): ok = false
+		await process_frame
+		if ok and int(tower._where.get(who, -1)) == shop:
+			if not check.call("hiring", apt_was, apt, who.seed_value, -1): ok = false
+			if ok and not check.call("hiring", shop_was, shop, -1, who.seed_value): ok = false
+
+	if who.work_floor != shop:
+		tower.hire(shop, who)
+	who.home_floor = home_was
+	tower.bitizens.rebuild()
+	tower._where[who] = shop
+	tower._restaff(shop)
+	tower._restaff(apt)
+	await process_frame
+	print("one change one figure: shop %d apt %d, ok %s" % [shop, apt, ok])
+	return ok
+
+
+
+
+
+func _pump_walks(tower, secs: float, until: = Callable(), dt: = 0.05) -> bool:
+
+
+
+	var was_on: bool = tower.is_processing()
+	tower.set_process(false)
+	var doors: Array = []
+	for f in tower._floors:
+		if f.has("door") and is_instance_valid(f["door"]):
+			doors.append(f["door"])
+			(f["door"] as Node).set_process(false)
+	var r: = await _pump_walks_inner(tower, secs, until, dt)
+	tower.set_process(was_on)
+	for d in doors:
+		if is_instance_valid(d):
+			(d as Node).set_process(true)
+	return r
+
+
+func _pump_walks_inner(tower, secs: float, until: Callable, dt: float) -> bool:
+	var t: = 0.0
+	while t < secs:
+		tower._tick_arrivals(dt)
+		for f in tower._floors:
+			if f.has("door") and is_instance_valid(f["door"]):
+				(f["door"] as FloorDoor)._process(dt)
+		for h in tower._floor_holders.values():
+			if h == null or not is_instance_valid(h):
+				continue
+			for c in (h as Node).get_children():
+				if c is Resident and not c.is_queued_for_deletion()\
+				and (c as Resident).mode() != Resident.Mode.WANDER:
+					(c as Resident)._process(dt)
+		await process_frame
+		t += dt
+		if until.is_valid() and until.call():
+			return true
+	return not until.is_valid()
+
+
+
+func _drawn_as(tower, row: int, seed_v: int) -> Dictionary:
+	if not tower._floor_holders.has(row) or not is_instance_valid(tower._floor_holders[row]):
+		return {}
+	for c in (tower._floor_holders[row] as Node).get_children():
+		if c is Resident and not c.is_queued_for_deletion() and not c.has_meta("vip")\
+		and int(c.get_meta("bit_seed", -1)) == seed_v\
+		and (c.has_meta("staff") or c.has_meta("leaving")):
+			return {"fig": c, "leaving": c.has_meta("leaving")}
+	return {}
+
+
+
+
+
+
+
+func _check_door_walks(tower) -> bool:
+	_drop_dialogs(tower)
+
+	if not ck(is_equal_approx(Resident.MOVE_SPEED, 14.0), 
+		"the walk-in pace is %.1f art px/s; the owner kept it at the wander pace, 14"
+			%Resident.MOVE_SPEED): return false
+	var lone: Resident = preload("res://resident.gd").new()
+	lone.start(Node2D.new(), 50.0, 0.0, 1)
+	Resident.move_speed = 20.0
+	lone.leave(150.0)
+	lone._process(0.5)
+	var x1: float = lone._x
+	Resident.move_speed = 5.0
+	lone._process(0.5)
+	var x2: float = lone._x
+	Resident.move_speed = Resident.MOVE_SPEED
+	lone.free()
+	if not ck(is_equal_approx(x1, 60.0) and is_equal_approx(x2, 70.0), 
+		"a walk off at move_speed 20 should be at 60 then 70 (the pace is read when the walk "
+			+ "starts), got %.2f then %.2f" % [x1, x2]): return false
+
+	var shop: = -1
+	var who: BitizenInfo = null
+	for i in tower._floors.size():
+		var lg = tower._floors[i]["logic"]
+		if lg != null and not lg.is_residential() and not lg.is_imperial()\
+		and (tower.staff_of(i) as Array).size() >= 2 and tower.staff_change_refusal(i) == "":
+			shop = i
+			who = tower.staff_of(i)[0]
+			break
+	var apt: = -1
+	for i in tower._floors.size():
+		var lg2 = tower._floors[i]["logic"]
+		if lg2 != null and lg2.is_residential() and not (tower._standing_on(i) as Array).is_empty():
+			apt = i
+			break
+	if not ck(shop >= 0 and apt >= 0, "need a shop with two workers and a lived-in apartment"):
+		return false
+	var seed_v: int = who.seed_value
+	var shop_uid: = str(tower._floors[shop]["uid"])
+	var apt_uid: = str(tower._floors[apt]["uid"])
+	var home_was: int = who.home_floor
+	who.home_floor = apt
+	tower.bitizens.rebuild()
+	tower._where[who] = shop
+	tower._restaff(shop)
+	tower._restaff(apt)
+	await process_frame
+	var others: = func(row: int) -> Dictionary:
+		var out: = {}
+		for c in (tower._floor_holders[row] as Node).get_children():
+			if c is Resident and c.has_meta("staff") and c.has_meta("bit_seed")\
+			and not c.is_queued_for_deletion() and int(c.get_meta("bit_seed")) != seed_v:
+				out[int(c.get_meta("bit_seed"))] = c
+		return out
+	var ok: = true
+	var shop_others: Dictionary = others.call(shop)
+	var apt_others: Dictionary = others.call(apt)
+	tower.animate_figures = true
+
+
+	tower.unassign(who)
+	var off: Dictionary = _drawn_as(tower, shop, seed_v)
+	if not ck( not off.is_empty() and bool(off["leaving"]), 
+		"taking a job away should walk the bitizen off the shop, found %s" % str(off)): ok = false
+	if ok and not ck(_drawn_as(tower, apt, seed_v).is_empty(), 
+		"the bitizen is already drawn at home while still walking off the shop"): ok = false
+	var early: = [false]
+
+	var leaver: WeakRef = weakref(off.get("fig")) if ok else null
+	if ok:
+		var gone: bool = await _pump_walks(tower, 20.0, func() -> bool:
+			var alive: bool = leaver.get_ref() != null
+			if alive and not _drawn_as(tower, apt, seed_v).is_empty():
+				early[0] = true
+			return not alive)
+		if not ck(gone, "the walk off the shop never finished"): ok = false
+		if ok and not ck( not early[0], "the walk in at home began before the walk off finished"):
+			ok = false
+	var first_x: = [-1.0]
+	if ok:
+		var came: bool = await _pump_walks(tower, 10.0, func() -> bool:
+			var d: Dictionary = _drawn_as(tower, apt, seed_v)
+			if d.is_empty():
+				return false
+			first_x[0] = (d["fig"] as Resident)._x
+			return true)
+		if not ck(came, "the bitizen never walked in at home"): ok = false
+		if ok and not ck(first_x[0] <= tower.VISITOR_ENTER_X + 2.0, 
+			"they should come in at the door (x %.0f), first seen at %.1f"
+				%[tower.VISITOR_ENTER_X, first_x[0]]): ok = false
+		if ok:
+			var settled: bool = await _pump_walks(tower, 15.0, func() -> bool:
+				var d2: Dictionary = _drawn_as(tower, apt, seed_v)
+				return not d2.is_empty() and (d2["fig"] as Resident).mode() == Resident.Mode.WANDER)
+			if not ck(settled, "the newcomer never reached a spot and started wandering"): ok = false
+	if ok:
+		var lost: Array = []
+		for pair in [[shop, shop_others], [apt, apt_others]]:
+			var now: Dictionary = others.call(pair[0])
+			for sd in pair[1]:
+				if not now.has(sd) or now[sd] != pair[1][sd]:
+					lost.append(sd)
+		if not ck(lost.is_empty(), "the walk disturbed somebody else: %s" % str(lost)): ok = false
+
+
+	if ok:
+		tower._find = {"offer": {"kind": Finder.Kind.ORDINARY, "seed": 1, "hunt": Finder.Hunt.SPY}, 
+			"phase": tower.FindPhase.HUNT}
+		tower._tick_arrivals(0.0)
+		tower.hire(shop, who)
+		tower._tick_arrivals(5.0)
+		var held: Dictionary = _drawn_as(tower, apt, seed_v)
+		var held_ok: bool = not held.is_empty() and not bool(held["leaving"])\
+		and _drawn_as(tower, shop, seed_v).is_empty()
+		tower._find = {}
+		if not ck(held_ok, "a hire during a hunt should leave the bitizen where they were drawn, "
+				+ "found home %s, shop %s" % [str(held), str(_drawn_as(tower, shop, seed_v))]):
+			ok = false
+		tower._tick_arrivals(0.0)
+		var go: Dictionary = _drawn_as(tower, apt, seed_v)
+		if ok and not ck( not go.is_empty() and bool(go["leaving"]), 
+			"when the hunt ended the held walk should start, found %s" % str(go)): ok = false
+
+
+	if ok:
+
+
+		await _pump_walks(tower, 0.2)
+		var mid: Dictionary = _drawn_as(tower, apt, seed_v)
+		var mid_x: float = (mid["fig"] as Resident)._x if not mid.is_empty() else -1.0
+		tower._rebuild_column()
+		await process_frame
+		apt = tower._uid_to_row(apt_uid)
+		shop = tower._uid_to_row(shop_uid)
+
+		for b_any in tower.bitizens.all:
+			if (b_any as BitizenInfo).seed_value == seed_v:
+				who = b_any
+		var after: Dictionary = _drawn_as(tower, apt, seed_v)
+		if not ck( not after.is_empty() and bool(after["leaving"])
+				and absf((after["fig"] as Resident)._x - mid_x) < 1.0, 
+			"a rebuild mid walk-off should keep it at x %.1f, found %s" % [mid_x, str(after)]):
+			ok = false
+		if ok:
+			var arrived: bool = await _pump_walks(tower, 40.0, func() -> bool:
+				var d3: Dictionary = _drawn_as(tower, shop, seed_v)
+				return not d3.is_empty() and not bool(d3["leaving"]))
+			if not ck(arrived, "after the rebuild the bitizen never reached the shop"): ok = false
+
+
+	if ok:
+		var a_i: = -1
+		var b_i: = -1
+		for i in tower._floors.size():
+			if i != apt and tower.can_move_floor(i):
+				b_i = i
+		if tower.can_move_floor(apt):
+			a_i = apt
+		if a_i >= 0 and b_i >= 0:
+			tower.unassign(who)
+			if not ck(tower.move_floor(a_i, b_i, true), "the in-place move was refused"): ok = false
+			if ok:
+				apt = tower._uid_to_row(apt_uid)
+				var landed: bool = await _pump_walks(tower, 40.0, func() -> bool:
+					return not _drawn_as(tower, tower._uid_to_row(apt_uid), seed_v).is_empty()\
+					and not bool(_drawn_as(tower, tower._uid_to_row(apt_uid), seed_v)["leaving"]))
+				if not ck(landed, "after a move mid-walk the bitizen never reached their own home "
+					+ "level %s" % apt_uid): ok = false
+				var strays: Array = []
+				for i in tower._floors.size():
+					if str(tower._floors[i]["uid"]) != apt_uid\
+					and not _drawn_as(tower, i, seed_v).is_empty():
+						strays.append(str(tower._floors[i]["uid"]))
+				if ok and not ck(strays.is_empty(), "after a move mid-walk they are also drawn on %s"
+					%str(strays)): ok = false
+				tower.move_floor(tower._uid_to_row(apt_uid), a_i, true)
+				apt = tower._uid_to_row(apt_uid)
+				shop = tower._uid_to_row(shop_uid)
+		else:
+			print("door walks: no movable pair, move case skipped")
+
+
+	var saved_vips: Array = (tower._save.vips as Array).duplicate()
+	if ok:
+		tower._save.vips = []
+		tower.animate_figures = false
+		tower._restaff(tower._arrivals_floor_row())
+		tower.animate_figures = true
+		var lobby: int = tower._arrivals_floor_row()
+		if not ck(is_instance_valid(tower._floors[lobby].get("door")), 
+			"ARRIVALS has no door to walk in by"): ok = false
+		if ok and not ck(tower.bank_vip(2) and tower.bank_vip(3), "banking two VIPs was refused"):
+			ok = false
+		var t_in: Array = []
+		var x_in: Array = []
+		if ok:
+			var clock: = [0.0]
+			await _pump_walks(tower, 12.0, func() -> bool:
+				clock[0] += 0.05
+				var n: = 0
+				for c in (tower._floor_holders[lobby] as Node).get_children():
+					if c is Resident and c.has_meta("vip") and not c.is_queued_for_deletion():
+						n += 1
+						if n > t_in.size():
+							t_in.append(clock[0])
+							x_in.append((c as Resident)._x)
+				return t_in.size() >= 2)
+			if not ck(t_in.size() == 2, "two banked VIPs should both walk in, %d did" % t_in.size()):
+				ok = false
+
+
+
+			if ok and not ck(float(t_in[1]) - float(t_in[0]) >= 2.0 - 0.11, 
+				"the second VIP came in %.2f s after the first; one at a time is 2.0 s apart"
+					%(float(t_in[1]) - float(t_in[0]))): ok = false
+			if ok and not ck(float(x_in[0]) <= tower.VISITOR_ENTER_X + 2.0, 
+				"a banked VIP should come in at the ARRIVALS door, first seen at x %.1f"
+					%float(x_in[0])): ok = false
+	tower._save.vips = saved_vips
+
+
+	tower.animate_figures = false
+	tower._arrivals.clear()
+	tower._leaving_seeds.clear()
+	shop = tower._uid_to_row(shop_uid)
+	apt = tower._uid_to_row(apt_uid)
+	if who.work_floor != shop:
+		tower.hire(shop, who)
+	who.home_floor = home_was
+	tower.bitizens.rebuild()
+	tower._where[who] = shop
+	for i in tower._floors.size():
+		tower._restaff(i)
+	await process_frame
+	print("door walks: shop %s apt %s, ok %s" % [shop_uid, apt_uid, ok])
+	return ok
+
+
+
+
+
+func _check_hire_stays_home(tower) -> bool:
+	_drop_dialogs(tower)
+	var shop: = -1
+	for i in tower._floors.size():
+		var lg = tower._floors[i]["logic"]
+		if lg != null and not lg.is_residential() and not lg.is_imperial()\
+		and (tower.staff_of(i) as Array).size() >= 2 and tower.staff_change_refusal(i) == "":
+			shop = i
+			break
+	var apt: = -1
+	for i in tower._floors.size():
+		var lg2 = tower._floors[i]["logic"]
+		if lg2 != null and lg2.is_residential():
+			apt = i
+			break
+	if not ck(shop >= 0 and apt >= 0, "need a shop with two workers and an apartment (%d, %d)"
+		%[shop, apt]): return false
+	var staff: Array = tower.staff_of(shop)
+	var who: BitizenInfo = staff[0]
+	var a: BitizenInfo = staff[1]
+
+
+	var b: BitizenInfo = null
+	for x_any in tower.bitizens.all:
+		if x_any != who and x_any != a:
+			b = x_any
+			break
+	if not ck(b != null, "need a third bitizen"): return false
+	var saved: = {}
+	for x in [who, a, b]:
+		saved[x] = [x.home_floor, tower._where.get(x, BitizenInfo.NONE)]
+	var ok: = true
+	var run: = func(label: String, others_standing: int, has_home: bool, expect_home: bool) -> bool:
+		tower.unassign(who)
+		who.home_floor = apt if has_home else BitizenInfo.NONE
+		tower.bitizens.rebuild()
+		tower._where[a] = shop
+		if others_standing >= 2:
+			tower._where[b] = shop
+		else:
+			tower._where.erase(b)
+		tower.hire(shop, who)
+		var at: = int(tower._where.get(who, -1))
+		var want: = apt if expect_home else shop
+		return ck(who.work_floor == shop and at == want, 
+			"%s: hired onto a level with %d others standing, %s — stands on %d, want %d (job %d)"
+				%[label, others_standing, "with a home" if has_home else "homeless", at, want, 
+					who.work_floor])
+	if not run.call("two walking", 2, true, true): ok = false
+	if ok and not run.call("no home", 2, false, false): ok = false
+	if ok and not run.call("one walking", 1, true, false): ok = false
+
+	who.home_floor = int(saved[who][0])
+	tower.bitizens.rebuild()
+	if who.work_floor != shop:
+		tower.hire(shop, who)
+	for x in saved:
+		if int(saved[x][1]) == BitizenInfo.NONE:
+			tower._where.erase(x)
+		else:
+			tower._where[x] = int(saved[x][1])
+	for i in tower._floors.size():
+		tower._restaff(i)
+	await process_frame
+	print("hire stays home: shop %d apt %d, ok %s" % [shop, apt, ok])
+	return ok
+
+
+func _check_figures_survive_moves(tower) -> bool:
+	_drop_dialogs(tower)
+	var movable: Array = []
+	for i in tower._floors.size():
+		if tower.can_move_floor(i) and not (tower._standing_on(i) as Array).is_empty():
+			movable.append(i)
+	if not ck(movable.size() >= 2, "need two movable levels with people on them, found %d"
+		%movable.size()): return false
+
+	for hp in tower._walk_holders():
+		for p in tower._walk_keys(str(hp[0]), hp[1]):
+			for _s in 80:
+				(p[1] as Resident)._process(0.1)
+
+	var by_level: = func() -> Dictionary:
+		var out: = {}
+		for i in tower._floors.size():
+			if not tower._floor_holders.has(i):
+				continue
+			var m: = {}
+			for c in (tower._floor_holders[i] as Node).get_children():
+				if c is Resident and c.has_meta("staff") and c.has_meta("bit_seed")\
+				and not c.is_queued_for_deletion():
+					m[int(c.get_meta("bit_seed"))] = (c as Resident)._x
+			out[str(tower._floors[i]["uid"])] = m
+		return out
+
+	var mismatched: = func() -> Array:
+		var bad: Array = []
+		var lobby: = str(tower.LOBBY["uid"])
+		for i in tower._floors.size():
+			if not tower._floor_holders.has(i) or str(tower._floors[i]["uid"]) == lobby:
+				continue
+			var want: Array = []
+			for b in tower._standing_on(i):
+				want.append((b as BitizenInfo).seed_value)
+			var have: Array = []
+			for c in (tower._floor_holders[i] as Node).get_children():
+				if c is Resident and c.has_meta("staff") and c.has_meta("bit_seed")\
+				and not c.is_queued_for_deletion():
+					have.append(int(c.get_meta("bit_seed")))
+			want.sort()
+			have.sort()
+			if want != have:
+				bad.append("%s want %s have %s" % [tower._floors[i]["uid"], str(want), str(have)])
+		return bad
+	var compare: = func(step: String, was: Dictionary, now: Dictionary, x_too: bool) -> bool:
+		var bad: Array = mismatched.call()
+		if not ck(bad.is_empty(), "%s: a level's figures are not who stands there — %s"
+			%[step, str(bad.slice(0, 2))]): return false
+		var lost: Array = []
+		for uid in was:
+			var a_m: Dictionary = was[uid]
+			var b_m: Dictionary = now.get(uid, {})
+			if a_m.keys().size() != b_m.keys().size():
+				lost.append("%s %s -> %s" % [uid, str(a_m.keys()), str(b_m.keys())])
+				continue
+			for sd in a_m:
+				if not b_m.has(sd):
+					lost.append("%s lost %d" % [uid, sd])
+
+
+				elif x_too and absf(float(a_m[sd]) - float(b_m[sd])) > 3.0:
+					lost.append("%s %d moved %.1f -> %.1f" % [uid, sd, a_m[sd], b_m[sd]])
+		return ck(lost.is_empty(), "%s: levels changed who is on them, or moved them — %s"
+			%[step, str(lost.slice(0, 3))])
+	if not ck((mismatched.call() as Array).is_empty(), 
+		"before any move, a level's figures are not who stands there — %s"
+			%str((mismatched.call() as Array).slice(0, 2))): return false
+	var start: Dictionary = by_level.call()
+	var a_i: int = movable[0]
+	var b_i: int = movable[1]
+	if not ck(tower.move_floor(a_i, b_i, true), "the in-place move was refused"): return false
+	await process_frame
+	if not compare.call("after an in-place move", start, by_level.call(), true): return false
+
+	var walk_x: Dictionary = by_level.call()
+	for i in tower._floors.size():
+		tower._restaff(i)
+	await process_frame
+	if not compare.call("after restaffing every level", start, by_level.call(), false):
+		return false
+	walk_x = by_level.call()
+	tower._rebuild_column()
+	await process_frame
+	if not compare.call("after a rebuild", walk_x, by_level.call(), true): return false
+
+	tower.move_floor(b_i, a_i, true)
+	await process_frame
+	print("moves: %d levels checked across a move, a restaff and a rebuild" % start.size())
+	return true
+
+
+func _check_stock_shows_new_look(tower) -> bool:
+	_drop_dialogs(tower)
+	var row: = -1
+	for i in tower._floors.size():
+		var lg = tower._floors[i]["logic"]
+		if lg != null and not lg.is_residential() and not lg.is_imperial()\
+		and tower.staff_of(i).size() >= 1 and (lg.workers as Array).size() >= 1:
+			row = i
+			break
+	if not ck(row >= 0, "no staffed shop to open"): return false
+	tower._open_stocking(tower._floors[row]["logic"], row)
+	await process_frame
+	await process_frame
+	var sv = tower._stock
+	if not ck(sv != null and is_instance_valid(sv), "the shop screen did not open"): return false
+	var who: BitizenInfo = tower.staff_of(row)[0]
+	var holder: Node = sv._rows[0]["holder"]
+	var kids_before: Array = holder.get_children()
+	var vseed_was: int = who.vseed
+	who.vseed = who.visual_seed() + 100001
+	tower.redraw_bitizen(who)
+	await process_frame
+	await process_frame
+	var rebuilt: = true
+	for c in kids_before:
+		if is_instance_valid(c) and not (c as Node).is_queued_for_deletion():
+			rebuilt = false
+	who.vseed = vseed_was
+	tower.redraw_bitizen(who)
+	await process_frame
+	sv.close()
+	await process_frame
+	if not ck(rebuilt, 
+		"the shop screen kept worker 1's old portrait after their look changed — it shows only on reopening"):
+		return false
+	return true
+
+
+func _check_redraw_in_place(tower) -> bool:
+	var row: = -1
+	var figs: Array = []
+	for i in tower._floors.size():
+		if not tower._floor_holders.has(i):
+			continue
+		var here: Array = []
+		for c in (tower._floor_holders[i] as Node).get_children():
+			if c is Resident and c.has_meta("staff") and c.has_meta("bit_seed")\
+			and not c.is_queued_for_deletion():
+				here.append(c)
+		if here.size() >= 2:
+			row = i
+			figs = here
+			break
+	if not ck(row >= 0, "no floor has two wandering bitizens to test a redraw on"): return false
+	for f in figs:
+		for _s in 120:
+			(f as Resident)._process(0.1)
+	var who: BitizenInfo = null
+	var seed_v: = int((figs[0] as Node).get_meta("bit_seed"))
+	for b in tower.bitizens.all:
+		if b.seed_value == seed_v:
+			who = b
+	if not ck(who != null, "the figure's seed %d matches no bitizen" % seed_v): return false
+	var before: = {}
+	for f in figs:
+		before[f] = Vector2(f._x, f._target)
+	var body_was: Node = (figs[0] as Resident)._body
+	var vseed_was: int = who.vseed
+	who.vseed = who.visual_seed() + 100001
+	tower.redraw_bitizen(who)
+	var moved: Array = []
+	for f in figs:
+		if not is_instance_valid(f) or (f as Node).is_queued_for_deletion():
+			moved.append("a figure was freed")
+		elif Vector2(f._x, f._target).distance_to(before[f]) > 0.01:
+			moved.append("%s -> %s" % [str(before[f]), str(Vector2(f._x, f._target))])
+	var same_node: bool = is_instance_valid(figs[0]) and not (figs[0] as Node).is_queued_for_deletion()
+	var new_body: bool = same_node and (figs[0] as Resident)._body != body_was
+	who.vseed = vseed_was
+	tower.redraw_bitizen(who)
+	print("redraw in place: row %d, %d figures, same node %s, new body %s, moved %d"
+		%[row, figs.size(), same_node, new_body, moved.size()])
+	if not ck(moved.is_empty(), 
+		"changing one bitizen's look moved %d of %d figures on the floor — %s"
+			%[moved.size(), figs.size(), str(moved.slice(0, 3))]): return false
+	if not ck(new_body, "the redrawn bitizen's figure kept its old body — the look did not change"):
+		return false
+	return true
+
+
+func _check_walks_survive_rebuild(tower) -> bool:
+	var read: = func() -> Dictionary:
+		var out: = {}
+		for hp in tower._walk_holders():
+			for p in tower._walk_keys(str(hp[0]), hp[1]):
+				var r: Resident = p[1]
+				out[p[0]] = Vector2(r._x, r._target)
+		return out
+
+	for hp in tower._walk_holders():
+		for p in tower._walk_keys(str(hp[0]), hp[1]):
+			for _s in 120:
+				(p[1] as Resident)._process(0.1)
+
+
+
+	var rank: = func() -> Dictionary:
+		var out: = {}
+		for hp in tower._walk_holders():
+			var ks: Array = []
+			for p in tower._walk_keys(str(hp[0]), hp[1]):
+				ks.append([(p[1] as Node).get_index(), p[0]])
+			ks.sort_custom( func(x, y): return int(x[0]) < int(y[0]))
+			for r_i in ks.size():
+				out[ks[r_i][1]] = r_i
+		return out
+	for hp in tower._walk_holders():
+		var nodes: Array = []
+		for p in tower._walk_keys(str(hp[0]), hp[1]):
+			nodes.append(p[1])
+		var idx: Array = []
+		for nd in nodes:
+			idx.append((nd as Node).get_index())
+		idx.sort()
+		nodes.reverse()
+		for k_n in nodes.size():
+			(hp[1] as Node).move_child(nodes[k_n], idx[k_n])
+	var order_before: Dictionary = rank.call()
+	var before: Dictionary = read.call()
+	var off_slot: = 0
+	for k in before:
+		var x: float = (before[k] as Vector2).x
+		if absf(fmod(x, 26.0)) > 0.5 and absf(fmod(x, 26.0) - 26.0) > 0.5:
+			off_slot += 1
+	if not ck(before.size() >= 3 and off_slot >= 3, 
+		"the fixture has %d wanderers, %d away from a starting slot — too few to test a rebuild"
+			%[before.size(), off_slot]): return false
+	tower._rebuild_column()
+	var after: Dictionary = read.call()
+	var order_after: Dictionary = rank.call()
+	var reordered: = 0
+	var which: Array = []
+	for k in order_before:
+		if order_after.get(k, -1) != order_before[k]:
+			reordered += 1
+			which.append("%s %d->%d" % [k, order_before[k], order_after.get(k, -1)])
+	if not ck(reordered == 0, 
+		"a column rebuild changed the drawing order of %d of %d wanderers — overlapping figures swap: %s"
+			%[reordered, order_before.size(), str(which)]): return false
+	var moved: Array = []
+	for k in before:
+		if not after.has(k):
+			moved.append("%s missing" % k)
+		elif (after[k] as Vector2).distance_to(before[k]) > 0.01:
+			moved.append("%s %s -> %s" % [k, str(before[k]), str(after[k])])
+	print("rebuild walks: %d wanderers, %d off-slot, %d restored, %d moved"
+		%[before.size(), off_slot, tower.last_walks_restored, moved.size()])
+	if not ck(moved.is_empty(), 
+		"a column rebuild moved %d of %d wanderers — e.g. %s"
+			%[moved.size(), before.size(), str(moved.slice(0, 3))]): return false
+
+
+
+
+	var platoons: = func() -> Dictionary:
+		var out: = {}
+		for i in tower._floors.size():
+			if tower._floor_holders.has(i):
+				var o: Array = []
+				for c in (tower._floor_holders[i] as Node).get_children():
+					if c.has_meta("imp_costume") and not c.is_queued_for_deletion():
+						o.append(str(c.get_meta("imp_costume")))
+				if not o.is_empty():
+					out[str(tower._floors[i]["uid"])] = o
+		return out
+	var plat_was: Dictionary = platoons.call()
+	if not ck( not plat_was.is_empty(), "the fixture has no Imperial troopers to carry across a rebuild"):
+		return false
+	for _r in 3:
+		tower._rebuild_column()
+		var plat_now: Dictionary = platoons.call()
+		if not ck(plat_now == plat_was, 
+			"a column rebuild re-rolled the Imperial troopers: %s -> %s" % [str(plat_was), str(plat_now)]):
+			return false
+
+
+
+
+
+
+	var both: BitizenInfo = null
+	var made_home: = false
+	for b in tower.bitizens.all:
+		if b.home_floor != BitizenInfo.NONE and b.work_floor != BitizenInfo.NONE:
+			both = b
+			break
+	if both == null:
+		var apt: = -1
+		for i in tower._floors.size():
+			var lg = tower._floors[i]["logic"]
+			if lg != null and lg.is_residential():
+				apt = i
+				break
+		for b in tower.bitizens.all:
+			if b.work_floor != BitizenInfo.NONE and b.home_floor == BitizenInfo.NONE:
+				both = b
+				break
+		if not ck(apt >= 0 and both != null, "no worker and apartment to test placements with"):
+			return false
+		both.home_floor = apt
+		tower.bitizens.rebuild()
+		made_home = true
+	var seed_b: int = both.seed_value
+	var home_uid: String = tower._row_to_uid(both.home_floor)
+	tower._where[both] = both.home_floor
+	tower._restaff(both.home_floor)
+	tower._restaff(both.work_floor)
+	var strayed: = 0
+	for _r in 3:
+		tower._rebuild_column()
+		for b in tower.bitizens.all:
+			if b.seed_value == seed_b:
+				if tower._row_to_uid(int(tower._where.get(b, -1))) != home_uid:
+					strayed += 1
+	if made_home:
+		for b in tower.bitizens.all:
+			if b.seed_value == seed_b:
+				b.home_floor = BitizenInfo.NONE
+		tower.bitizens.rebuild()
+		tower._rebuild_column()
+	if not ck(strayed == 0, 
+		"a column rebuild moved a bitizen between home and work on %d of 3 rebuilds" % strayed):
+		return false
+	return true
 
 
 func _check_logic_not_leaked(tower) -> bool:
@@ -19192,9 +21021,10 @@ func _check_close_button_reaches_every_screen(_tower) -> bool:
 	var to: int = src.find("\nfunc ", from + 10)
 	if not ck(from >= 0 and to > from, "could not find _close_modal()"): return false
 	var chain: Array = []
-	for c in RegEx.create_from_string("if (_[a-z_]+) != null and is_instance_valid")\
+	for c in RegEx.create_from_string("if (?:_live\\((_[a-z_]+)\\)|(_[a-z_]+) != null and is_instance_valid)")\
 	.search_all(src.substr(from, to - from)):
-		chain.append(c.get_string(1))
+
+		chain.append(c.get_string(1) if c.get_string(1) != "" else c.get_string(2))
 
 	var missing: Array = []
 	for w2 in want:
@@ -19277,7 +21107,25 @@ func _check_settings(tower) -> bool:
 		"Settings.apply() left no Music bus — it must ensure the buses before muting them"): ok = false
 	elif not ck(AudioServer.is_bus_mute(back_i), 
 		"MUSIC is off and the Music bus is not muted — the boot-order fault is back"): ok = false
+
+
+
+
+	var amb_i: = AudioServer.get_bus_index(Sound.BUS_AMBIENCE)
+	var cs_i: = AudioServer.get_bus_index(Sound.BUS_CUTSCENES)
+	var amb_was: bool = AudioServer.is_bus_mute(amb_i) if amb_i >= 0 else false
+	if not ck(amb_i >= 0 and AudioServer.is_bus_mute(amb_i), 
+		"MUSIC is off and the Ambience bus is not muted — setMusicEnabled mutes 'a' too"): ok = false
 	Settings.set_off(Settings.MUSIC, false)
+	var sfx_off_was: = Settings.off(Settings.SFX)
+	Settings.set_off(Settings.SFX, true)
+	if not ck(amb_i >= 0 and not AudioServer.is_bus_mute(amb_i), 
+		"SFX off muted the Ambience bus — only MUSIC does"): ok = false
+	if not ck(cs_i >= 0 and not AudioServer.is_bus_mute(cs_i), 
+		"SFX off muted the Cutscenes bus — the original refuses the scene instead"): ok = false
+	Settings.set_off(Settings.SFX, sfx_off_was)
+	if amb_i >= 0:
+		AudioServer.set_bus_mute(amb_i, amb_was)
 	back_i = AudioServer.get_bus_index(Sound.BUS_MUSIC)
 	if back_i >= 0:
 		AudioServer.set_bus_mute(back_i, mute_was)
@@ -19793,6 +21641,274 @@ func _check_settings(tower) -> bool:
 
 
 
+
+
+
+
+
+
+
+
+func _check_back_button(tower) -> bool:
+	var ok: = true
+
+
+
+
+
+
+
+	if not ck(ProjectSettings.get_setting("application/config/quit_on_go_back", true) == false, 
+		"PRECONDITION: application/config/quit_on_go_back is not false, so SceneTree quits"
+		+ " before any node is told and the back key cannot reach the game on a device"):
+		return false
+
+
+
+
+	var quits: Array = [0]
+	var hook_was: Callable = tower.back_quit_hook
+	tower.back_quit_hook = func() -> void : quits[0] += 1
+	var back: = func() -> void :
+		tower.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+
+	tower._close_all_modals()
+	tower._back_armed_ms = -1
+	if tower._toast != null and is_instance_valid(tower._toast):
+		tower._toast.queue_free()
+		tower._toast = null
+	await process_frame
+	if not ck( not tower._close_btn.visible, 
+		"PRECONDITION: the red X is up with nothing open, so the quit path below is unreachable"):
+		return false
+
+
+
+
+
+
+
+	back.call()
+	await process_frame
+	if not ck(quits[0] == 0, "ONE press closed the game; it takes two"): ok = false
+	if not ck(tower._toast != null and is_instance_valid(tower._toast), 
+		"the first press raised no toast, so nothing told the player a second would quit"):
+		ok = false
+
+
+
+	if tower._toast != null and is_instance_valid(tower._toast):
+		var t2: Node2D = tower._toast
+		var gb: Vector2 = tower.game_box()
+		var bar_u: float = tower.SCALE / tower.UI_ART_RATIO
+		var plate: Sprite2D = null
+		for c_t in t2.get_children():
+			if c_t is Sprite2D:
+				plate = c_t as Sprite2D
+		if ck(plate != null, "the toast drew no plate"):
+			var th: float = plate.texture.get_size().y * plate.scale.y
+			var bar_top: float = gb.y - tower.HUD_BAR_H * bar_u
+			if not ck(t2.position.y + th <= bar_top + 0.5, 
+				"the toast reaches %.1f and the currency bar starts at %.1f — it sits over the"
+				%[t2.position.y + th, bar_top] + " bar the player is being told about"):
+				ok = false
+			if not ck(t2.position.y >= 0.0, 
+				"the toast is at y %.1f, above the game box" % t2.position.y): ok = false
+
+
+
+
+
+
+
+
+
+
+
+			if not ck(bar_top - (t2.position.y + th) <= th, 
+				"the toast's bottom is %.1f and the currency bar starts at %.1f — %.1f px of gap"
+				%[t2.position.y + th, bar_top, bar_top - (t2.position.y + th)]
+				+ " is more than one plate height (%.1f), so it is not sitting above the bar"
+				%th): ok = false
+
+			if not ck(absf(plate.texture.get_size().x * plate.scale.x - gb.x) < 1.0, 
+				"the toast plate is %.1f wide against a game box of %.1f"
+				%[plate.texture.get_size().x * plate.scale.x, gb.x]): ok = false
+
+
+		var widest: = 0.0
+		for n_t in _all_nodes(t2, []):
+			if n_t is Label:
+				widest = maxf(widest, (n_t as Label).size.x * (n_t as Label).scale.x)
+		if not ck(widest <= gb.x + 0.5, 
+			"the toast's line is %.1f wide on a %.1f plate" % [widest, gb.x]): ok = false
+		print("back: toast at y %.1f, line %.1f of %.1f" % [t2.position.y, widest, gb.x])
+
+	back.call()
+	await process_frame
+	if not ck(quits[0] == 1, 
+		"the second press inside the window did not close the game (%d quits)" % quits[0]):
+		ok = false
+
+
+
+
+
+
+	tower._back_armed_ms = Time.get_ticks_msec() - 1
+	back.call()
+	await process_frame
+	if not ck(quits[0] == 1, 
+		"a press after the window had closed quit anyway — the arm is a counter, not a deadline"):
+		ok = false
+	if not ck(tower._toast != null and is_instance_valid(tower._toast), 
+		"a press after the window closed raised no fresh toast"): ok = false
+	tower._back_armed_ms = -1
+
+
+
+
+
+
+
+	var drop_toast: = func() -> void :
+		if tower._toast != null and is_instance_valid(tower._toast):
+			tower._toast.queue_free()
+			tower._toast = null
+
+
+	drop_toast.call()
+	tower._open_menu()
+	await process_frame
+	if not ck(tower._menu_view != null, "PRECONDITION: MENU did not open"): return false
+	if not ck(tower._close_btn.visible, 
+		"PRECONDITION: MENU is open and the red X is not up, so the branch under test is"
+		+ " unreachable"): return false
+	if not ck(tower.close_plays_door(), 
+		"PRECONDITION: closing MENU does not play the door, so the wait below is the wrong"
+		+ " length and a pass would be luck"): return false
+	back.call()
+
+
+
+
+
+
+
+	for _i in 90:
+		await process_frame
+		if tower._menu_view == null or not is_instance_valid(tower._menu_view):
+			break
+	if not ck(tower._menu_view == null or not is_instance_valid(tower._menu_view), 
+		"the back key did not close MENU, which shows the red exit button"): ok = false
+	if not ck(quits[0] == 1, "closing a menu with the back key also quit the game"): ok = false
+	if not ck(tower._toast == null or not is_instance_valid(tower._toast), 
+		"closing a menu raised the quit toast as well"): ok = false
+
+
+
+
+
+
+
+	drop_toast.call()
+	tower._open_menu()
+	await process_frame
+	tower.disable_close_button(true)
+	await process_frame
+	if not ck( not tower._close_btn.visible, 
+		"PRECONDITION: the latch is up and the X is still drawn"): return false
+	back.call()
+	await process_frame
+	await process_frame
+	if not ck(tower._menu_view != null and is_instance_valid(tower._menu_view), 
+		"the latch was up and the back key closed MENU anyway"): ok = false
+	if not ck(tower._toast == null or not is_instance_valid(tower._toast), 
+		"the latch was up and the back key offered to close the game"): ok = false
+	if not ck(quits[0] == 1, "the latch was up and the back key quit"): ok = false
+	tower.disable_close_button(false)
+	await process_frame
+	tower._close_all_modals()
+	await process_frame
+
+
+
+
+
+
+	drop_toast.call()
+	var said: Array = ["", ""]
+	tower.ask("kAreYouSure", "Are you sure?", "A question for the back key.", 
+		func() -> void : said[0] = "yes")
+	await process_frame
+
+
+
+
+
+	var asked: Array = tower._dialogs_showing()
+	var dlg: Variant = asked[asked.size() - 1] if not asked.is_empty() else null
+	if not ck(dlg != null and dlg is ConfirmDialog, 
+		"PRECONDITION: ask() raised no dialog (showing: %d)" % asked.size()): return false
+	dlg.declined.connect( func() -> void : said[1] = "no")
+	back.call()
+
+
+
+
+
+
+
+
+	for _i in 400:
+		await process_frame
+		if not is_instance_valid(dlg):
+			break
+	if not ck( not is_instance_valid(dlg), 
+		"the dialog is still standing after the back key, so nothing below is about its answer"):
+		return false
+
+	await process_frame
+	print("back: dialog answered yes=%s no=%s" % [said[0], said[1]])
+	if not ck(said[0] == "", 
+		"the back key CONFIRMED the dialog — index 0 is the negative button"): ok = false
+	if not ck(said[1] == "no", 
+		"the back key did not take the dialog's NO (yes=%s no=%s)" % [said[0], said[1]]): ok = false
+	if not ck(quits[0] == 1, "cancelling a dialog with the back key also quit"): ok = false
+
+
+
+
+
+
+
+	var rd = preload("res://reward_dialog.gd").new()
+	tower.add_child(rd)
+	rd.layer = 40
+	rd.visible = true
+	await process_frame
+	var showing: Array = tower._dialogs_showing()
+	if not ck(showing.has(rd), 
+		"a RewardDialog on screen is not in _dialogs_showing(), so the back key reaches past it"):
+		ok = false
+	if not ck(rd.has_method("back_cancel"), 
+		"RewardDialog has no back_cancel(), so the key would fall through to the X"): ok = false
+	rd.queue_free()
+	await process_frame
+
+
+
+
+	tower.back_quit_hook = hook_was
+	tower._back_armed_ms = -1
+	if tower._toast != null and is_instance_valid(tower._toast):
+		tower._toast.queue_free()
+		tower._toast = null
+	tower._close_all_modals()
+	await process_frame
+	return ok
+
+
 func _check_experimental(tower) -> bool:
 	var ok: = true
 
@@ -19933,6 +22049,54 @@ func _check_experimental(tower) -> bool:
 
 
 
+
+
+
+
+
+	var sc_win: ScrollList = ev._scroller
+	var sc_host: Control = ev._rows_host
+	if not ck(sc_win != null and is_instance_valid(sc_win) and sc_host != null, 
+		"the experimental page has no scroll window at all"): return false
+	if not ck(sc_host.get_parent() == sc_win, 
+		"the rows' host is not the scroller's child, so ScrollList would not move it"): ok = false
+	print("experimental: scroll window %.1f tall, content %.1f, max scroll %.1f"
+		%[sc_win.size.y, sc_host.size.y, maxf(0.0, sc_host.size.y - sc_win.size.y)])
+
+
+	var lowest: = 0.0
+	for b_sc in _find_meta(sc_host, "experimental_plate"):
+		var bb: Control = b_sc
+		lowest = maxf(lowest, bb.position.y + bb.size.y)
+	if not ck(sc_host.size.y >= lowest - 0.5, 
+		"the content is %.1f tall but the lowest plate reaches %.1f — the bottom of the list"
+		%[sc_host.size.y, lowest] + " cannot be scrolled to"): ok = false
+
+
+
+
+
+
+
+
+
+	if not ck(absf(sc_win.position.y - ExperimentalView.ROWS_TOP * ev._u) < 0.5, 
+		"the scroll window starts at %.1f, not at the first row's %.1f"
+		%[sc_win.position.y, ExperimentalView.ROWS_TOP * ev._u]): ok = false
+	if not ck(_find_meta(ev._panel, "experimental_plate").size()
+			== _find_meta(sc_host, "experimental_plate").size(), 
+		"some plates are outside the scroller, so part of the list would not scroll"): ok = false
+
+
+
+	if not ck(sc_host.size.y <= sc_win.size.y + 0.5, 
+		"with nothing open the content is %.1f in a %.1f window — the page now needs scrolling"
+		%[sc_host.size.y, sc_win.size.y] + " before the player has touched anything"): ok = false
+
+
+
+
+
 	for d_i in ExperimentalView.DROPS.size():
 		var d: Dictionary = ExperimentalView.DROPS[d_i] as Dictionary
 		var opts: Array = d["options"] as Array
@@ -20007,7 +22171,71 @@ func _check_experimental(tower) -> bool:
 
 
 
-		var kids: Array = ev._panel.get_children()
+
+		var host: Control = ev._rows_host
+		var win: ScrollList = ev._scroller
+		if not ck(win != null and is_instance_valid(win) and host != null, 
+			"%s: the page has no scroll window" % str(d["fallback"])): return false
+		var shut_plate: Button = by_meta.call("experimental_drop", d_i)
+		var plate_y: float = shut_plate.position.y if shut_plate != null else 0.0
+
+
+
+
+
+		print("experimental: %s open — content %.1f, window %.1f, scrolled %.1f"
+			%[str(d["fallback"]), host.size.y, win.size.y, - host.position.y])
+
+
+
+
+
+
+
+
+
+
+		var low_open: = 0.0
+		for b_o in _find_meta(host, "experimental_plate"):
+			var bo: Control = b_o
+			low_open = maxf(low_open, bo.position.y + bo.size.y)
+		if not ck(host.size.y <= maxf(win.size.y, low_open) + 0.5, 
+			"%s open: the content is %.1f tall against a window of %.1f and a lowest plate at"
+			%[str(d["fallback"]), host.size.y, win.size.y]
+			+ " %.1f — that is dead space the player can drag into" % low_open): ok = false
+		for i_c in opts.size():
+			var row_c: Button = by_meta.call("experimental_option", [d_i, i_c])
+			if row_c == null:
+				continue
+
+			if not ck(row_c.position.y > plate_y + 1.0, 
+				"%s's option %d is at %.1f, above its own plate at %.1f — the list opened upwards"
+				%[str(d["fallback"]), i_c, row_c.position.y, plate_y]): ok = false
+
+
+			var on_screen: float = row_c.position.y + host.position.y
+			if not ck(on_screen >= -0.5 and on_screen + row_c.size.y <= win.size.y + 0.5, 
+				"%s's option %d sits at %.1f..%.1f in a window of 0..%.1f — the auto-scroll did"
+				%[str(d["fallback"]), i_c, on_screen, on_screen + row_c.size.y, win.size.y]
+				+ " not bring the whole list into view"): ok = false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		var kids: Array = ev._rows_host.get_children()
 		var scrims: Array = _find_meta(ev._panel, "experimental_scrim")
 		if not ck(scrims.size() == 1, 
 			"%d scrims behind an open list; there should be exactly one" % scrims.size()):
@@ -20180,6 +22408,12 @@ func _check_experimental(tower) -> bool:
 
 
 
+
+
+
+
+
+
 	var march: = func() -> bool:
 		Sound.music_stop()
 		return Sound.music_special(Sound.Special.IMPERIAL)
@@ -20259,6 +22493,458 @@ func _check_experimental(tower) -> bool:
 	if not ck(march.call(), 
 		"a 30 min cooldown refused the first march of the session — nothing has played yet"):
 		ok = false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	var scroll_was: float = tower._scroll
+	var aim_was: float = tower._note_scroll_to
+	var top_s: float = tower._scroll_max()
+	var bottom_s: float = tower._scroll_min()
+	if not ck( not is_equal_approx(top_s, bottom_s), 
+		"PRECONDITION: this tower's top and bottom are the same scroll (%.1f), so nothing below"
+		%top_s + " can tell a jump to one from a jump to the other"): ok = false
+	Settings.set_value(Settings.EXP_JUMP_TO, Settings.JUMP_LEGACY)
+	var strip: Rect2 = tower.jump_strip()
+	print("experimental: jump strip %s, tower scroll %.1f..%.1f" % [str(strip), bottom_s, top_s])
+	if not ck(strip.size.y > 0.0, "JUMP TO draws no tap strip at all"): ok = false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	var vp_j: Vector2 = tower.get_viewport_rect().size
+	var orig_h: float = 20.0 * minf(vp_j.x / 320.0, vp_j.y / 480.0)
+	if not ck(absf(tower.JUMP_STRIP_RECOVERED_H * tower.ui_u() - orig_h) < 0.5, 
+		"PRECONDITION: the recorded recovered height %.1f is not the original's 20 of 480 (%.1f)"
+		%[tower.JUMP_STRIP_RECOVERED_H * tower.ui_u(), orig_h]
+		+ " at this viewport, so the deviation below is measured from the wrong baseline"):
+		ok = false
+	if not ck(strip.size.y > orig_h + 1.0, 
+		"the strip is %.1f tall — that is the original's recovered 40 (%.1f here), not the"
+		%[strip.size.y, orig_h]
+		+ " deliberate 112 the owner asked for; see tower.gd::JUMP_STRIP_H"): ok = false
+
+
+
+
+
+	var counter: Sprite2D = null
+	for n_j in _all_nodes(tower.get_node("Hud"), []):
+		if n_j is Sprite2D and (n_j as Sprite2D).texture != null\
+		and str((n_j as Sprite2D).texture.resource_path).contains("top_pop"):
+			counter = n_j as Sprite2D
+	if ck(counter != null, "the bitizen counter is not drawn, so nothing bounds the strip"):
+		var ch: float = counter.texture.get_height() * counter.scale.y
+
+
+
+		if not ck(strip.size.y <= 2.0 * ch + 0.5 and strip.size.y > ch + 1.0, 
+			"the strip is %.1f tall against the counter's %.1f — the owner's height is twice"
+			%[strip.size.y, ch] + " the counter (2026-12-15)"): ok = false
+		print("experimental: jump strip %.1f tall — original %.1f, counter art %.1f"
+			%[strip.size.y, orig_h, ch])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	if tower._lot.has("btn") and tower._lot["btn"] != null:
+		var lot_btn: Button = tower._lot["btn"] as Button
+		var lot_rect: = Rect2(lot_btn.position + Vector2(0.0, tower.world_y), lot_btn.size)
+		if not ck(strip.intersects(lot_rect), 
+			"the strip %s and ADD LEVEL %s do not overlap, so nothing has to sit behind anything"
+			%[str(strip), str(lot_rect)]): ok = false
+
+
+
+	var jump_at: = func(where: Vector2, from: float) -> float:
+		tower._set_scroll(from)
+		tower._note_scroll_to = INF
+		tower._tap(where)
+		return tower._note_scroll_to
+	var strip_mid: Vector2 = strip.position + strip.size * 0.5
+	var jump: = func(from: float) -> float:
+		return jump_at.call(strip_mid, from)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	var ro_was: bool = tower._save.read_only
+	tower._save.read_only = true
+	if not ck(tower.jump_strip() == Rect2(), 
+		"a read-only save still publishes a jump strip %s" % str(tower.jump_strip())): ok = false
+	if not ck(jump.call(top_s) == INF, 
+		"a read-only save still aimed the camera somewhere"): ok = false
+	tower._save.read_only = ro_was
+	if not ck(tower.jump_strip().size.y > 0.0, 
+		"PRECONDITION: the strip did not come back when read-only was cleared, so everything"
+		+ " below is measuring the gate rather than the modes"): ok = false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	var pitch_j: float = (tower.FLOOR_H + tower.GAP) * tower.SCALE
+	var over_top: float = tower._camera_aim_for(120.0 - pitch_j)
+	var over_bottom: float = tower._camera_aim_for(
+		120.0 + float(tower._scrollable_rows()) * pitch_j)
+	print("experimental: over-aim top %.1f (limit %.1f), bottom %.1f (limit %.1f)"
+		%[over_top, top_s, over_bottom, bottom_s])
+
+
+	if not ck(over_top > top_s + 1.0, 
+		"the over-aimed top %.1f does not pass the limit %.1f, so the extra floor changes nothing"
+		%[over_top, top_s]): ok = false
+	if not ck(over_bottom < bottom_s - 1.0, 
+		"the over-aimed bottom %.1f does not pass the limit %.1f" % [over_bottom, bottom_s]):
+		ok = false
+
+	Settings.set_value(Settings.EXP_JUMP_TO, Settings.JUMP_LEGACY)
+	var left_x: float = strip.position.x + strip.size.x * 0.25
+	var right_x: float = strip.position.x + strip.size.x * 0.75
+	var mid_y: float = strip.position.y + strip.size.y * 0.5
+	var got_j: float = jump_at.call(Vector2(right_x, mid_y), bottom_s)
+	if not ck(absf(got_j - over_top) < 1.0, 
+		"LEGACY from the bottom aimed at %.1f; the original's one-floor-past target is %.1f"
+		%[got_j, over_top]): ok = false
+	got_j = jump_at.call(Vector2(left_x, mid_y), bottom_s)
+	if not ck(absf(got_j - over_top) < 1.0, 
+		"LEGACY's LEFT half aimed at %.1f; the original has no x test, so both halves aim at"
+		%got_j + " %.1f" % over_top): ok = false
+
+	got_j = jump_at.call(Vector2(right_x, mid_y), top_s)
+	if not ck(absf(got_j - over_top) < 1.0, 
+		"LEGACY at the top aimed at %.1f; it has one destination" % got_j): ok = false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	var travel: = func(from: float, dt: float) -> Array:
+		tower._set_scroll(from)
+		tower._note_scroll_to = INF
+		tower._note_scroll_past = false
+		tower._tap(Vector2(right_x, mid_y))
+		var hw: float = tower._scroll
+		var n: = 0
+		while n < 2000:
+			if tower._note_scroll_to != INF:
+				tower._run_note_scroll(dt)
+			else:
+				tower._settle_scroll(dt)
+			hw = maxf(hw, tower._scroll)
+			if tower._note_scroll_to == INF and absf(tower._scroll - top_s) < 1.0:
+				break
+			n += 1
+		return [hw, float(n), tower._scroll]
+
+	var runs: Array = [
+		["from the bottom at 60 fps", travel.call(bottom_s, 1.0 / 60.0)], 
+		["from the bottom at 121 fps", travel.call(bottom_s, 1.0 / 121.0)], 
+		["from mid-tower at 121 fps", travel.call((bottom_s + top_s) * 0.5, 1.0 / 121.0)], 
+		["from near the top at 30 fps", travel.call(top_s - 300.0, 1.0 / 30.0)], 
+	]
+	for r_any in runs:
+		var r: Array = r_any
+		var res: Array = r[1]
+		print("experimental: LEGACY %s — high water %.1f (+%.1f), settled %.1f, %d frames"
+			%[str(r[0]), float(res[0]), float(res[0]) - top_s, float(res[2]), int(res[1])])
+		if not ck(absf(float(res[2]) - top_s) < 1.0, 
+			"%s the jump settled at %.1f, not on the limit %.1f"
+			%[str(r[0]), float(res[2]), top_s]): ok = false
+	var high_water: float = float((runs[0][1] as Array)[0])
+	var spent: int = int((runs[0][1] as Array)[1])
+
+
+
+
+
+
+
+
+
+
+
+
+	var spread: = 0.0
+	for r_any2 in runs:
+		spread = maxf(spread, absf(float((r_any2[1] as Array)[0]) - high_water))
+	if not ck(spread < 2.0, 
+		"the bounce differs by %.1f px across 30/60/121 fps — it is a frame-rate artefact rather"
+		%spread + " than a reproduction of one"): ok = false
+
+
+	if not ck(high_water > top_s + 1.0, 
+		"the view never passed the limit (high water %.1f against %.1f) — the travel was clamped"
+		%[high_water, top_s] + ", so the extra floor did nothing"): ok = false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	var bounce_max: float = 0.25 * (over_top - top_s)
+	if not ck(high_water <= top_s + bounce_max + 2.0, 
+		"the view reached %.1f, more than one ease step (%.1f) past the limit %.1f — the travel"
+		%[high_water, bounce_max, top_s]
+		+ " ran out to its over-aimed target instead of handing over to the spring at the limit"):
+		ok = false
+
+
+
+
+
+
+	Settings.set_value(Settings.EXP_JUMP_TO, Settings.JUMP_FULL)
+
+
+
+
+
+	const ANCHOR_EPS: = 2.0
+	var anchors: Array = tower.jump_anchors()
+	print("experimental: jump anchors %s (bottom %.1f, top %.1f)"
+		%[str(anchors), bottom_s, top_s])
+
+
+	for i_a in anchors.size():
+		var a_i: float = float(anchors[i_a])
+		if not ck(a_i >= bottom_s - 0.5 and a_i <= top_s + 0.5, 
+			"anchor %d is %.1f, outside the tower's own %.1f..%.1f"
+			%[i_a, a_i, bottom_s, top_s]): ok = false
+		if i_a > 0 and not ck(a_i > float(anchors[i_a - 1]) + ANCHOR_EPS, 
+			"anchors %d and %d are %.1f and %.1f — not ascending, or not deduplicated"
+			%[i_a - 1, i_a, float(anchors[i_a - 1]), a_i]): ok = false
+
+
+
+
+	var arrivals_s: float = clampf(
+		tower._follow_target_at(float(tower._arrivals_row())), bottom_s, top_s)
+
+
+
+
+
+
+
+
+
+
+
+
+	if ck(absf(arrivals_s - bottom_s) > ANCHOR_EPS and absf(top_s - arrivals_s) > ANCHOR_EPS, 
+			"PRECONDITION: this tower's three anchors are not distinct (%.1f / %.1f / %.1f), so"
+			%[bottom_s, arrivals_s, top_s]
+			+ " the exact comparison below cannot tell a MISSING ARRIVALS anchor from a"
+			+ " collapsed one — see control C12"):
+		var want_a: Array = [bottom_s, arrivals_s, top_s]
+		if not ck(anchors.size() == want_a.size(), 
+			"this tower's anchors are three distinct scrolls but jump_anchors() gave %d: %s"
+			%[anchors.size(), str(anchors)]): ok = false
+		else:
+			for i_w in want_a.size():
+				if not ck(absf(float(anchors[i_w]) - float(want_a[i_w])) < 0.5, 
+					"anchor %d is %.1f; bottom/ARRIVALS/top are %.1f / %.1f / %.1f"
+					%[i_w, float(anchors[i_w]), bottom_s, arrivals_s, top_s]): ok = false
+
+
+
+
+
+
+
+
+
+
+
+
+	var collapse_cases: Array = [
+
+		[0.0, 50.0, 100.0, 3, "an unlocked tower: all three distinct"], 
+		[0.0, 0.0, 100.0, 2, "ARRIVALS on the bottom — the pre-Imperial tower"], 
+		[0.0, 100.0, 100.0, 2, "ARRIVALS on the top — a tower one screen tall"], 
+		[0.0, -50.0, 100.0, 2, "ARRIVALS below the bottom: clamps, then collapses"], 
+		[0.0, 150.0, 100.0, 2, "ARRIVALS above the top: clamps, then collapses"], 
+		[0.0, 1.0, 100.0, 2, "ARRIVALS within the slop of the bottom"], 
+		[0.0, 0.0, 0.0, 1, "nowhere to go at all — one anchor, and no crash"], 
+	]
+	for c_any in collapse_cases:
+		var c: Array = c_any
+		var got_a: Array = tower.dedupe_anchors(float(c[0]), float(c[1]), float(c[2]))
+		if not ck(got_a.size() == int(c[3]), 
+			"%s (%.0f/%.0f/%.0f) gave %d anchors %s, not %d"
+			%[str(c[4]), float(c[0]), float(c[1]), float(c[2]), got_a.size(), str(got_a), 
+				int(c[3])]): ok = false
+
+		for i_c in got_a.size():
+			var v_c: float = float(got_a[i_c])
+			if not ck(v_c >= float(c[0]) - 0.5 and v_c <= float(c[2]) + 0.5, 
+				"%s: anchor %.1f is outside %.0f..%.0f" % [str(c[4]), v_c, float(c[0]), 
+					float(c[2])]): ok = false
+			if i_c > 0 and not ck(v_c > float(got_a[i_c - 1]) + ANCHOR_EPS, 
+				"%s: %s is not ascending by more than the slop" % [str(c[4]), str(got_a)]):
+				ok = false
+
+
+
+	var here: float = bottom_s
+	var steps: = 0
+	while steps < anchors.size() + 2:
+		var nxt: float = jump_at.call(Vector2(right_x, mid_y), here)
+		if nxt == INF:
+			break
+		if not ck(nxt > here + ANCHOR_EPS, 
+			"the right half aimed at %.1f from %.1f — up has to go up" % [nxt, here]): ok = false
+
+
+
+		here = minf(nxt, top_s)
+		steps += 1
+	if not ck(absf(here - top_s) < 1.0, 
+		"walking up the right half stopped at %.1f after %d taps, not the top (%.1f)"
+		%[here, steps, top_s]): ok = false
+	if not ck(steps == anchors.size() - 1, 
+		"walking up took %d taps for %d anchors; it should take one per gap"
+		%[steps, anchors.size()]): ok = false
+
+	if not ck(jump_at.call(Vector2(right_x, mid_y), top_s) == INF, 
+		"the right half aimed somewhere from the top; there is nothing above it"): ok = false
+
+
+	here = top_s
+	steps = 0
+	while steps < anchors.size() + 2:
+		var nxt2: float = jump_at.call(Vector2(left_x, mid_y), here)
+		if nxt2 == INF:
+			break
+		if not ck(nxt2 < here - ANCHOR_EPS, 
+			"the left half aimed at %.1f from %.1f — down has to go down" % [nxt2, here]): ok = false
+		here = maxf(nxt2, bottom_s)
+		steps += 1
+	if not ck(absf(here - bottom_s) < 1.0, 
+		"walking down the left half stopped at %.1f after %d taps, not the bottom (%.1f)"
+		%[here, steps, bottom_s]): ok = false
+	if not ck(jump_at.call(Vector2(left_x, mid_y), bottom_s) == INF, 
+		"the left half aimed somewhere from the bottom; there is nothing below it"): ok = false
+
+
+
+
+	if anchors.size() >= 2:
+		var lo: float = float(anchors[0])
+		var hi: float = float(anchors[1])
+		var between: float = lo + (hi - lo) * 0.9
+		got_j = jump_at.call(Vector2(left_x, mid_y), between)
+
+
+
+
+		var rest_j: float = maxf(got_j, bottom_s)
+		if not ck(absf(rest_j - lo) < 1.0, 
+			"from 90%% of the way to anchor 1, the left half would rest at %.1f (aimed %.1f); the"
+			%[rest_j, got_j]
+			+ " previous anchor is %.1f, and 'previous' is a direction rather than the nearest"
+			%lo): ok = false
+
+	Settings.set_value(Settings.EXP_JUMP_TO, Settings.JUMP_LEGACY)
+	tower._note_scroll_to = aim_was
+	tower._set_scroll(scroll_was)
 
 
 
@@ -22186,6 +24872,179 @@ func _check_levels_shop(tower) -> bool:
 
 
 
+
+
+
+
+
+
+
+func _check_permanent_groups() -> bool:
+	var G: = preload("res://generic_bitizen.gd")
+	var ident: = 424242
+	var base = G.new()
+	base.generate("human", ident, false, "", ident)
+	var plain = G.new()
+	plain.generate("human", ident, false, "")
+	var same: bool = base.rolled == plain.rolled
+	base.free()
+	plain.free()
+	if not ck(same, "an unmoved visual seed changed how a bitizen draws"): return false
+	var first = G.new()
+	first.generate("human", ident, false, "", ident)
+	var moved_any: = false
+	for step in [100001, 200002, 300003, 400004]:
+		var g = G.new()
+		g.generate("human", ident + step, false, "", ident)
+		for grp in ["skin", "eyes"]:
+			if not ck(g.rolled["c"][grp] == first.rolled["c"][grp], 
+					"stepping the visual seed by %d changed the human's %s colour" % [step, grp]):
+				g.free()
+				first.free()
+				return false
+		for grp in ["shirt", "pants", "hair"]:
+			if g.rolled["c"][grp] != first.rolled["c"][grp]:
+				moved_any = true
+		g.free()
+	first.free()
+	if not ck(moved_any, "four visual-seed steps moved no clothing colour, so nothing is measured"):
+		return false
+
+	var race: = ""
+	for f in DirAccess.get_files_at("res://assets/races"):
+		if not f.ends_with(".json"):
+			continue
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/races/" + f))
+		if d is Dictionary and G._is_permanent((d.get("frameGroups", {}) as Dictionary).get("skin")):
+			race = f.get_basename()
+			break
+	if not ck(race != "", "no converted race carries a permanent frame group — the converter lost it"):
+		return false
+	var r0 = G.new()
+	r0.generate(race, ident, false, "", ident)
+	var r1 = G.new()
+	r1.generate(race, ident + 100001, false, "", ident)
+	var kept: bool = r0.rolled["f"].get("skin") == r1.rolled["f"].get("skin")
+	var has: bool = r0.rolled["f"].has("skin")
+	r0.free()
+	r1.free()
+	if not ck(has, "%s rolled no skin frame group, so nothing is measured" % race): return false
+	if not ck(kept, "stepping the visual seed changed %s's hide" % race): return false
+	print("permanent groups: human skin/eyes and %s's hide survive a visual-seed step" % race)
+	return true
+
+
+
+
+
+
+
+func _check_store_purchase_endings(tower) -> bool:
+	_drop_dialogs(tower)
+	var bux_was: int = tower.bux
+	var unlocked_was: Array = (tower._save.unlocked as Array).duplicate()
+	var races_was: Array = (tower._save.races as Array).duplicate()
+	var vips_was: Array = (tower._save.vips as Array).duplicate()
+	var waiting_was: Array = (tower._lift._waiting as Array).duplicate(true)
+	var hub_was: Array = (tower._hub_stack as Array).duplicate()
+	var scroll_was: float = tower._note_scroll_to
+	var ok: = true
+	tower.bux = 100000
+
+
+
+	tower._open_people_store()
+	await process_frame
+	var view = tower._people
+	if not ck(view != null and is_instance_valid(view), "the Store's bitizen page did not open"):
+		return false
+	var pick: Dictionary = {}
+	for r_any in view.rows():
+		var r: Dictionary = r_any
+		if not bool(r.get("vip", false)) and int(r.get("seed", 0)) > 0\
+		and int(r.get("kind", Uniques.Kind.UNIQUE)) != Uniques.Kind.COSTUME:
+			pick = r
+			break
+	if not ck( not pick.is_empty(), "the Store offered no character to buy, so nothing is measured"):
+		return false
+	var seed_u: = int(pick["seed"])
+	tower._lift._waiting.clear()
+	tower._note_scroll_to = -12345.0
+	view._ask(pick, 1, false)
+	await process_frame
+	var dlg = _open_confirm(tower)
+	if not ck(dlg != null, "buying a character raised no confirm"): return false
+	dlg.confirmed.emit()
+	await process_frame
+	await process_frame
+	var riding: = false
+	for w_any in tower._lift._waiting:
+		if int((w_any as Dictionary).get("unique", 0)) == seed_u:
+			riding = true
+	if not ck(riding, "a character bought in the Store did not get into the lift (seed %d, queue %s)"
+		%[seed_u, str(tower._lift._waiting)]): ok = false
+	var a: int = tower._arrivals_floor_row()
+	var aim: float = clampf(tower._camera_aim_for(float(tower._floors[a]["top"])), 
+		tower._scroll_min(), tower._scroll_max())
+	if ok and not ck(absf(tower._note_scroll_to - aim) < 0.5, 
+		"the camera was not sent to ARRIVALS after a Store purchase (%.1f, want %.1f)"
+		%[tower._note_scroll_to, aim]): ok = false
+	if ok and not ck(tower._people == null or not is_instance_valid(tower._people), 
+		"the Store page stayed open after a character was bought"): ok = false
+
+
+	_drop_dialogs(tower)
+	tower._close_all_modals()
+	await process_frame
+	if ok:
+		tower._hub_stack.append("store")
+		tower._open_vip_store()
+		await process_frame
+		var vview = tower._people
+		if not ck(vview != null and is_instance_valid(vview), "the Store's VIP page did not open"):
+			ok = false
+		else:
+			var n_vips: int = (tower._save.vips as Array).size()
+			vview._ask(vview.vip_rows()[0], 1, false)
+			await process_frame
+			var vdlg = _open_confirm(tower)
+			if not ck(vdlg != null, "buying a VIP raised no confirm"): ok = false
+			else:
+				vdlg.confirmed.emit()
+				await process_frame
+				await process_frame
+				if not ck((tower._save.vips as Array).size() == n_vips + 1, 
+					"the VIP was not banked"): ok = false
+				elif not ck(tower._vip_lobby != null and is_instance_valid(tower._vip_lobby), 
+					"buying a VIP in the Store did not open the lobby"): ok = false
+				elif not ck(tower._people == null or not is_instance_valid(tower._people), 
+					"the Store page stayed open over the lobby"): ok = false
+				elif not ck((tower._hub_stack as Array).is_empty(), 
+					"the hub stack survived the purchase, so closing the lobby reopens the Store: %s"
+					%str(tower._hub_stack)): ok = false
+				elif not ck(tower._roulette != null and is_instance_valid(tower._roulette), 
+					"a random VIP bought in the Store did not spin the wheel"): ok = false
+
+
+	if tower._roulette != null and is_instance_valid(tower._roulette):
+		tower._roulette.queue_free()
+		tower._roulette = null
+	_drop_dialogs(tower)
+	tower._close_all_modals()
+	await process_frame
+	tower.bux = bux_was
+	tower._save.unlocked = unlocked_was
+	tower._save.races = races_was
+	tower._save.vips = vips_was
+	tower._lift._waiting.clear()
+	tower._lift._waiting.append_array(waiting_was)
+	tower._hub_stack.clear()
+	tower._hub_stack.append_array(hub_was)
+	tower._note_scroll_to = scroll_was
+	tower._restaff(tower._arrivals_floor_row())
+	if ok:
+		print("store: a character rides up and the page closes; a VIP opens the lobby and the wheel")
+	return ok
 
 
 func _check_people_store(tower) -> bool:
@@ -24485,6 +27344,93 @@ func _check_uniques(tower) -> bool:
 
 	if not ck( not tower.uniques_in_tower().has(52), 
 		"a delivered collectable still reads as in the tower"): return false
+
+
+
+
+
+
+
+
+	var feed_was: Array = tower._save.holonet
+	var shop_r: = -1
+	var home_r: = -1
+	var imp_r: = -1
+	var empty_r: = -1
+	for r_f in tower._floors.size():
+		var lg_f = tower._floors[r_f].get("logic")
+		if lg_f == null:
+			continue
+		if lg_f.is_imperial():
+			if imp_r < 0: imp_r = r_f
+		elif lg_f.is_residential():
+			if home_r < 0 and not tower.bitizens.for_home_floor(r_f).is_empty(): home_r = r_f
+		elif tower.bitizens.for_work_floor(r_f).is_empty():
+			if empty_r < 0: empty_r = r_f
+		elif shop_r < 0:
+			shop_r = r_f
+	if not ck(shop_r >= 0 and home_r >= 0 and imp_r >= 0 and empty_r >= 0, 
+		"the fixture needs a staffed shop, an occupied home, an Imperial level and an unstaffed shop; got %d %d %d %d"
+			%[shop_r, home_r, imp_r, empty_r]): return false
+
+	var deliver: = func(seed_p: int, row_p: int) -> Array:
+		tower._save.holonet = []
+		tower._announce_unique({"unique": seed_p}, row_p)
+		return tower._save.holonet.duplicate()
+
+	var first_post: = func(seed_p: int, row_p: int) -> Dictionary:
+		for _t in 60:
+			var got_p: Array = deliver.call(seed_p, row_p)
+			if not got_p.is_empty():
+				return got_p[0]
+		return {}
+
+
+
+	for case in [[92, shop_r, "kind 2"], [95, shop_r, "kind 1"], [114, shop_r, "kind 3"], 
+			[52, imp_r, "an Imperial level"], [52, empty_r, "an unstaffed level"]]:
+		var n_case: = 0
+		for _t in 40:
+			n_case += (deliver.call(int(case[0]), int(case[1])) as Array).size()
+		if not ck(n_case == 0, 
+			"delivering seed %d to row %d (%s) posted %d times in 40 — the original posts nothing"
+				%[int(case[0]), int(case[1]), str(case[2]), n_case]):
+			tower._save.holonet = feed_was
+			return false
+
+
+	for pair in [[53, "Han Solo", "Bespin"], [52, "Admiral Ackbar", "Phantom"]]:
+		var e_n: Dictionary = first_post.call(int(pair[0]), shop_r)
+		var t_n: = str(e_n.get("text", ""))
+		if not ck(t_n.contains(str(pair[1])) and not t_n.contains(str(pair[2])), 
+			"delivering seed %d should post naming '%s'; posted '%s'" % [int(pair[0]), str(pair[1]), t_n]):
+			tower._save.holonet = feed_was
+			return false
+
+
+	for pr in [[shop_r, "work"], [home_r, "home"]]:
+		var pool_p: Array = tower.bitizens.for_work_floor(int(pr[0])) if str(pr[1]) == "work"\
+		else tower.bitizens.for_home_floor(int(pr[0]))
+		var seeds_p: Array = []
+		for b_p in pool_p:
+			seeds_p.append((b_p as BitizenInfo).seed_value)
+		for _k in 8:
+			var e_p: Dictionary = first_post.call(52, int(pr[0]))
+			if not ck(seeds_p.has(int(e_p.get("seed", -1))), 
+				"a character delivered to row %d was announced by seed %d, not by one of that floor's %s bitizens %s"
+					%[int(pr[0]), int(e_p.get("seed", -1)), str(pr[1]), str(seeds_p)]):
+				tower._save.holonet = feed_was
+				return false
+
+	var posted: = 0
+	for _t in 400:
+		posted += (deliver.call(52, shop_r) as Array).size()
+	print("rider post rate over 400: %.3f (want ~0.5)" % (float(posted) / 400.0))
+	if not ck(posted > 150 and posted < 250, 
+		"a character's arrival should post about one delivery in two; posted %d of 400" % posted):
+		tower._save.holonet = feed_was
+		return false
+	tower._save.holonet = feed_was
 	tower._save.unlocked = owned_before
 	tower._save.costumes = costumes_before
 	tower._save.races = races_before
@@ -27946,6 +30892,201 @@ func _check_vips(tower) -> bool:
 
 
 
+	if not ck(tower.debug_event == "de001", 
+		"this block expects de001 pinned and found '%s'" % str(tower.debug_event)): return false
+	var msgs_was: Dictionary = (tower._save.simple_msgs as Dictionary).duplicate(true)
+	tower.debug_event = "de002"
+	tower._save.decor_seen_help = false
+	tower._maybe_onboard_event()
+	var sm = tower._simple_msg
+	var sm_uid: String = str(sm._row.get("uid", "")) if sm != null and is_instance_valid(sm) else ""
+	var sm_body: String = str(sm._row.get("bodyStr", "")) if sm != null and is_instance_valid(sm) else ""
+	var officer2: bool = tower._event_onboard != null and is_instance_valid(tower._event_onboard)
+	var seen2: bool = tower._save.decor_seen_help
+	if sm != null and is_instance_valid(sm):
+		sm.close_view()
+	if officer2:
+		tower._event_onboard.close_view()
+	tower.debug_event = "de001"
+	tower._save.simple_msgs = msgs_was
+	if not ck(sm_uid == "splm14009" and not officer2 and seen2, 
+		"de002 should open with splm14009 instead of the officer and spend the flag "
+			+ "(message='%s', officer=%s, seen=%s)" % [sm_uid, str(officer2), str(seen2)]):
+		return false
+
+	if not ck(sm_body.contains("for the next month") and not sm_body.contains("next week"), 
+		"de002's opening message should say 'for the next month': '%s'" % sm_body): return false
+	tower._save.decor_seen_help = false
+	tower._maybe_onboard_event()
+	var officer1: bool = tower._event_onboard != null and is_instance_valid(tower._event_onboard)
+	var msg1: bool = tower._simple_msg != null and is_instance_valid(tower._simple_msg)
+	if officer1:
+		tower._event_onboard.close_view()
+	if msg1:
+		tower._simple_msg.close_view()
+	if not ck(officer1 and not msg1, 
+		"de001 should keep the officer's onboarding (officer=%s, message=%s)"
+			%[str(officer1), str(msg1)]): return false
+
+
+
+
+
+
+	var info_res: = {}
+	for ev_i in ["de002", "de001"]:
+		tower.debug_event = ev_i
+		tower._open_decor_event()
+		var dv_i = tower._decor_event
+		var ib: Button = null
+		for b_any in dv_i.find_children("*", "Button", true, false):
+			var cs: Array = (b_any as Button).pressed.get_connections()
+			for c in cs:
+				if (c["callable"] as Callable).get_method() == "_open_help":
+					ib = b_any
+		if ib != null:
+			ib.pressed.emit()
+		var im = tower._simple_msg
+		var im_ok: bool = im != null and is_instance_valid(im)
+		info_res[ev_i] = {
+			"button": ib != null, 
+			"msg": str(im._row.get("uid", "")) if im_ok else "", 
+			"above": im_ok and int(im.layer) > int(dv_i.layer), 
+			"officer": dv_i._help != null and is_instance_valid(dv_i._help)}
+		if im_ok:
+			im.close_view()
+		if dv_i._help != null and is_instance_valid(dv_i._help):
+			dv_i._help.close_view()
+		dv_i.close_view()
+		await tower.get_tree().process_frame
+	tower.debug_event = "de001"
+	tower._save.simple_msgs = msgs_was
+	if not ck(info_res["de002"]["button"] and info_res["de002"]["msg"] == "splm14009"
+			and info_res["de002"]["above"] and not info_res["de002"]["officer"], 
+		"de002's info button should raise splm14009 above the event screen: %s"
+			%str(info_res["de002"])): return false
+	if not ck(info_res["de001"]["officer"] and info_res["de001"]["msg"] == "", 
+		"de001's info button should keep the officer: %s" % str(info_res["de001"])): return false
+	if tower._event_onboard != null and is_instance_valid(tower._event_onboard):
+		tower._event_onboard.close_view()
+
+
+
+
+
+
+
+
+	var rem_was_now: Dictionary = GameEvent._now.duplicate(true)
+	var rem_msgs: Dictionary = (tower._save.simple_msgs as Dictionary).duplicate(true)
+	tower._save.simple_msgs = {"splm001": 99}
+	tower.debug_event = "de002"
+	var rem_ok: = true
+	var rem_seen: Array = []
+	for probe in [["2026-03-01", ""], ["2026-03-10", ""], ["2026-03-11", "splm14010"], 
+			["2026-03-12", ""], ["2026-03-20", ""], ["2026-03-21", "splm14011"], 
+			["2026-03-22", ""], ["2026-03-30", ""], ["2026-03-31", "splm14012"]]:
+		GameEvent.set_now(GameEvent.parse_date(str(probe[0])))
+		var got_uid: = str(tower.active_simple_message().get("uid", ""))
+		rem_seen.append("%s=%s" % [str(probe[0]).substr(5), got_uid if got_uid != "" else "-"])
+		if got_uid != str(probe[1]):
+			rem_ok = false
+	var cards_10: int = SpawnDeck.catchup_cards(
+		GameEvent.days_elapsed("de002", GameEvent.parse_date("2026-03-10")))
+	var cards_11: int = SpawnDeck.catchup_cards(
+		GameEvent.days_elapsed("de002", GameEvent.parse_date("2026-03-11")))
+	var cards_20: int = SpawnDeck.catchup_cards(
+		GameEvent.days_elapsed("de002", GameEvent.parse_date("2026-03-20")))
+	var cards_21: int = SpawnDeck.catchup_cards(
+		GameEvent.days_elapsed("de002", GameEvent.parse_date("2026-03-21")))
+
+
+	GameEvent.set_now(GameEvent.parse_date("2026-03-11"))
+	var shown_once: bool = tower._open_message(tower.simple_message_row("splm14010"))
+	if tower._simple_msg != null and is_instance_valid(tower._simple_msg):
+		tower._simple_msg.close_view()
+	var again_same_year: = str(tower.active_simple_message().get("uid", ""))
+	GameEvent.set_now(GameEvent.parse_date("2027-03-11"))
+	var next_year: = str(tower.active_simple_message().get("uid", ""))
+
+
+
+	tower._save.simple_msgs = {"splm001": 99}
+	GameEvent.set_now(GameEvent.parse_date("2026-03-11"))
+	var seen_was: bool = tower._save.decor_seen_help
+	tower._save.decor_seen_help = false
+	var rem_held: = str(tower.active_simple_message().get("uid", ""))
+	tower._maybe_onboard_event()
+	var intro_uid: = ""
+	if tower._simple_msg != null and is_instance_valid(tower._simple_msg):
+		intro_uid = str(tower._simple_msg._row.get("uid", ""))
+		tower._simple_msg.close_view()
+	await tower.get_tree().process_frame
+	await tower.get_tree().process_frame
+	var after_intro: = ""
+	if tower._simple_msg != null and is_instance_valid(tower._simple_msg):
+		after_intro = str(tower._simple_msg._row.get("uid", ""))
+		tower._simple_msg.close_view()
+	await tower.get_tree().process_frame
+
+
+
+	tower._save.decor_seen_help = true
+	tower._save.simple_msgs = {"splm001": 99}
+	tower._write_save(true)
+	var cold: Control = load("res://tower.tscn").instantiate()
+	cold.calendar_events = false
+	cold.debug_event = "de002"
+	root.add_child(cold)
+	await process_frame
+	var cold_uid: = ""
+	if cold._simple_msg != null and is_instance_valid(cold._simple_msg):
+		cold_uid = str(cold._simple_msg._row.get("uid", ""))
+	var cold_welcome: bool = cold._welcome_up()
+	cold.queue_free()
+	await process_frame
+	Sound.attach(tower)
+	tower._save.decor_seen_help = seen_was
+
+	tower.debug_event = "de001"
+	var de001_msgs: Array = []
+	for d1 in ["2026-12-11", "2026-12-21", "2026-12-31"]:
+		GameEvent.set_now(GameEvent.parse_date(d1))
+		var u1: = str(tower.active_simple_message().get("uid", ""))
+		if u1 != "":
+			de001_msgs.append("%s=%s" % [d1, u1])
+	if rem_was_now.is_empty():
+		GameEvent.clear_now()
+	else:
+		GameEvent.set_now(rem_was_now)
+	tower._save.simple_msgs = rem_msgs
+	tower._write_save(true)
+	if not ck(rem_ok, "de002's reminders should show on 11, 21 and 31 March only: %s"
+		%", ".join(rem_seen)): return false
+	if not ck(cards_10 == 0 and cards_11 == 1 and cards_20 == 1 and cards_21 == 2, 
+		"the ramp should step on 11 and 21 March, as the reminders do (10/11/20/21 -> %d/%d/%d/%d)"
+			%[cards_10, cards_11, cards_20, cards_21]): return false
+	if not ck(shown_once and again_same_year == "" and next_year == "splm14010", 
+		"a reminder is once per occurrence: shown=%s, same day again='%s', next March='%s'"
+			%[str(shown_once), again_same_year, next_year]): return false
+	if not ck(de001_msgs.is_empty(), 
+		"de001 should raise no reminders, and raised %s" % str(de001_msgs)): return false
+	if not ck(rem_held == "" and intro_uid == "splm14009" and after_intro == "splm14010", 
+		"on a first visit the reminder should wait for the intro and follow it "
+			+ "(before intro='%s', intro='%s', after='%s')" % [rem_held, intro_uid, after_intro]):
+		return false
+	if not ck(cold_uid == "splm14010" or cold_welcome, 
+		"a cold start on 11 March should raise splm14010, and raised '%s'" % cold_uid):
+		return false
+	if not ck( not cold_welcome, 
+		"the cold-start probe opened on a welcome receipt, so it could not see the calendar"):
+		return false
+
+
+
+
+
+
 
 
 
@@ -28123,14 +31264,42 @@ func _check_vips(tower) -> bool:
 
 
 
+
+
 	tower._save.col_amount = int(GameEvent.tiers("cevt002")[0].get("requirement", 100)) - 1
 	tower._save.col_collected = []
 	ilg.slots[0]["state"] = ilg.State.READY
 	if not ck(ilg.collect(0), "the Imperial floor did not collect a second time"): return false
-	if not ck((tower._save.col_collected as Array).size() == 1, 
-		"crossing a tier while crafting should claim it, and claimed %d"
+	if not ck((tower._save.col_collected as Array).is_empty(), 
+		"crossing a tier while crafting should NOT claim it (A27), and claimed %d"
 		%(tower._save.col_collected as Array).size()): return false
+	tower._refresh_event_button()
+	if not ck(tower._event_but_exclaim != null and tower._event_but_exclaim.visible, 
+		"with a collection tier met and unclaimed the event tab should pulse"): return false
+	tower._open_event_screen()
+	await tower.get_tree().process_frame
+	var cv_claim = tower._col_event
+	var cbtn: Button = null
+	if cv_claim != null and is_instance_valid(cv_claim):
+		cbtn = cv_claim.find_child("CollectButton", true, false) as Button
+	if not ck(cbtn != null and _dev_label(cv_claim, tower.loc("kCollect", "COLLECT")), 
+		"the collection screen should offer COLLECT on a met tier (button=%s)" % str(cbtn)):
+		return false
+	cbtn.pressed.emit()
+	await tower.get_tree().process_frame
+	if not ck((tower._save.col_collected as Array).size() == 1, 
+		"pressing COLLECT should claim the met tier, and claimed %d"
+		%(tower._save.col_collected as Array).size()): return false
+	if not ck( not _dev_label(tower._col_event, tower.loc("kCollect", "COLLECT")), 
+		"COLLECT should be gone once the next tier is not met"): return false
 	_drop_dialogs(tower)
+	tower._col_event.close_view()
+	await tower.get_tree().process_frame
+
+
+	tower._refresh_event_button()
+	if not ck(tower._event_btn.visible and not tower._event_but_exclaim.visible, 
+		"the tab should be up and no longer pulsing once the tier is claimed"): return false
 	tower._save.col_amount = 0
 	tower._save.col_collected = []
 
@@ -28210,6 +31379,26 @@ func _check_vips(tower) -> bool:
 	if not ck(_dev_label(cv, str(tower.loc("kColEvtCollected", "%1$i/%2$i Collected"))
 			.replace("%1$i", "60").replace("%2$i", "100")), 
 		"the bar should read 60/100 Collected"): return false
+
+
+
+	if not ck(int(((GameEvent.tiers("cevt002")[0] as Dictionary).get("reward", [])[0]
+			as Dictionary).get("type", 0)) == Reward.Kind.COSTUME_RANDOM, 
+		"this check assumes cevt002's first tier is a random costume, and it is not"): return false
+
+
+	var col_tint: = -1.0
+	for sp_any in cv.find_children("*", "Sprite2D", true, false):
+		var sp_t: Texture2D = (sp_any as Sprite2D).texture
+		if sp_t != null and sp_t.resource_path.ends_with("reward_random_costume.png"):
+			col_tint = (sp_any as Sprite2D).modulate.r
+	if not ck(absf(col_tint - 153.0 / 255.0) < 0.002, 
+		"at 60/100 medals the prize should be grey 153/255 (0.600), and its tint reads %.3f"
+		%col_tint): return false
+	if not ck(_dev_count(cv, "res://assets/ui/events/reward_random_costume.png") == 1, 
+		"the collection screen should draw the random-costume tier as the shipped shirt, and "
+		+ "draws it %d times" % _dev_count(cv, "res://assets/ui/events/reward_random_costume.png")):
+		return false
 	if not ck(_dev_count(cv, "res://assets/ui/coleventlayer/progress_bar_empty.png") == 1, 
 		"the collection screen should draw its bar once"): return false
 
@@ -28684,6 +31873,53 @@ func _check_vips(tower) -> bool:
 		("the VIP standing in ARRIVALS is drawn from seed %d, not its kind %d — it will not "
 		+ "match the same VIP in the lift or on the lobby screen") % [seen_seed, vk]):
 		return false
+
+
+
+
+
+
+	if not ck(tower.bank_vip(Vip.Kind.CELEBRITY), "the lobby refused a second Celebrity"): return false
+	await process_frame
+	var twins: Array = []
+	for c_t in lobby_holder.get_children():
+		if c_t is Resident and c_t.has_meta("staff") and int(c_t.get_meta("bit_seed", -1)) == vk:
+			twins.append(c_t)
+	if not ck(twins.size() == 2, "two banked Celebrities stood as %d figures of seed %d"
+		%[twins.size(), vk]): return false
+	var paths: Array = []
+	for t_r in twins:
+		var tr: Resident = t_r
+		tr.set_process(false)
+		var picked: Array = []
+		var last: = -1.0
+		for _step in 3000:
+			tr._process(0.05)
+			if tr._pause <= 0.0 and absf(tr._target - last) > 0.01:
+				last = tr._target
+				picked.append(snappedf(last, 0.01))
+		paths.append(picked)
+	print("arrivals twins: first targets %s / %s" % [str(paths[0].slice(0, 4)), str(paths[1].slice(0, 4))])
+	if not ck((paths[0] as Array).size() >= 3 and (paths[1] as Array).size() >= 3, 
+		"a lobby VIP picked %d / %d destinations in 150 s — the walk is not running"
+			%[(paths[0] as Array).size(), (paths[1] as Array).size()]): return false
+
+
+
+
+
+	var same: = 0
+	for k_p in mini((paths[0] as Array).size(), (paths[1] as Array).size()):
+		if is_equal_approx(float(paths[0][k_p]), float(paths[1][k_p])):
+			same += 1
+	if not ck(same == 0, 
+		"two Celebrities in ARRIVALS picked the same destination on %d steps — %s / %s"
+			%[same, str(paths[0].slice(0, 4)), str(paths[1].slice(0, 4))]):
+		return false
+	(tower._save.vips as Array).pop_back()
+	tower._rehouse(lobby_row)
+	await process_frame
+
 
 
 
@@ -29231,6 +32467,28 @@ func _check_auto_home(tower) -> bool:
 	if not ck(ride_key == "ride_note_ride", 
 		"the strip carries '%s' for an ordinary rider, not 'ride_note_ride' (%d rows)"
 			%[ride_key, rows.size()]): return false
+
+
+
+
+
+	var dec_rider: Dictionary = lift.pending_rider()
+	var vip_was: Variant = dec_rider.get("vip", 0)
+	var ev_was: String = str(tower.debug_event)
+	dec_rider["vip"] = Vip.Kind.DECORATOR
+	var dec_keys: = {}
+	for ev in ["de002", "de001"]:
+		tower.debug_event = ev
+		for r in NoteStrip.rows_for(tower):
+			var k2: = str((r as Dictionary)["key"])
+			if k2.begins_with("ride_"):
+				dec_keys[ev] = k2
+	dec_rider["vip"] = vip_was
+	tower.debug_event = ev_was
+	if not ck(str(dec_keys.get("de002", "")) == "ride_note_decor_de002"
+			and str(dec_keys.get("de001", "")) == "ride_note_decor", 
+		"a Decorator Droid's note should be ride_note_decor_de002 under de002 and ride_note_decor "
+			+ "under de001, and is %s" % str(dec_keys)): return false
 
 
 	var t: = 0.0
@@ -30901,10 +34159,101 @@ func _check_birthdays(tower) -> bool:
 	var mid: int = tower.bux
 	tower._check_birthdays(day)
 	if not ck(tower.bux == mid, "the birthday sweep paid twice in one day"): return false
+	if not ck(tower._welcome_birthdays.is_empty(), 
+		"a second sweep on the same day left %d name(s) for the next receipt to list again"
+		%tower._welcome_birthdays.size()): return false
 	print("birthdays: 12 months, all days in range, %d bux and a post on the day, 0 on a re-run"
 		%first)
 	tower.bux = was_bux
 	tower._save.bux = was_bux
+
+
+
+
+
+
+	var residents: Array = []
+	for w_any in tower.bitizens.all:
+		if (w_any as BitizenInfo).home_floor != BitizenInfo.NONE:
+			residents.append(w_any)
+	if not ck(residents.size() >= 5, 
+		"only %d residents — the birthday cases need five" % residents.size()): return false
+	var seeds: Array = residents.map( func(w): return (w as BitizenInfo).seed_value)
+	var reward: = int(tower._const("bitizenBirthdayBuxReward", 1.0))
+	var ok7: = true
+
+	for case_any in [[1, 500, 1, 0], [3, 500, 0, 3], [5, 500, 0, 4], [3, 0, 3, 0]]:
+		var case_: Array = case_any
+		var k: int = case_[0]
+		for i in residents.size():
+			(residents[i] as BitizenInfo).seed_value = int(seeds[0]) if i < k\
+			else int(seeds[i])
+
+		var bd7: = Rand48.birthday_for(int(seeds[0]))
+		var day7: = {"year": 2026, "month": bd7.x, "day": bd7.y}
+		var n_born: = 0
+		for w_any in residents:
+			if Rand48.is_birthday((w_any as BitizenInfo).seed_value, day7):
+				n_born += 1
+		_drop_dialogs(tower)
+		await process_frame
+		var bux0: int = tower.bux
+		tower._save.last_bday_check = 0
+		tower._welcome_coins = int(case_[1])
+		tower._check_birthdays(day7)
+		var gained: int = tower.bux - bux0
+		ok7 = ck(n_born >= k and gained == n_born * reward and tower._save.bux == tower.bux, 
+			"%d birthdays paid %d bux (saved %d), not %d x %d"
+			%[n_born, gained, tower._save.bux, n_born, reward])
+		if ok7:
+			tower._show_welcome_back()
+			await process_frame
+			var dialogs: Array = []
+
+			var held: Array = (tower._dialog_pending as Array).duplicate()
+			for d_any in tower._dialogs_showing() + [tower._confirm]:
+				if d_any != null and not held.has(d_any):
+					held.append(d_any)
+			for c in held:
+
+
+				if c is ConfirmDialog and is_instance_valid(c)\
+				and (str((c as ConfirmDialog)._waiting.get("lines", ""))
+						+ " ".join((c as ConfirmDialog).shown_body)).contains("has a birthday"):
+					dialogs.append(c)
+			var want_d: int = int(case_[2]) if k == n_born else (1 if n_born == 1 else
+				(0 if int(case_[1]) > 0 else n_born))
+			var lines: = 0
+			var wv7 = tower._welcome
+			if wv7 != null and is_instance_valid(wv7):
+				for n in wv7.find_children("*", "Sprite2D", true, false):
+					if (n as Node).has_meta("birthday_bux"):
+						lines += 1
+			var want_l: int = int(case_[3]) if k == n_born else\
+			(0 if n_born < 2 or int(case_[1]) <= 0 else mini(n_born, 3) + int(n_born > 3))
+			ok7 = ck(dialogs.size() == want_d and lines == want_l, 
+				"%d birthdays with %d coins away: %d birthday dialog(s) and %d listed lines, not %d and %d"
+				%[n_born, int(case_[1]), dialogs.size(), lines, want_d, want_l])
+			if wv7 != null and is_instance_valid(wv7):
+				wv7.close_view()
+				var sp7: = 0
+				while tower._welcome != null and is_instance_valid(tower._welcome) and sp7 < 120:
+					sp7 += 1
+					await process_frame
+		_drop_dialogs(tower)
+		await process_frame
+		tower.bux = bux0
+		tower._save.bux = bux0
+		if not ok7:
+			break
+	for i in residents.size():
+		(residents[i] as BitizenInfo).seed_value = int(seeds[i])
+	tower._welcome_coins = 0
+	tower._welcome_birthdays.clear()
+	Sound.suppressed = false
+	if not ok7:
+		return false
+	print("birthdays: 1 -> its dialog, 3 and 5 -> the receipt's list, 3 with no receipt -> 3 dialogs; each paid exactly")
 	return true
 
 
@@ -33274,6 +36623,14 @@ func _check_tutorial_machine(tower) -> bool:
 
 
 
+
+
+
+
+
+
+
+
 	var snd_was: int = tower.coins
 	Sound.music_stop()
 	Sound._special = -1
@@ -33304,26 +36661,46 @@ func _check_tutorial_machine(tower) -> bool:
 				continue
 			return str(u)
 		return ""
+
+
+	var heard: = {"sfx": ""}
 	var built_by: = func(fn: String, uid: String) -> int:
 		if uid == "":
 			return -99
 		Sound.music_stop()
 		tower.coins = 99999999
 		tower.bux = 99999
+		Sound.last_event = ""
 		if fn == "spec":
 			tower._build_specific(uid)
 		else:
 			tower.unlock_level(uid, 1)
 		var got: int = Sound._special
+		heard["sfx"] = Sound.last_event
 		Sound.music_stop()
 		for st in (tower._save.building as Array).duplicate():
 			(tower._save.building as Array).erase(st)
 		return got
+	var imp_uid: String = uid_of.call(true)
+	if not ck(imp_uid != "", "no unowned Imperial level to build — the check would test nothing"):
+		ok = false
 	for fn in ["spec", "album"]:
 		if not ck(built_by.call(fn, uid_of.call(false)) in [-1, -99], 
 			"%s: building a non-Imperial level played a special cue" % fn): ok = false
-		if not ck(built_by.call(fn, uid_of.call(true)) in [6, -99], 
-			"%s: building an Imperial level did not play the Imperial cue" % fn): ok = false
+
+
+		var cue: int = built_by.call(fn, imp_uid)
+		if not ck(cue == -1, 
+			"%s: building an Imperial level played special cue %d; the original plays none"
+			%[fn, cue]): ok = false
+		var sfx: String = str(heard["sfx"])
+		if fn == "album":
+			if not ck(sfx == "startConstruction", 
+				"album: a bought level played '%s', not startConstruction (pool=%d)"
+				%[sfx, Sound._pool.size()]): ok = false
+		elif not ck(sfx != "startConstruction", 
+			"spec: CHOOSE SPECIFIC LEVEL played startConstruction; the original's is silent"):
+			ok = false
 	tower.coins = snd_was
 	Sound.music_stop()
 	await process_frame
@@ -36639,6 +40016,31 @@ func _check_simple_message(tower) -> bool:
 		"the message drew %d of its own frames; expected the panel, the glow and a button"
 			%sprites):
 		v.close_view();tower._save.simple_msgs = was;return false
+
+
+
+
+	var pic: Sprite2D = v._panel.get_node_or_null("Picture") as Sprite2D
+	var pic_fit: float = (pic.scale.x / float(v._k)) if pic != null else 0.0
+	if not ck(pic != null and absf(pic_fit - 1.0390625) < 0.001
+			and absf(SimpleMessageView.image_fit(Vector2(120, 120)) - 2.4333) < 0.001, 
+		"the message picture should fit 532x292 (1.039 for splm001, 2.433 for a 120 icon); "
+			+ "drew splm001 at %.4f" % pic_fit):
+		v.close_view();tower._save.simple_msgs = was;return false
+
+
+
+
+	var body_art: = 999.0
+	for c in v._panel.get_children():
+		if c is TextureButton:
+			continue
+		for l in c.find_children("*", "Label", true, false) + ([c] if c is Label else []):
+			body_art = minf(body_art, 
+				float((l as Label).get_theme_font_size("font_size")) / float(v._k))
+	if not ck(body_art > 33.0 and body_art < 999.0, 
+		"the message's smallest text is %.1f art px; setScale(3) is ~36" % body_art):
+		v.close_view();tower._save.simple_msgs = was;return false
 	v.close_view()
 	await process_frame
 
@@ -37308,14 +40710,15 @@ func _check_date_travel(tower) -> bool:
 
 
 	GameEvent.set_now(GameEvent.parse_date("2026-12-21"))
-	var d_mid: int = int(ceil(float(GameEvent.end_unix("de001", GameEvent.now())
-		- GameEvent.now_unix()) / 86400.0))
+
+
+
+	var d_mid: int = GameEvent.days_left("de001")
 	GameEvent.set_now(GameEvent.parse_date("2026-12-31T12:00:00"))
-	var d_last: int = int(ceil(float(GameEvent.end_unix("de001", GameEvent.now())
-		- GameEvent.now_unix()) / 86400.0))
-	if not ck(d_mid == 11 and d_last == 1, 
-		"the countdown should read 11 on 21 Dec and 1 on 31 Dec, and reads %d and %d"
-		%[d_mid, d_last]): ok = false
+	var d_last: int = GameEvent.days_left("de001")
+	if not ck(d_mid == 10 and d_last == 0, 
+		"the countdown should read 10 on 21 Dec and 0 on 31 Dec (the original truncates), and "
+		+ "reads %d and %d" % [d_mid, d_last]): ok = false
 
 	var round_trip: int = int(Time.get_unix_time_from_datetime_string(
 		GameEvent.stamp(GameEvent.now())))
@@ -37381,7 +40784,7 @@ func _check_date_travel(tower) -> bool:
 	else:
 		await tower.get_tree().process_frame
 		var want_cd: String = str(tower.loc("kDecoratorMenuTimer", "%1$i Days Left")
-			).replace("%1$i", "11")
+			).replace("%1$i", "10")
 		if not ck(_dev_label(cdv, want_cd), 
 			"the event panel should draw '%s' on 21 December and draws %s"
 			%[want_cd, str(_find_text(cdv))]): ok = false

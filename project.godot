@@ -12,8 +12,9 @@ config_version=5
 
 config/name="TDS64"
 config/description="A Godot rebuild of Tiny Death Star, targeting arm64 Android and the browser."
-config/version="1.6.2"
+config/version="1.6.3"
 run/main_scene="res://tower.tscn"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.02, 0.02, 0.043, 1)
 boot_splash/use_filter=false

@@ -437,6 +437,25 @@ static func has_shown_name(row: Dictionary, tower: Node) -> bool:
 
 
 
+static func post_name(row: Dictionary, tower: Node) -> String:
+	var sd: = int(row.get("seed", 0))
+	if tower != null and sd > 0:
+		for k in ["special_bit_short_name_%d" % sd, "special_bit_name_%d" % sd]:
+			var v: = str(tower.loc(k, ""))
+			if v not in ["", k, "???"]:
+				return v
+	return str(row.get("name", ""))
+
+
+
+
+
+
+
+
+
+
+
 
 
 

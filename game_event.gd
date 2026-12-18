@@ -137,6 +137,10 @@ static func reward_amount(uid: String, minutes: float) -> int:
 
 
 
+
+
+
+
 static func in_window(uid: String, dt: Dictionary) -> bool:
 	var ev: = get_event(uid)
 	if ev.is_empty():
@@ -208,6 +212,25 @@ static func end_unix(uid: String, dt: Dictionary) -> int:
 
 
 
+static func days_left(uid: String) -> int:
+	var t: int = end_unix(uid, now())
+	if t <= 0:
+		return -1
+	var days: int = int(floor(float(t - now_unix()) / 86400.0))
+	return days if days >= 0 else -1
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -215,10 +238,23 @@ static func end_unix(uid: String, dt: Dictionary) -> int:
 static func days_elapsed(uid: String, dt: Dictionary) -> int:
 	if not in_window(uid, dt):
 		return -1
+	var start_s: = occurrence_start(uid, dt)
+	if start_s == "":
+		return -1
+	var t0: = int(Time.get_unix_time_from_datetime_string(start_s))
+	var t1: = int(Time.get_unix_time_from_datetime_string(stamp(dt)))
+	return maxi(0, int(floor(float(t1 - t0) / 86400.0)))
+
+
+
+
+
+
+static func occurrence_start(uid: String, dt: Dictionary) -> String:
 	var ev: = get_event(uid)
 	var s: = str(ev.get("start", ""))
 	if s == "":
-		return -1
+		return ""
 	var start_s: = s
 	if bool(ev.get("annual", false)):
 
@@ -232,9 +268,7 @@ static func days_elapsed(uid: String, dt: Dictionary) -> int:
 		if a > b and n < a:
 			year -= 1
 		start_s = "%04d%s" % [year, s.substr(4)]
-	var t0: = int(Time.get_unix_time_from_datetime_string(start_s))
-	var t1: = int(Time.get_unix_time_from_datetime_string(stamp(dt)))
-	return maxi(0, int(floor(float(t1 - t0) / 86400.0)))
+	return start_s
 
 
 

@@ -492,6 +492,10 @@ func _do_hurry(i: int, cost: int) -> void :
 
 	_tower._tut_event("ORDER_HURRIED")
 	if _tower.bux >= cost and _logic.finish_now(i):
+
+
+
+
 		_tower.bux -= cost
 		_logic.collect(i)
 		_tower._dirty = true
@@ -536,6 +540,14 @@ func refresh() -> void :
 
 		key += "|%d|%d|%d" % [_logic.base_capacity(i), int(_logic.dreamer_slot(i)), 
 			int(_logic.effective_minutes(i))]
+
+
+
+
+
+
+		if i < staff.size():
+			key += "|" + str((staff[i] as BitizenInfo).to_worker())
 		if row["key"] == key:
 			continue
 		row["key"] = key

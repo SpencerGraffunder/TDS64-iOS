@@ -1,1 +1,1 @@
-{"cell":24,"frames":{"body":{"cell":0},"eyes":{"cell":1},"feet0":{"cell":2},"feet1":{"cell":3},"head":{"cell":4},"mouth":{"cell":5}},"parts":{"feet":{"fps":4,"frameSets":[{"frames":["feet0","feet1"]}]},"mouth":{},"head":{},"body":{},"eyes":{}},"colorGroups":{}}
+{"cell":24,"frames":{"body":{"cell":0},"eyes":{"cell":1},"feet0":{"cell":2},"feet1":{"cell":3},"head":{"cell":4},"mouth":{"cell":5}},"parts":{"feet":{"fps":4,"frameSets":[{"frames":["feet0","feet1"]}]},"mouth":{},"head":{},"body":{},"eyes":{}},"colorGroups":{},"frameGroups":{}}

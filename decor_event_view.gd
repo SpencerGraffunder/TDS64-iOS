@@ -298,11 +298,10 @@ func _prize_icon(parent: Node, tier: Dictionary, at: Vector2, box: Vector2, tint
 
 
 
-	var icon: Node2D = null
-	if Reward.kind_of(row) == Reward.Kind.COSTUME_RANDOM:
-		icon = _loose_icon("res://assets/ui/events/reward_random_costume.png")
-	if icon == null:
-		icon = Reward.make_icon(_tower, row)
+
+
+
+	var icon: Node2D = Reward.make_prize_icon(_tower, row)
 	if icon == null:
 		return
 	icon.modulate = tint
@@ -350,12 +349,8 @@ func _days_left() -> int:
 
 
 
-	var now: = GameEvent.now()
-	var t: int = GameEvent.end_unix(_uid, now)
-	if t <= 0:
-		return -1
-	var days: int = int(ceil(float(t - GameEvent.now_unix()) / 86400.0))
-	return days if days >= 0 else -1
+
+	return GameEvent.days_left(_uid)
 
 
 func _build(panel: Node) -> void :
@@ -570,9 +565,27 @@ func _build_bonus(panel: Node, ev: Dictionary) -> void :
 
 
 
+
+
+
+
+
+
+
+
+
+
 func _open_help() -> void :
 	if _help != null and is_instance_valid(_help):
 		return
+	var intro: = str(_tower.EVENT_INTRO_MESSAGE.get(_tower.active_event(), ""))
+	if intro != "":
+		if _tower._simple_msg != null and is_instance_valid(_tower._simple_msg):
+			return
+		var row: Dictionary = _tower.simple_message_row(intro)
+		if not row.is_empty() and _tower._open_message(row):
+			_tower._simple_msg.layer = layer + 1
+			return
 	var v: = preload("res://decor_event_help.gd").new()
 	_help = v
 	v.closed.connect( func() -> void : _help = null)
@@ -632,14 +645,3 @@ func _refresh() -> void :
 func close_view() -> void :
 	closed.emit()
 	queue_free()
-
-
-
-func _loose_icon(path: String) -> Node2D:
-	if not ResourceLoader.exists(path):
-		return null
-	var sp: = Sprite2D.new()
-	sp.texture = load(path)
-	sp.centered = false
-	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	return sp

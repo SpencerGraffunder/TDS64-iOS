@@ -349,19 +349,6 @@ func open(tower: Node, coins_earned: int) -> void :
 
 
 
-	var born: Array = _tower._welcome_birthdays
-	if not born.is_empty():
-		var line: String = _tower.loc("kBirthdayRewardTitle", "Happy Birthday!") + "  "\
-		+ ", ".join(born)
-
-
-		_tower._text(_root, line, Vector2(b_box.position.x, c_box.position.y + c_box.size.y), 
-			Color(1.0, 0.95, 0.35), b_w, _fs(BODY_FONT))
-
-
-
-
-
 
 
 
@@ -402,6 +389,23 @@ func open(tower: Node, coins_earned: int) -> void :
 	_receipt.append(_continue)
 	if turning:
 		_continue.visible = false
+
+
+
+
+
+
+
+
+
+
+	var born: Array = _tower._welcome_birthdays
+	if born.size() >= 2:
+		for n in _birthday_list(born, int(_tower._welcome_birthday_bux), plate_mid.x, box_w, 
+				btn_at.y - CONTINUE_GAP * art, art, k):
+			_receipt.append(n)
+			if turning:
+				(n as CanvasItem).visible = false
 
 
 
@@ -466,6 +470,67 @@ func _total(amount: int, plate_mid: Vector2, box_w: float, y: float, k: float) -
 		_root.add_child(sp)
 	_tower._text(_root, label, Vector2(x0 + icon_w + COIN_GAP * k, y), Color(1.0, 0.95, 0.35), 
 		0.0, font)
+
+
+
+const BIRTHDAY_NAMED: = 3
+
+const BIRTHDAY_LINE: = BODY_LINE
+
+
+
+
+
+
+func _birthday_list(born: Array, each: int, mid_x: float, box_w: float, bottom_y: float, 
+		art: float, k: float) -> Array:
+	var rows: Array = [["Happy birthday to:", false]]
+	for i in mini(born.size(), BIRTHDAY_NAMED):
+		rows.append([str(born[i]) + "!", true])
+	var rest: int = born.size() - BIRTHDAY_NAMED
+	if rest > 0:
+		rows.append(["... and more! x%d" % (rest * each), true])
+	var font: int = _fs(BODY_FONT)
+	for r in rows:
+
+
+
+
+		var icon_room: float = float(_fs(BODY_FONT)) * 0.75 * 46.0 / 28.0 + COIN_GAP * k
+		var w: float = (box_w - icon_room) * _tower.TEXT_SCALE / _tower.SCALE
+		font = mini(font, _tower.fit_font(str(r[0]), _fs(BODY_FONT), w))
+	var pitch: float = BIRTHDAY_LINE * art
+	var y: float = bottom_y - pitch * rows.size()
+	var bux_tex: Texture2D = load("res://assets/ui/bux.png")
+	var out: Array = []
+	for r in rows:
+		var label: String = str(r[0])
+		var with_bux: bool = bool(r[1])
+		var text_px: float = _tower._text_width(label, font) * _tower.SCALE / _tower.TEXT_SCALE
+
+		var ink_h: float = float(font) * 0.75
+		var ik: float = ink_h / bux_tex.get_size().y if bux_tex != null else 0.0
+		var icon_w: float = bux_tex.get_size().x * ik if (with_bux and bux_tex != null) else 0.0
+		var gap: float = COIN_GAP * k if icon_w > 0.0 else 0.0
+		var x0: float = mid_x - (text_px + gap + icon_w) * 0.5
+		var colour: = Color(1.0, 0.95, 0.35) if with_bux else Color.WHITE
+		var before: int = _root.get_child_count()
+		_tower._text(_root, label, Vector2(x0, y), colour, 0.0, font)
+		for i in range(before, _root.get_child_count()):
+			out.append(_root.get_child(i))
+		if icon_w > 0.0:
+			var sp: = Sprite2D.new()
+			sp.texture = bux_tex
+			sp.centered = false
+			sp.scale = Vector2(ik, ik)
+			sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sp.position = Vector2(x0 + text_px + gap, y)
+			sp.set_meta("birthday_bux", true)
+			_root.add_child(sp)
+			out.append(sp)
+		y += pitch
+	return out
+
 
 
 func _load(name: String) -> Texture2D:
@@ -539,6 +604,16 @@ func _show_receipt() -> void :
 				lbl.text = ""
 	_type_t = 0.0
 	_typing = not _typed.is_empty()
+
+
+
+
+
+
+
+func back_cancel() -> bool:
+	close_view()
+	return true
 
 
 func close_view() -> void :

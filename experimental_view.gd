@@ -146,6 +146,37 @@ const POWER_OPTIONS: = [
 	{"label": "ON", "value": 1.0}, 
 ]
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const JUMP_OPTIONS: = [
+	{"label": "LEGACY", "value": Settings.JUMP_LEGACY}, 
+	{"label": "FULL", "value": Settings.JUMP_FULL}, 
+]
+
 const DROPS: = [
 	{"key": "", "fallback": "IMPERIAL MARCH", "setting": Settings.EXP_MARCH_COOLDOWN, 
 		"options": MARCH_OPTIONS, "row": 0}, 
@@ -155,6 +186,8 @@ const DROPS: = [
 		"options": NOTCH_OPTIONS, "row": 2}, 
 	{"key": "", "fallback": "POWER SAVER", "setting": Settings.EXP_POWER_SAVER, 
 		"options": POWER_OPTIONS, "row": 3}, 
+	{"key": "", "fallback": "JUMP TO", "setting": Settings.EXP_JUMP_TO, 
+		"options": JUMP_OPTIONS, "row": 4}, 
 ]
 
 
@@ -232,7 +265,25 @@ var _panel: Control
 var _lines: Array = []
 
 
+
+
 var _open_drop: = -1
+
+
+
+
+
+
+
+
+
+
+var _scroller: ScrollList
+var _rows_host: Control
+
+
+
+var _rows_origin: = 0.0
 
 
 
@@ -339,16 +390,63 @@ func _fill() -> void :
 
 
 
+
+
+
+
+
+	_scroller = ScrollList.new()
+	_scroller.position = Vector2(0.0, ROWS_TOP * _u)
+	_scroller.size = Vector2(_panel.size.x, maxf(1.0, ROWS_BOTTOM * _u - ROWS_TOP * _u))
+	_panel.add_child(_scroller)
+	_rows_host = Control.new()
+	_rows_host.position = Vector2.ZERO
+
+
+
+
+
+
+
+
+
+
+
+
+	_rows_host.custom_minimum_size = Vector2(_panel.size.x, _scroller.size.y)
+	_rows_host.size = Vector2(_panel.size.x, _scroller.size.y)
+	_rows_host.mouse_filter = Control.MOUSE_FILTER_PASS
+	_scroller.add_child(_rows_host)
+	_rows_origin = ROWS_TOP
+
 	for d_i in DROPS.size():
 		if d_i != _open_drop:
 			_drop(d_i)
 	for r_any in ROWS:
 		_toggle(r_any as Dictionary)
-	for b_any in BUTTONS:
-		_button(b_any as Dictionary)
 	if _open_drop >= 0 and _open_drop < DROPS.size():
 		_scrim()
 		_drop(_open_drop)
+
+
+
+
+
+	var content_h: float = maxf(_scroller.size.y, content_bottom())
+	_rows_host.custom_minimum_size.y = content_h
+	_rows_host.size.y = content_h
+
+
+
+	if _open_drop >= 0 and _open_drop < DROPS.size():
+		var d_open: Dictionary = DROPS[_open_drop] as Dictionary
+		var n_open: int = (d_open["options"] as Array).size()
+		var blk_top: float = (drop_top(d_open) - ROWS_TOP) * _u
+		var blk_bottom: float = blk_top\
+		+ (DROP_OPEN_PITCH * float(n_open) + SettingsView.BTN_ART.y) * _u
+		_scroller.scroll_to(_scroller.offset_to_show(blk_top, blk_bottom))
+	for b_any in BUTTONS:
+		_button(b_any as Dictionary)
 
 
 
@@ -399,21 +497,36 @@ func _line(text: String, under_bar: float, font: int, ink: Color) -> void :
 func _scrim() -> void :
 	var sheet: = ColorRect.new()
 	sheet.color = DROP_SCRIM
-	sheet.position = Vector2.ZERO
-	sheet.size = _panel.size
-	sheet.mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+
+
+
+
+
+
+
+
+
+	sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+
+
+	sheet.mouse_filter = Control.MOUSE_FILTER_PASS
 	sheet.set_meta("experimental_scrim", true)
-	_panel.add_child(sheet)
+	_rows_host.add_child(sheet)
 	var btn: = Button.new()
 	btn.flat = true
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.position = Vector2.ZERO
-	btn.size = _panel.size
+	btn.mouse_filter = Control.MOUSE_FILTER_PASS
+	btn.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	btn.pressed.connect( func() -> void :
+		if _scroller != null and is_instance_valid(_scroller) and _scroller.swallowed_drag():
+			return
 		Sound.play("settingsCheckbox")
 		_open_drop = -1
 		_fill())
-	_panel.add_child(btn)
+	_rows_host.add_child(btn)
 
 
 
@@ -475,11 +588,85 @@ func option_label(d: Dictionary, i: int) -> String:
 
 
 
+
+
+static func drop_top(d: Dictionary) -> float:
+	return DROP_ROW_0 + DROP_ROW_PITCH * float(int(d["row"]))
+
+
+
+
+
+
+
+
+const ROWS_TOP: = DROP_ROW_0
+const ROWS_BOTTOM: = SettingsView.PANEL.y
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+func content_bottom() -> float:
+	var low: = 0.0
+	for c in _rows_host.get_children():
+		if c is Control and (c as Control).has_meta("experimental_plate"):
+			var ctl: Control = c
+			low = maxf(low, ctl.position.y + ctl.size.y)
+	return low
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 func _drop(idx: int) -> void :
 	var d: Dictionary = DROPS[idx] as Dictionary
 	var opts: Array = d["options"] as Array
-	var top: float = DROP_ROW_0 + DROP_ROW_PITCH * float(d["row"])
+	var top: float = drop_top(d)
 	var open: bool = _open_drop == idx
+
+
+	var caret: String = "^" if open else "v"
 
 
 
@@ -489,9 +676,9 @@ func _drop(idx: int) -> void :
 	var cap_budget: float = cap_w * _u * _tower.TEXT_SCALE / _tower.SCALE
 	var cap_px: int = _tower.fit_font(cap, int(round(DROP_LABEL_FONT * _u)), cap_budget)
 	_lines.append({"text": cap, "size": cap_px, "budget": cap_budget})
-	_tower._text(_panel, cap, 
+	_tower._text(_rows_host, cap, 
 		Vector2(SettingsView.BTN_COLS[0] * _u, 
-			(top + SettingsView.BTN_INK_TOP) * _u), 
+			(top - _rows_origin + SettingsView.BTN_INK_TOP) * _u), 
 		Color.WHITE, 0.0, cap_px)
 
 
@@ -511,7 +698,7 @@ func _drop(idx: int) -> void :
 			Sound.play("settingsCheckbox")
 			_open_drop = -1 if open else idx
 			_fill(), 
-		"", "^" if open else "v")
+		"", caret)
 	if shut_btn != null:
 		shut_btn.set_meta("experimental_drop", idx)
 
@@ -567,8 +754,8 @@ func _plate(x: float, top: float, label: String, on_press: Callable,
 	sp.centered = false
 	sp.scale = Vector2(SettingsView.BTN_SCALE * _u, SettingsView.BTN_SCALE * _u)
 	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sp.position = Vector2(x, top) * _u
-	_panel.add_child(sp)
+	sp.position = Vector2(x, top - _rows_origin) * _u
+	_rows_host.add_child(sp)
 
 
 	var box: float = size.x * 0.88
@@ -577,29 +764,40 @@ func _plate(x: float, top: float, label: String, on_press: Callable,
 	var budget: float = box * _u * _tower.TEXT_SCALE / _tower.SCALE
 	var px: int = _tower.fit_font(label, int(round(SettingsView.BTN_FONT * _u)), budget)
 	_lines.append({"text": label, "size": px, "budget": budget})
-	_tower._text(_panel, label, 
-		Vector2((x + (size.x - box) * 0.5) * _u, (top + SettingsView.BTN_INK_TOP) * _u), 
+	_tower._text(_rows_host, label, 
+		Vector2((x + (size.x - box) * 0.5) * _u, (top - _rows_origin + SettingsView.BTN_INK_TOP) * _u), 
 		ink, budget, px)
 
 
 
 	if mark != "":
-		_tower._text(_panel, mark, 
-			Vector2((x + MARK_DX) * _u, (top + SettingsView.BTN_INK_TOP) * _u), 
+		_tower._text(_rows_host, mark, 
+			Vector2((x + MARK_DX) * _u, (top - _rows_origin + SettingsView.BTN_INK_TOP) * _u), 
 			ink, 0.0, px)
 	if caret != "":
-		_tower._text(_panel, caret, 
-			Vector2((x + size.x - CARET_DX) * _u, (top + SettingsView.BTN_INK_TOP) * _u), 
+		_tower._text(_rows_host, caret, 
+			Vector2((x + size.x - CARET_DX) * _u, (top - _rows_origin + SettingsView.BTN_INK_TOP) * _u), 
 			Color.WHITE, 0.0, px)
 
 	var btn: = Button.new()
 	btn.flat = true
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.position = Vector2(x, top) * _u
+
+
+
+	btn.mouse_filter = Control.MOUSE_FILTER_PASS
+	btn.position = Vector2(x, top - _rows_origin) * _u
 	btn.size = size * _u
 	btn.set_meta("experimental_plate", label)
-	btn.pressed.connect(on_press)
-	_panel.add_child(btn)
+
+
+
+
+	btn.pressed.connect( func() -> void :
+		if _scroller != null and is_instance_valid(_scroller) and _scroller.swallowed_drag():
+			return
+		on_press.call())
+	_rows_host.add_child(btn)
 	return btn
 
 
@@ -621,19 +819,20 @@ func _toggle(r: Dictionary) -> void :
 		sp.centered = false
 		sp.scale = Vector2(SettingsView.BOX_SCALE * _u, SettingsView.BOX_SCALE * _u)
 		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sp.position = Vector2(x, top) * _u
-		_panel.add_child(sp)
+		sp.position = Vector2(x, top - _rows_origin) * _u
+		_rows_host.add_child(sp)
 
 
 
-	_tower._text(_panel, _tower.loc(str(r["key"]), str(r["fallback"])), 
-		Vector2((x + SettingsView.LABEL_DX) * _u, (top + SettingsView.LABEL_INK_TOP) * _u), 
+	_tower._text(_rows_host, _tower.loc(str(r["key"]), str(r["fallback"])), 
+		Vector2((x + SettingsView.LABEL_DX) * _u, (top - _rows_origin + SettingsView.LABEL_INK_TOP) * _u), 
 		Color.WHITE, 0.0, int(round(SettingsView.LABEL_FONT * _u)))
 
 	var btn: = Button.new()
 	btn.flat = true
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.position = Vector2(x + SettingsView.BOX_INSET.x, top + SettingsView.BOX_INSET.y) * _u
+	btn.position = Vector2(x + SettingsView.BOX_INSET.x, 
+		top - _rows_origin + SettingsView.BOX_INSET.y) * _u
 	btn.size = Vector2(SettingsView.LABEL_DX + 200.0 - SettingsView.BOX_INSET.x, 
 		SettingsView.BOX_ART.y * SettingsView.BOX_SCALE - SettingsView.BOX_INSET.y * 2.0) * _u
 	btn.set_meta("experimental_row", str(r["flag"]))
@@ -641,7 +840,7 @@ func _toggle(r: Dictionary) -> void :
 		Sound.play("settingsCheckbox")
 		Settings.set_off(str(r["flag"]), not Settings.off(str(r["flag"])))
 		_fill())
-	_panel.add_child(btn)
+	_rows_host.add_child(btn)
 
 
 

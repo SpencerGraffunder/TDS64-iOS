@@ -84,6 +84,15 @@ const CHANCE_KEYS: = {
 
 
 
+
+
+
+
+
+
+
+
+
 const JOB_HIGH_SKILL: = 5
 
 static var _fams: Dictionary = {}

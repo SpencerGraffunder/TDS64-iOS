@@ -72,7 +72,7 @@ static func _measure() -> Vector4:
 	if win.x <= 0.0 or win.y <= 0.0:
 		return Vector4.ZERO
 	match OS.get_name():
-		"Android", "iOS":
+		"Android":
 			return _from_display_server(win)
 		"Web":
 			return _from_css_env()

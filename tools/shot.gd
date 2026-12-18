@@ -37,6 +37,17 @@ const SETTLE_FRAMES: = 40
 
 
 
+func _welcome_with(t, born: Array) -> void :
+	_drop_tutorial(t)
+	t._save.tutorial_step = Tutorial.DONE
+	t._welcome_coins = 12345
+	t._welcome_birthdays = born
+	t._show_welcome_back()
+	if t._welcome != null and is_instance_valid(t._welcome):
+		t._welcome._show_receipt()
+		t._welcome.skip_typing()
+
+
 func _no_tutorial(t) -> void :
 	t._save.tutorial_step = 1000
 	if t.tutorial != null:
@@ -123,8 +134,14 @@ var _shots: = {
 		_no_tutorial(t)
 		var rows_sm: Variant = JSON.parse_string(
 			FileAccess.get_file_as_string("res://data/simple_messages.json"))
+
+		var pick_sm: Dictionary = (rows_sm as Array)[0]
+		var want_sm: = OS.get_environment("SHOT_MESSAGE")
+		for r_sm in (rows_sm as Array):
+			if want_sm != "" and str((r_sm as Dictionary).get("uid", "")) == want_sm:
+				pick_sm = r_sm
 		var v_sm: = SimpleMessageView.new()
-		v_sm.open(t, (rows_sm as Array)[0]), 
+		v_sm.open(t, pick_sm), 
 	"vip_roulette": func(t):
 		_no_tutorial(t)
 		t.show_vip_roulette(Vip.Kind.UPGRADER), 
@@ -268,6 +285,18 @@ var _shots: = {
 		if t._welcome != null and is_instance_valid(t._welcome):
 			t._welcome._show_receipt()
 			t._welcome.skip_typing(), 
+
+
+	"welcome_birthday": func(t):
+		_drop_tutorial(t)
+		t._save.tutorial_step = Tutorial.DONE
+		t._welcome_coins = 0
+		t._welcome_birthdays = ["Fenn Tarkos"]
+		t._show_welcome_back(), 
+	"welcome_birthdays3": func(t):
+		_welcome_with(t, ["Fenn Tarkos", "Mira Solo", "Dax Venn"]), 
+	"welcome_birthdays": func(t):
+		_welcome_with(t, ["Fenn Tarkos", "Mira Solo", "Dax Venn", "Orla Quell", "Jek Brin"]), 
 
 
 
@@ -615,7 +644,7 @@ var _shots: = {
 		for i in 40:
 			(t._save.decor_floors as Array).append("f%d" % i)
 		t._save.decor_collected = []
-		for row in GameEvent.tiers("de001"):
+		for row in GameEvent.tiers(str(t.debug_event)):
 			(t._save.decor_collected as Array).append(str((row as Dictionary).get("uid", "")))
 		t._open_decor_event(), 
 
@@ -1062,6 +1091,24 @@ var _shots: = {
 			Vip.Kind.UPGRADER, Vip.Kind.SUPPLY]
 		t.bux = 40
 		t._open_vip_lobby(), 
+
+
+	"arrivals_door": func(t):
+		_no_tutorial(t)
+		t._save.vips = []
+		t.animate_figures = false
+		t._restaff(t._arrivals_floor_row())
+		t.animate_figures = true
+		t.bank_vip(Vip.Kind.CELEBRITY)
+		var lobby: int = t._arrivals_floor_row()
+		for _i in 600:
+			await process_frame
+			var seen: = false
+			for c in (t._floor_holders[lobby] as Node).get_children():
+				if c is Resident and c.has_meta("vip"):
+					seen = (c as Resident)._x > t.VISITOR_ENTER_X + 6.0
+			if seen:
+				break, 
 	"tower": func(t):
 
 
@@ -1569,5 +1616,15 @@ func _take(want: String, out: String) -> void :
 
 
 static func _pin_event(t, uid: String) -> void :
+
+
+	var forced: = OS.get_environment("SHOT_EVENT")
+	if forced != "":
+		t.debug_event = forced
+
+
+	var when : = OS.get_environment("SHOT_DATE")
+	if when != "":
+		GameEvent.set_now(GameEvent.parse_date( when ))
 	if str(t.debug_event) == "":
 		t.debug_event = uid

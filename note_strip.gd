@@ -180,7 +180,7 @@ static func rows_for(tower: Node) -> Array:
 
 
 
-				icon = "note_decor"
+				icon = decor_note(tower.active_event())
 			elif kind > 0:
 				icon = "note_vip"
 			elif int(who.get("unique", 0)) > 0:
@@ -348,6 +348,18 @@ static func rows_for(tower: Node) -> Array:
 
 
 
+
+
+
+
+
+
+
+static func decor_note(event: String) -> String:
+	var own: = "note_decor_" + event
+	if event != "" and ResourceLoader.exists("res://assets/ui/notes/%s.png" % own):
+		return own
+	return "note_decor"
 
 
 static func in_arrival_order(rows: Array, seen: Array) -> Array:

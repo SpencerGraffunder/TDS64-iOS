@@ -42,6 +42,14 @@ class_name NewJobView
 
 
 
+
+
+
+
+
+
+
+
 signal closed
 
 
@@ -156,6 +164,35 @@ func _fit() -> float:
 
 func _up(y: float, h: float) -> float:
 	return h - y
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

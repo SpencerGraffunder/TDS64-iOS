@@ -118,11 +118,58 @@ const EXP_POWER_SAVER: = "exp-powerSaver"
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const EXP_JUMP_TO: = "exp-jumpTo"
+
+const JUMP_LEGACY: = 0.0
+
+
+const JUMP_FULL: = 1.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const EXPERIMENTAL_DEFAULTS: = {
 	EXP_MARCH_COOLDOWN: 0.0, 
 	EXP_AUTO_LIFT: 0.0, 
 	EXP_CAMERA_NOTCH: 0.0, 
 	EXP_POWER_SAVER: 0.0, 
+	EXP_JUMP_TO: JUMP_LEGACY, 
 }
 
 
@@ -256,6 +303,12 @@ static func _write(key: String, v: Variant) -> void :
 static func apply() -> void :
 	Sound.ensure_buses()
 	_mute(Sound.BUS_MUSIC, off(MUSIC))
+
+
+
+
+
+	_mute(Sound.BUS_AMBIENCE, off(MUSIC))
 	_mute(Sound.BUS_SFX, off(SFX))
 	Sound.imperial_cooldown = experimental(EXP_MARCH_COOLDOWN)
 

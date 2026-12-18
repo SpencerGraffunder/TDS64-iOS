@@ -442,14 +442,21 @@ func _ask(r: Dictionary, cost: int, in_coins: bool) -> void :
 	if in_coins else _tower.loc("kUnlockFor", "Unlock for %d Bux?") % cost
 
 
+
+
+
+
+
 	if bool(r.get("vip", false)):
 		_tower.ask("kUnlockTitle", "Unlock?", body, func() -> void :
-			if _tower.buy_vip(int(r.get("kind", 0)), cost):
-				_fill(float(_page.get_meta("bar_art", 0.0))))
+			var kind: = int(r.get("kind", 0))
+			if _tower.buy_vip(kind, cost, false):
+				_tower.store_vip_bought(kind))
 		return
 	_tower.ask("kUnlockTitle", "Unlock?", body, func() -> void :
 		if _tower.buy_unique(r, cost):
-			_fill(float(_page.get_meta("bar_art", 0.0))))
+			_tower.store_character_arrives(int(r.get("seed", 0)))
+			close())
 
 
 func close() -> void :
