@@ -32,10 +32,19 @@ jobs:
       - name: Probe itch for the current Android build version
         id: probe
         run: |
-          page=$(curl -sL -A "Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox" "$ITCH_PAGE")
-          ver=$(printf '%s' "$page" | grep -oE 'TDS64 - Android \(Latest - [0-9.]+\)' | head -1 | grep -oE '[0-9]+(\.[0-9]+)+')
+          ver=""
+          for i in 1 2 3; do
+            page=$(curl -sL --max-time 30 -A "Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0" "$ITCH_PAGE")
+            ver=$(printf '%s' "$page" | grep -oE 'TDS64 - Android \(Latest - [0-9.]+\)' | head -1 | grep -oE '[0-9]+(\.[0-9]+)+')
+            if [ -n "$ver" ]; then break; fi
+            sleep 20
+          done
           if [ -z "$ver" ]; then
-            echo "::error::itch probe failed — no version string on the game page (page layout changed?)"
+            echo "curl route empty (bot wall from datacenter IPs?) — retrying via node fetch"
+            ver=$(node -e 'fetch(process.env.ITCH_PAGE, {headers: {"user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}}).then(r => r.text()).then(t => { const m = t.match(/TDS64 - Android \(Latest - ([0-9.]+)\)/); if (m) console.log(m[1]); })' 2>/dev/null || true)
+          fi
+          if [ -z "$ver" ]; then
+            echo "::error::itch probe failed on curl AND node fetch — itch is walling this runner network or the page layout changed"
             exit 1
           fi
           cur=$(cat watch/UPSTREAM_VERSION)
