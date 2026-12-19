@@ -400,9 +400,9 @@ func notch_on() -> bool:
 
 
 func safe_insets() -> Vector4:
-	if not notch_on():
-		return Vector4.ZERO
-	return SafeArea.insets(get_viewport_rect().size)
+	if OS.get_name() == "iOS" or notch_on():
+		return SafeArea.insets(get_viewport_rect().size)
+	return Vector4.ZERO
 
 
 
