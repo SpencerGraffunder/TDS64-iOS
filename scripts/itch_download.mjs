@@ -15,6 +15,7 @@ try {
   let download = null;
   let lastErr = null;
   for (let attempt = 1; attempt <= 2 && !download; attempt++) {
+    let page = null;
     try {
       const ctx = await browser.newContext({
         acceptDownloads: true,
@@ -26,7 +27,7 @@ try {
       await ctx.addInitScript(() => {
         Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => undefined });
       });
-      const page = await ctx.newPage();
+      page = await ctx.newPage();
       await page.goto(url, { timeout: 60_000, waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(1500);
 
@@ -53,6 +54,10 @@ try {
     } catch (e) {
       lastErr = e;
       console.log(`attempt ${attempt} failed: ${e.message}`);
+      try {
+        const dump = (await page.title()) + ' :: ' + (await page.textContent('body')).replace(/\s+/g, ' ').slice(0, 600);
+        console.log('PAGE DUMP:', dump);
+      } catch { /* page gone */ }
       await new Promise(r => setTimeout(r, 15_000));
     }
   }
