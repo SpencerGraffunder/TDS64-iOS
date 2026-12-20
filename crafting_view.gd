@@ -698,11 +698,15 @@ func _act(i: int) -> void :
 	match _state_of(i):
 		"empty":
 			var cost: int = _logic.craft_cost(i)
-			# FORK (Spec): no "Start Assembly?" confirm on imperial levels.
+			# FORK (Spec): no "Start Assembly?" confirm; a taken order exits
+			# to the tower view like ORDER (stocking_view._place_order).
 			_tower.afford_coins(cost, func() -> void :
 				if _tower.coins >= cost and _logic.place_order(i):
 					_tower.coins -= cost
 					_tower._dirty = true
+					if _tower.tutorial == null or not _tower.tutorial.active():
+						close()
+						return
 				refresh())
 		"delivering":
 			var cost2: int = _logic.craft_hurry_cost(i)

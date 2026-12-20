@@ -22,6 +22,41 @@ def block_end(text: str, start: str, end: str) -> str:
     j = text.index(end, i) + len(end)
     return text[i:j]
 
+def craft_no_start_confirm(t: str) -> str:
+    """No start confirm + exit-to-tower on success (Spec 2026-12-19/20)."""
+    if "not _tower.tutorial.active():" in t:
+        return t
+    old_tail = ("\t\t\t_tower.afford_coins(cost, func() -> void :\n"
+                "\t\t\t\tif _tower.coins >= cost and _logic.place_order(i):\n"
+                "\t\t\t\t\t_tower.coins -= cost\n"
+                "\t\t\t\t\t_tower._dirty = true\n"
+                "\t\t\t\trefresh())")
+    new_tail = ("\t\t\t_tower.afford_coins(cost, func() -> void :\n"
+                "\t\t\t\tif _tower.coins >= cost and _logic.place_order(i):\n"
+                "\t\t\t\t\t_tower.coins -= cost\n"
+                "\t\t\t\t\t_tower._dirty = true\n"
+                "\t\t\t\t\tif _tower.tutorial == null or not _tower.tutorial.active():\n"
+                "\t\t\t\t\t\tclose()\n"
+                "\t\t\t\t\t\treturn\n"
+                "\t\t\t\trefresh())")
+    if "FORK (Spec)" in t:  # previous fork shape -> upgrade in place
+        t = t.replace(
+            "\t\t\t# FORK (Spec): no \"Start Assembly?\" confirm on imperial levels.\n",
+            "\t\t\t# FORK (Spec): no \"Start Assembly?\" confirm; a taken order exits\n"
+            "\t\t\t# to the tower view like ORDER (stocking_view._place_order).\n",
+            1)
+        return t.replace(old_tail, new_tail, 1)
+    head = "\t\t\tvar cost: int = _logic.craft_cost(i)\n"
+    i = t.index(head)
+    j = t.index('\t\t"delivering":', i)
+    # the removed span was the kStartCraftConfirmTitle/kStartCraftConfirm ask()
+    # wrapper; the no-coins afford popup and the order itself stay
+    return t[:i] + head + (
+        "\t\t\t# FORK (Spec): no \"Start Assembly?\" confirm; a taken order exits\n"
+        "\t\t\t# to the tower view like ORDER (stocking_view._place_order).\n"
+        + new_tail + "\n") + t[j:]
+
+
 RECIPES = [
     # (file, id, verify-substring-or-None, transform)
     (
@@ -88,24 +123,28 @@ RECIPES = [
         ),
     ),
     (
-        # Spec (2026-12-19): imperial levels start assembling immediately —
-        # no "Start Assembly?" confirm. The Hurry/Sell confirms are other
-        # flows and stay; block-scoped, so sibling dialogs can't be touched.
+        # Spec (2026-12-19/20): imperial levels start assembling immediately —
+        # no "Start Assembly?" confirm — and a taken order exits the screen
+        # the way ORDER does. Hurry/Sell confirms are other flows and stay.
         "crafting_view.gd", "imperial-no-start-confirm",
-        "FORK (Spec)",
+        "not _tower.tutorial.active():",
+        craft_no_start_confirm,
+    ),
+    (
+        # The assemble button now closes the crafting screen (like ORDER), so
+        # the bench assertions that follow must reopen it first.
+        "layout_test.gd", "suite-reopens-after-assemble",
+        "did not reopen after assembling",
         lambda t: t
-        if "FORK (Spec)" in t
+        if "did not reopen after assembling" in t
         else t.replace(
-            block(t, 'var cost: int = _logic.craft_cost(i)', '\t\t"delivering":'),
-            # cost/afford checks kept (afford popup is the no-coins UX);
-            # only the ask() wrapper drops out.
-            'var cost: int = _logic.craft_cost(i)\n'
-            '\t\t\t# FORK (Spec): no "Start Assembly?" confirm on imperial levels.\n'
-            '\t\t\t_tower.afford_coins(cost, func() -> void :\n'
-            '\t\t\t\tif _tower.coins >= cost and _logic.place_order(i):\n'
-            '\t\t\t\t\t_tower.coins -= cost\n'
-            '\t\t\t\t\t_tower._dirty = true\n'
-            '\t\t\t\trefresh())\n',
+            block_end(t, 'if not ck(lg.is_crafting(),', ': return false\n'),
+            block_end(t, 'if not ck(lg.is_crafting(),', ': return false\n')
+            + "\t# FORK (Spec): assemble exits the screen now (like ORDER) — reopen.\n"
+            "\ttower._open_stocking(lg, imp_row)\n"
+            "\tawait process_frame\n"
+            "\tsv = tower._stock\n"
+            "\tif not ck(sv != null, \"the crafting screen did not reopen after assembling\"): return false\n",
             1,
         ),
     ),

@@ -28952,6 +28952,11 @@ func _check_craft_screen(tower) -> bool:
 	while not lg.is_crafting() and Time.get_ticks_msec() - t_c < 3000:
 		await process_frame
 	if not ck(lg.is_crafting(), "pressing CRAFT did not start one"): return false
+	# FORK (Spec): assemble exits the screen now (like ORDER) — reopen.
+	tower._open_stocking(lg, imp_row)
+	await process_frame
+	sv = tower._stock
+	if not ck(sv != null, "the crafting screen did not reopen after assembling"): return false
 	if not ck(_row_buttons(sv, last) == 1, 
 		"the busy bench took the other slot's button away instead of greying it"): return false
 	var other: Button = _row_button_node(sv, last)
