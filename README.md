@@ -27,6 +27,12 @@ art/audio are © ammoled; this repo exists to build and ship the iOS port.
   Release — LiveContainer pulls the build straight from GitHub; no iCloud mirror.
 - IPA only, hosted `macos-26`. No desktop/web/Android targets.
 
+## Fork tweaks
+Spec's behavior edits live in `fork/apply.py` (recipes) so the nightly
+upstream swap can't wipe them — see `fork/README.md`. `fork/` is excluded
+from the swap and `apply.py` runs right after it; a moved anchor fails the
+nightly loudly instead of skipping.
+
 ## Files
 
 - `project.godot`, `*.gd`, `*.tscn`, `assets/` … — the recovered Godot project

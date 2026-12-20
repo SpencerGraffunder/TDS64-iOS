@@ -97,7 +97,9 @@ jobs:
             --exclude 'export_presets.cfg' --exclude '.autoconverted/' \
             --exclude 'gdre_run.log' --exclude 'tds64.apk' --exclude 'recovered/' \
             --exclude 'gdre/' --exclude 'gdre.zip' --exclude '*.log' \
+            --exclude 'fork/' \
             recovered/ .
+          python3 fork/apply.py   # Spec's fork edits survive the swap (fails loudly if anchors moved)
           printf '%s\n' "${{ steps.probe.outputs.version }}" > watch/UPSTREAM_VERSION
           printf '%s\n' "${{ steps.recover.outputs.godot }}" > watch/GODOT_VERSION
           git config user.name "github-actions[bot]"

@@ -698,25 +698,12 @@ func _act(i: int) -> void :
 	match _state_of(i):
 		"empty":
 			var cost: int = _logic.craft_cost(i)
-
-
-
-
-
-
-
-
-
-			Sound.play("imperialFinishButton")
-			_tower.ask("kStartCraftConfirmTitle", "Start Assembly?", 
-				_tower.loc("kStartCraftConfirm", "Start assembling resource for %1$i coins?")
-					.replace("%1$i", FloorLogic._commas(cost)), 
-				func() -> void :
-					_tower.afford_coins(cost, func() -> void :
-						if _tower.coins >= cost and _logic.place_order(i):
-							_tower.coins -= cost
-							_tower._dirty = true
-						refresh()))
+			# FORK (Spec): no "Start Assembly?" confirm on imperial levels.
+			_tower.afford_coins(cost, func() -> void :
+				if _tower.coins >= cost and _logic.place_order(i):
+					_tower.coins -= cost
+					_tower._dirty = true
+				refresh())
 		"delivering":
 			var cost2: int = _logic.craft_hurry_cost(i)
 			if _tower.bux < cost2:

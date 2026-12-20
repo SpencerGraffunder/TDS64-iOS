@@ -28946,13 +28946,8 @@ func _check_craft_screen(tower) -> bool:
 
 
 
-	var craft_ask = _open_confirm(tower, tower.loc("kStartCraftConfirmTitle", "Start Crafting"))
-	if not ck(craft_ask != null, 
-		"CRAFT spent coins without asking, or another dialog was standing in its place"):
-		return false
-	if not ck( not lg.is_crafting(), "the craft started before the dialog was answered"):
-		return false
-	craft_ask._dismiss(true)
+	# FORK (Spec): imperial CRAFT starts without a confirm; wait for
+	# the bench to take the order directly.
 	var t_c: int = Time.get_ticks_msec()
 	while not lg.is_crafting() and Time.get_ticks_msec() - t_c < 3000:
 		await process_frame
