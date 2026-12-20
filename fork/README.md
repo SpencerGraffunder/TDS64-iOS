@@ -19,9 +19,11 @@ Rules:
 
 Current recipes: `dev-launch-args` (notch/notutorial in tower.gd),
 `ios-file-dialog-tuning` (_ios_tune in save_transfer.gd),
-`imperial-no-start-confirm` (crafting_view.gd — Spec 2026-12-19: imperial
-levels start assembly immediately, no "Start Assembly?" popup; Hurry/Sell
-confirms untouched), `suite-knows-no-start-confirm` (layout_test.gd).
+`imperial-no-start-confirm` (crafting_view.gd — Spec 2026-12-19/20: imperial
+levels start assembly immediately with no "Start Assembly?" popup, and a
+taken order exits to the tower view the way ORDER does; Hurry/Sell confirms
+untouched), `suite-reopens-after-assemble` + `suite-knows-no-start-confirm`
+(layout_test.gd — teaches the suite the fork behavior).
 
 Adding a preference: add the recipe, run `python3 fork/apply.py` from the
 repo root, then verify with the engine (`--headless --import` exit 0 and
