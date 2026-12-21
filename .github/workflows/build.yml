@@ -133,6 +133,10 @@ jobs:
           path: ${{ steps.pack.outputs.asset }}
 
       - name: Publish rolling ios-latest release
+        # main only: a branch/PR preview build must never overwrite the
+        # rolling release (2026-12-21: an agent/issue-4 dispatch shipped
+        # unmerged PR #5 code to every LCUp user as build -12).
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
